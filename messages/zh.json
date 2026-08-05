@@ -1,0 +1,127 @@
+{
+  "Nav": {
+    "features": "功能",
+    "how": "如何运作",
+    "pricing": "价格",
+    "faq": "常见问题",
+    "login": "登录",
+    "signup": "注册"
+  },
+  "Hero": {
+    "badge": "SEO + AI + Google · 一个统一门户",
+    "title1": "统一你的 SEO 与营销",
+    "title2": "汇聚于一个门户",
+    "subtitle": "一次性连接 Google Search Console、Analytics 和 Ads。追踪关键词排名并生成符合 SEO 的内容——全部集中在一个界面，告别数十个分散的工具。",
+    "ctaPrimary": "免费开始",
+    "ctaSecondary": "查看演示面板",
+    "trust1": "免费起步",
+    "trust2": "无需信用卡",
+    "trust3": "数据加密"
+  },
+  "Features": {
+    "label": "功能",
+    "title": "一个平台，完整的 SEO 流程",
+    "subtitle": "从排名追踪到内容生产——每个工具都在同一套连贯、可控的流程之中。",
+    "f1Title": "一次连接 Google",
+    "f1Desc": "一次性关联 Search Console、Analytics 和 Google Ads。所有指标同步到同一处——无需在各个工具间分散登录。",
+    "f2Title": "追踪关键词排名",
+    "f2Desc": "直接来自 Search Console 的平均排名，保存历史并按时间可视化呈现。",
+    "f3Title": "用 AI 生产内容",
+    "f3Desc": "从大纲到符合 SEO 的成稿，贴合你网站的语气。发布前你始终可以审阅。",
+    "f4Title": "统一仪表盘",
+    "f4Desc": "排名、流量与广告花费并排展示——在同一视图中衡量自然与付费的表现。"
+  },
+  "Stats": {
+    "s1Value": "4 个渠道",
+    "s1Label": "Google 统一于一个门户",
+    "s2Value": "前 100 名",
+    "s2Label": "关键词排名追踪",
+    "s3Value": "约 60 秒",
+    "s3Label": "起草一篇 SEO 文章",
+    "s4Value": "安全",
+    "s4Label": "数据加密与权限隔离"
+  },
+  "How": {
+    "label": "如何运作",
+    "title": "三步即可开始",
+    "step1Title": "连接你的 Google 账户",
+    "step1Desc": "几秒内安全授权 Search Console 和 Analytics——数据立即开始同步。",
+    "step2Title": "追踪与分析",
+    "step2Desc": "添加关键词，在统一仪表盘上查看每日更新的排名与流量。",
+    "step3Title": "生产与优化内容",
+    "step3Desc": "用 AI 以你的品牌语气撰写符合 SEO 的文章，审阅后发布。"
+  },
+  "Pricing": {
+    "label": "价格",
+    "title": "简单透明的价格",
+    "subtitle": "免费起步，按需升级。",
+    "popular": "最受欢迎",
+    "freeName": "Free",
+    "freeDesc": "单个网站的完整体验。",
+    "freeCta": "免费开始",
+    "freeFeatures": ["1 个网站", "20 个关键词", "每月 5 篇 AI 文章", "Search Console"],
+    "proName": "Pro",
+    "proDesc": "适合企业与营销人员。",
+    "proCta": "试用 Pro",
+    "proFeatures": ["10 个网站", "500 个关键词", "每月 100 篇 AI 文章", "Analytics + Ads", "统一报表"],
+    "agencyName": "Agency",
+    "agencyDesc": "适合服务多客户的代理商。",
+    "agencyCta": "联系我们",
+    "agencyFeatures": ["100 个网站", "5,000 个关键词", "每月 1,000 篇 AI 文章", "团队与权限", "优先支持"]
+  },
+  "Faq": {
+    "title": "常见问题",
+    "q1": "关键词排名数据来自哪里？",
+    "a1": "直接来自 Google Search Console（平均排名）——这是 Google 官方、准确且免费的来源。之后如有需要，可再接入 SERP API 获取实时排名。",
+    "q2": "AI 生成的内容质量如何？",
+    "a2": "AI 先搭建大纲，再以你网站的语气撰写。流程始终包含发布前的审阅与编辑，以及重复检测——你保有完全的掌控权。",
+    "q3": "我的 Google 数据安全吗？",
+    "a3": "安全。访问令牌在存储时加密，每位客户的数据完全隔离，平台仅读取你授权的确切范围。",
+    "q4": "需要安装软件吗？",
+    "a4": "不需要。这是一个网页平台——电脑或手机上用浏览器即可使用，始终是最新版本。"
+  },
+  "Cta": {
+    "title": "准备好统一你的 SEO 工作了吗？",
+    "subtitle": "创建免费账户，几分钟内连接 Google。",
+    "button": "免费开始"
+  },
+  "Footer": {
+    "tagline": "统一的 SEO 与营销门户。",
+    "product": "产品",
+    "resources": "资源",
+    "company": "公司",
+    "linkFeatures": "功能",
+    "linkPricing": "价格",
+    "linkDashboard": "仪表盘",
+    "linkConnect": "连接 Google",
+    "linkGuide": "指南",
+    "linkBlog": "SEO 博客",
+    "linkStatus": "状态",
+    "linkContact": "联系",
+    "linkAbout": "关于我们",
+    "linkTerms": "条款",
+    "linkPrivacy": "隐私",
+    "copyright": "© 2026 Centrank. 使用 Next.js + Supabase 构建。"
+  },
+  "Auth": {
+    "loginTitle": "登录",
+    "loginSubtitle": "欢迎回到 Centrank。",
+    "signupTitle": "创建账户",
+    "signupSubtitle": "免费开始，无需信用卡。",
+    "email": "邮箱",
+    "password": "密码",
+    "loginButton": "登录",
+    "signupButton": "注册",
+    "processing": "处理中...",
+    "or": "或",
+    "google": "使用 Google 继续",
+    "noAccount": "还没有账户？",
+    "haveAccount": "已有账户？",
+    "notConfigured": "Supabase 尚未配置——请填写 .env.local 以启用登录。",
+    "signupSuccess": "注册成功！请查收邮件进行确认。",
+    "genericError": "出现错误"
+  },
+  "LangSwitcher": {
+    "label": "语言"
+  }
+}

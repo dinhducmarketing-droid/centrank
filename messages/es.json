@@ -1,0 +1,127 @@
+{
+  "Nav": {
+    "features": "Funciones",
+    "how": "Cómo funciona",
+    "pricing": "Precios",
+    "faq": "Preguntas",
+    "login": "Iniciar sesión",
+    "signup": "Registrarse"
+  },
+  "Hero": {
+    "badge": "SEO + IA + Google · un solo portal",
+    "title1": "Unifica tu SEO y Marketing",
+    "title2": "en un solo portal",
+    "subtitle": "Conecta Google Search Console, Analytics y Ads una sola vez. Sigue el ranking de palabras clave y crea contenido optimizado para SEO — todo en una interfaz, en lugar de decenas de herramientas dispersas.",
+    "ctaPrimary": "Empezar gratis",
+    "ctaSecondary": "Ver panel de demo",
+    "trust1": "Gratis para empezar",
+    "trust2": "Sin tarjeta de crédito",
+    "trust3": "Datos cifrados"
+  },
+  "Features": {
+    "label": "Funciones",
+    "title": "Una plataforma, todo el flujo de SEO",
+    "subtitle": "Del seguimiento de posiciones a la creación de contenido: cada herramienta vive en el mismo flujo coherente y controlable.",
+    "f1Title": "Conecta Google una vez",
+    "f1Desc": "Vincula Search Console, Analytics y Google Ads una sola vez. Cada métrica se sincroniza en un solo lugar, sin iniciar sesión en herramientas dispersas.",
+    "f2Title": "Sigue el ranking de palabras clave",
+    "f2Desc": "Posiciones medias directamente desde Search Console, con historial guardado y visualizado a lo largo del tiempo.",
+    "f3Title": "Crea contenido con IA",
+    "f3Desc": "Del esquema a un artículo terminado y optimizado para SEO con la voz de tu sitio. Siempre revisas antes de publicar.",
+    "f4Title": "Panel unificado",
+    "f4Desc": "Posiciones, tráfico y gasto en anuncios lado a lado: mide el rendimiento orgánico frente al de pago en una sola vista."
+  },
+  "Stats": {
+    "s1Value": "4 canales",
+    "s1Label": "Google unificado en un portal",
+    "s2Value": "Top 100",
+    "s2Label": "seguimiento de posiciones",
+    "s3Value": "~60 seg",
+    "s3Label": "para redactar un artículo SEO",
+    "s4Value": "Seguro",
+    "s4Label": "datos cifrados y con permisos"
+  },
+  "How": {
+    "label": "Cómo funciona",
+    "title": "Empieza en tres pasos",
+    "step1Title": "Conecta tu cuenta de Google",
+    "step1Desc": "Concede acceso seguro a Search Console y Analytics en segundos: los datos empiezan a sincronizarse de inmediato.",
+    "step2Title": "Sigue y analiza",
+    "step2Desc": "Añade palabras clave y observa cómo se actualizan a diario las posiciones y el tráfico en un panel unificado.",
+    "step3Title": "Crea y optimiza contenido",
+    "step3Desc": "Usa la IA para escribir artículos optimizados con la voz de tu marca, revisa y publica."
+  },
+  "Pricing": {
+    "label": "Precios",
+    "title": "Precios simples y transparentes",
+    "subtitle": "Empieza gratis y mejora cuando lo necesites.",
+    "popular": "El más popular",
+    "freeName": "Free",
+    "freeDesc": "Experiencia completa para un sitio web.",
+    "freeCta": "Empezar gratis",
+    "freeFeatures": ["1 sitio web", "20 palabras clave", "5 artículos IA/mes", "Search Console"],
+    "proName": "Pro",
+    "proDesc": "Para empresas y marketers.",
+    "proCta": "Probar Pro",
+    "proFeatures": ["10 sitios web", "500 palabras clave", "100 artículos IA/mes", "Analytics + Ads", "Informes unificados"],
+    "agencyName": "Agency",
+    "agencyDesc": "Para agencias con muchos clientes.",
+    "agencyCta": "Contáctanos",
+    "agencyFeatures": ["100 sitios web", "5.000 palabras clave", "1.000 artículos IA/mes", "Equipo y permisos", "Soporte prioritario"]
+  },
+  "Faq": {
+    "title": "Preguntas frecuentes",
+    "q1": "¿De dónde vienen los datos de posiciones?",
+    "a1": "Directamente de Google Search Console (posición media): la fuente oficial de Google, precisa y gratuita. Más adelante puedes añadir una SERP API para posiciones en tiempo real si lo necesitas.",
+    "q2": "¿El contenido creado por IA es de buena calidad?",
+    "a2": "La IA crea un esquema y luego escribe con la voz de tu sitio. El flujo siempre incluye un paso en el que revisas y editas antes de publicar, además de una comprobación de duplicados: mantienes el control total.",
+    "q3": "¿Están protegidos mis datos de Google?",
+    "a3": "Sí. Los tokens de acceso se cifran en reposo, los datos de cada cliente están totalmente aislados y la plataforma solo lee el alcance exacto que concedas.",
+    "q4": "¿Necesito instalar algún software?",
+    "a4": "No. Es una plataforma web: solo un navegador en tu ordenador o móvil, siempre en la última versión."
+  },
+  "Cta": {
+    "title": "¿Listo para unificar tu trabajo de SEO?",
+    "subtitle": "Crea una cuenta gratis y conecta Google en unos minutos.",
+    "button": "Empezar gratis"
+  },
+  "Footer": {
+    "tagline": "El portal unificado de SEO y Marketing.",
+    "product": "Producto",
+    "resources": "Recursos",
+    "company": "Empresa",
+    "linkFeatures": "Funciones",
+    "linkPricing": "Precios",
+    "linkDashboard": "Panel",
+    "linkConnect": "Conectar Google",
+    "linkGuide": "Guías",
+    "linkBlog": "Blog SEO",
+    "linkStatus": "Estado",
+    "linkContact": "Contacto",
+    "linkAbout": "Sobre nosotros",
+    "linkTerms": "Términos",
+    "linkPrivacy": "Privacidad",
+    "copyright": "© 2026 Centrank. Hecho con Next.js + Supabase."
+  },
+  "Auth": {
+    "loginTitle": "Iniciar sesión",
+    "loginSubtitle": "Bienvenido de nuevo a Centrank.",
+    "signupTitle": "Crea tu cuenta",
+    "signupSubtitle": "Empieza gratis, sin tarjeta de crédito.",
+    "email": "Correo electrónico",
+    "password": "Contraseña",
+    "loginButton": "Iniciar sesión",
+    "signupButton": "Registrarse",
+    "processing": "Procesando...",
+    "or": "o",
+    "google": "Continuar con Google",
+    "noAccount": "¿No tienes cuenta?",
+    "haveAccount": "¿Ya tienes cuenta?",
+    "notConfigured": "Supabase aún no está configurado: rellena .env.local para habilitar el inicio de sesión.",
+    "signupSuccess": "¡Registro exitoso! Revisa tu correo para confirmar.",
+    "genericError": "Algo salió mal"
+  },
+  "LangSwitcher": {
+    "label": "Idioma"
+  }
+}

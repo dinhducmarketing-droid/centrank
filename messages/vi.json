@@ -1,0 +1,127 @@
+{
+  "Nav": {
+    "features": "Tính năng",
+    "how": "Cách hoạt động",
+    "pricing": "Bảng giá",
+    "faq": "FAQ",
+    "login": "Đăng nhập",
+    "signup": "Đăng ký"
+  },
+  "Hero": {
+    "badge": "SEO + AI + Google · một cổng duy nhất",
+    "title1": "Hợp nhất SEO & Marketing",
+    "title2": "về một cổng duy nhất",
+    "subtitle": "Kết nối Google Search Console, Analytics và Ads chỉ một lần. Theo dõi thứ hạng từ khóa và sản xuất nội dung chuẩn SEO — tất cả trong một giao diện, thay cho hàng chục công cụ rời rạc.",
+    "ctaPrimary": "Bắt đầu miễn phí",
+    "ctaSecondary": "Xem demo dashboard",
+    "trust1": "Miễn phí để bắt đầu",
+    "trust2": "Không cần thẻ tín dụng",
+    "trust3": "Dữ liệu được mã hóa"
+  },
+  "Features": {
+    "label": "Tính năng",
+    "title": "Một nền tảng, trọn vẹn quy trình SEO",
+    "subtitle": "Từ theo dõi thứ hạng đến sản xuất nội dung — mọi công cụ được đặt trong cùng một quy trình mạch lạc, dễ kiểm soát.",
+    "f1Title": "Kết nối Google một lần",
+    "f1Desc": "Liên kết Search Console, Analytics và Google Ads chỉ một lần. Mọi số liệu được đồng bộ về cùng một nơi — không còn đăng nhập rải rác qua nhiều công cụ.",
+    "f2Title": "Theo dõi thứ hạng từ khóa",
+    "f2Desc": "Vị trí trung bình lấy trực tiếp từ Search Console, lưu lịch sử và trực quan hóa theo thời gian.",
+    "f3Title": "Sản xuất nội dung với AI",
+    "f3Desc": "Từ dàn ý đến bài hoàn chỉnh chuẩn SEO, đúng giọng website của bạn. Bạn luôn duyệt trước khi xuất bản.",
+    "f4Title": "Dashboard hợp nhất",
+    "f4Desc": "Thứ hạng, traffic và chi phí quảng cáo hiển thị cạnh nhau — đánh giá hiệu quả organic và paid chỉ trong một màn hình."
+  },
+  "Stats": {
+    "s1Value": "4 kênh",
+    "s1Label": "Google hợp nhất một cổng",
+    "s2Value": "Top 100",
+    "s2Label": "theo dõi thứ hạng từ khóa",
+    "s3Value": "~60 giây",
+    "s3Label": "tạo một bài chuẩn SEO",
+    "s4Value": "Bảo mật",
+    "s4Label": "mã hóa & phân quyền dữ liệu"
+  },
+  "How": {
+    "label": "Cách hoạt động",
+    "title": "Bắt đầu chỉ trong ba bước",
+    "step1Title": "Kết nối tài khoản Google",
+    "step1Desc": "Cấp quyền Search Console và Analytics một cách an toàn chỉ trong vài giây — dữ liệu bắt đầu đồng bộ ngay.",
+    "step2Title": "Theo dõi & phân tích",
+    "step2Desc": "Thêm từ khóa và xem thứ hạng, traffic được cập nhật hằng ngày trên một dashboard hợp nhất.",
+    "step3Title": "Sản xuất & tối ưu nội dung",
+    "step3Desc": "Dùng AI viết bài chuẩn SEO đúng giọng thương hiệu, duyệt lại và xuất bản."
+  },
+  "Pricing": {
+    "label": "Bảng giá",
+    "title": "Giá đơn giản, minh bạch",
+    "subtitle": "Bắt đầu miễn phí, nâng cấp khi cần.",
+    "popular": "Phổ biến nhất",
+    "freeName": "Free",
+    "freeDesc": "Trải nghiệm đầy đủ với một website.",
+    "freeCta": "Bắt đầu miễn phí",
+    "freeFeatures": ["1 website", "20 từ khóa", "5 bài AI/tháng", "Search Console"],
+    "proName": "Pro",
+    "proDesc": "Dành cho doanh nghiệp & marketer.",
+    "proCta": "Dùng thử Pro",
+    "proFeatures": ["10 website", "500 từ khóa", "100 bài AI/tháng", "Analytics + Ads", "Báo cáo hợp nhất"],
+    "agencyName": "Agency",
+    "agencyDesc": "Dành cho agency quản lý nhiều khách hàng.",
+    "agencyCta": "Liên hệ",
+    "agencyFeatures": ["100 website", "5.000 từ khóa", "1.000 bài AI/tháng", "Thành viên & phân quyền", "Ưu tiên hỗ trợ"]
+  },
+  "Faq": {
+    "title": "Câu hỏi thường gặp",
+    "q1": "Dữ liệu thứ hạng từ khóa lấy từ đâu?",
+    "a1": "Trực tiếp từ Google Search Console (vị trí trung bình) — nguồn chính thức của Google, chính xác và miễn phí. Về sau có thể tích hợp thêm SERP API để đo thứ hạng theo thời điểm nếu bạn cần.",
+    "q2": "Nội dung do AI viết có bảo đảm chất lượng không?",
+    "a2": "AI xây dàn ý rồi viết theo giọng văn website của bạn. Quy trình luôn có bước bạn duyệt và chỉnh sửa trước khi xuất bản, kèm kiểm tra trùng lặp — bạn giữ toàn quyền kiểm soát.",
+    "q3": "Dữ liệu Google của tôi có được bảo vệ không?",
+    "a3": "Có. Token truy cập được mã hóa khi lưu trữ, dữ liệu mỗi khách hàng được cách ly hoàn toàn, và nền tảng chỉ đọc đúng phạm vi bạn cấp quyền.",
+    "q4": "Tôi có cần cài đặt phần mềm không?",
+    "a4": "Không. Đây là nền tảng web — chỉ cần trình duyệt trên máy tính hay điện thoại là sử dụng được, luôn cập nhật phiên bản mới nhất."
+  },
+  "Cta": {
+    "title": "Sẵn sàng hợp nhất công việc SEO của bạn?",
+    "subtitle": "Tạo tài khoản miễn phí và kết nối Google chỉ trong vài phút.",
+    "button": "Bắt đầu miễn phí"
+  },
+  "Footer": {
+    "tagline": "Cổng quản lý SEO & Marketing hợp nhất.",
+    "product": "Sản phẩm",
+    "resources": "Tài nguyên",
+    "company": "Công ty",
+    "linkFeatures": "Tính năng",
+    "linkPricing": "Bảng giá",
+    "linkDashboard": "Dashboard",
+    "linkConnect": "Kết nối Google",
+    "linkGuide": "Hướng dẫn",
+    "linkBlog": "Blog SEO",
+    "linkStatus": "Trạng thái",
+    "linkContact": "Liên hệ",
+    "linkAbout": "Về chúng tôi",
+    "linkTerms": "Điều khoản",
+    "linkPrivacy": "Bảo mật",
+    "copyright": "© 2026 Centrank. Xây bằng Next.js + Supabase."
+  },
+  "Auth": {
+    "loginTitle": "Đăng nhập",
+    "loginSubtitle": "Chào mừng trở lại Centrank.",
+    "signupTitle": "Tạo tài khoản",
+    "signupSubtitle": "Bắt đầu miễn phí, không cần thẻ tín dụng.",
+    "email": "Email",
+    "password": "Mật khẩu",
+    "loginButton": "Đăng nhập",
+    "signupButton": "Đăng ký",
+    "processing": "Đang xử lý...",
+    "or": "hoặc",
+    "google": "Tiếp tục với Google",
+    "noAccount": "Chưa có tài khoản?",
+    "haveAccount": "Đã có tài khoản?",
+    "notConfigured": "Chưa cấu hình Supabase — hãy điền .env.local để bật đăng nhập.",
+    "signupSuccess": "Đăng ký thành công! Kiểm tra email để xác nhận.",
+    "genericError": "Có lỗi xảy ra"
+  },
+  "LangSwitcher": {
+    "label": "Ngôn ngữ"
+  }
+}

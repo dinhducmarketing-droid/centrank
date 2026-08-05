@@ -1,0 +1,127 @@
+{
+  "Nav": {
+    "features": "Recursos",
+    "how": "Como funciona",
+    "pricing": "Preços",
+    "faq": "Perguntas",
+    "login": "Entrar",
+    "signup": "Cadastrar"
+  },
+  "Hero": {
+    "badge": "SEO + IA + Google · um único portal",
+    "title1": "Unifique seu SEO e Marketing",
+    "title2": "em um único portal",
+    "subtitle": "Conecte o Google Search Console, Analytics e Ads uma única vez. Acompanhe o ranking de palavras-chave e produza conteúdo otimizado para SEO — tudo em uma interface, em vez de dezenas de ferramentas espalhadas.",
+    "ctaPrimary": "Começar grátis",
+    "ctaSecondary": "Ver painel de demonstração",
+    "trust1": "Grátis para começar",
+    "trust2": "Sem cartão de crédito",
+    "trust3": "Dados criptografados"
+  },
+  "Features": {
+    "label": "Recursos",
+    "title": "Uma plataforma, todo o fluxo de SEO",
+    "subtitle": "Do acompanhamento de posições à produção de conteúdo — cada ferramenta vive no mesmo fluxo coerente e controlável.",
+    "f1Title": "Conecte o Google uma vez",
+    "f1Desc": "Vincule Search Console, Analytics e Google Ads uma única vez. Cada métrica sincroniza em um só lugar — sem logins espalhados por várias ferramentas.",
+    "f2Title": "Acompanhe o ranking de palavras-chave",
+    "f2Desc": "Posições médias direto do Search Console, com histórico salvo e visualizado ao longo do tempo.",
+    "f3Title": "Produza conteúdo com IA",
+    "f3Desc": "Do esboço a um artigo finalizado e otimizado para SEO, na voz do seu site. Você sempre revisa antes de publicar.",
+    "f4Title": "Painel unificado",
+    "f4Desc": "Posições, tráfego e gasto com anúncios lado a lado — meça o desempenho orgânico e pago em uma única visão."
+  },
+  "Stats": {
+    "s1Value": "4 canais",
+    "s1Label": "Google unificado em um portal",
+    "s2Value": "Top 100",
+    "s2Label": "acompanhamento de posições",
+    "s3Value": "~60 s",
+    "s3Label": "para redigir um artigo de SEO",
+    "s4Value": "Seguro",
+    "s4Label": "dados criptografados e com permissões"
+  },
+  "How": {
+    "label": "Como funciona",
+    "title": "Comece em três passos",
+    "step1Title": "Conecte sua conta Google",
+    "step1Desc": "Conceda acesso seguro ao Search Console e Analytics em segundos — os dados começam a sincronizar na hora.",
+    "step2Title": "Acompanhe e analise",
+    "step2Desc": "Adicione palavras-chave e veja posições e tráfego atualizados diariamente em um painel unificado.",
+    "step3Title": "Produza e otimize conteúdo",
+    "step3Desc": "Use a IA para escrever artigos otimizados na voz da sua marca, revise e publique."
+  },
+  "Pricing": {
+    "label": "Preços",
+    "title": "Preços simples e transparentes",
+    "subtitle": "Comece grátis, faça upgrade quando precisar.",
+    "popular": "Mais popular",
+    "freeName": "Free",
+    "freeDesc": "Experiência completa para um site.",
+    "freeCta": "Começar grátis",
+    "freeFeatures": ["1 site", "20 palavras-chave", "5 artigos IA/mês", "Search Console"],
+    "proName": "Pro",
+    "proDesc": "Para empresas e profissionais de marketing.",
+    "proCta": "Testar Pro",
+    "proFeatures": ["10 sites", "500 palavras-chave", "100 artigos IA/mês", "Analytics + Ads", "Relatórios unificados"],
+    "agencyName": "Agency",
+    "agencyDesc": "Para agências com muitos clientes.",
+    "agencyCta": "Fale conosco",
+    "agencyFeatures": ["100 sites", "5.000 palavras-chave", "1.000 artigos IA/mês", "Equipe e permissões", "Suporte prioritário"]
+  },
+  "Faq": {
+    "title": "Perguntas frequentes",
+    "q1": "De onde vêm os dados de ranking?",
+    "a1": "Direto do Google Search Console (posição média) — a fonte oficial do Google, precisa e gratuita. Depois você pode adicionar uma SERP API para posições em tempo real, se precisar.",
+    "q2": "O conteúdo escrito por IA tem boa qualidade?",
+    "a2": "A IA cria um esboço e depois escreve na voz do seu site. O fluxo sempre inclui uma etapa em que você revisa e edita antes de publicar, além de uma verificação de duplicidade — você mantém o controle total.",
+    "q3": "Meus dados do Google estão protegidos?",
+    "a3": "Sim. Os tokens de acesso são criptografados em repouso, os dados de cada cliente ficam totalmente isolados, e a plataforma lê apenas o escopo exato que você concede.",
+    "q4": "Preciso instalar algum software?",
+    "a4": "Não. É uma plataforma web — basta um navegador no computador ou celular, sempre na versão mais recente."
+  },
+  "Cta": {
+    "title": "Pronto para unificar seu trabalho de SEO?",
+    "subtitle": "Crie uma conta grátis e conecte o Google em poucos minutos.",
+    "button": "Começar grátis"
+  },
+  "Footer": {
+    "tagline": "O portal unificado de SEO e Marketing.",
+    "product": "Produto",
+    "resources": "Recursos",
+    "company": "Empresa",
+    "linkFeatures": "Recursos",
+    "linkPricing": "Preços",
+    "linkDashboard": "Painel",
+    "linkConnect": "Conectar Google",
+    "linkGuide": "Guias",
+    "linkBlog": "Blog SEO",
+    "linkStatus": "Status",
+    "linkContact": "Contato",
+    "linkAbout": "Sobre nós",
+    "linkTerms": "Termos",
+    "linkPrivacy": "Privacidade",
+    "copyright": "© 2026 Centrank. Feito com Next.js + Supabase."
+  },
+  "Auth": {
+    "loginTitle": "Entrar",
+    "loginSubtitle": "Bem-vindo de volta ao Centrank.",
+    "signupTitle": "Crie sua conta",
+    "signupSubtitle": "Comece grátis, sem cartão de crédito.",
+    "email": "E-mail",
+    "password": "Senha",
+    "loginButton": "Entrar",
+    "signupButton": "Cadastrar",
+    "processing": "Processando...",
+    "or": "ou",
+    "google": "Continuar com Google",
+    "noAccount": "Não tem conta?",
+    "haveAccount": "Já tem conta?",
+    "notConfigured": "O Supabase ainda não está configurado — preencha .env.local para ativar o login.",
+    "signupSuccess": "Cadastro concluído! Verifique seu e-mail para confirmar.",
+    "genericError": "Algo deu errado"
+  },
+  "LangSwitcher": {
+    "label": "Idioma"
+  }
+}

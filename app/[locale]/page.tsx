@@ -1,7 +1,9 @@
-import Link from "next/link";
+import { getTranslations, setRequestLocale } from "next-intl/server";
+import { Link } from "@/i18n/navigation";
 import { Button } from "@/components/ui/button";
 import { Reveal } from "@/components/reveal";
 import { ThemeToggle } from "@/components/theme-toggle";
+import { LanguageSwitcher } from "@/components/language-switcher";
 import { HeroPreview } from "@/components/hero-preview";
 import { LogoMark } from "@/components/logo";
 import {
@@ -16,120 +18,72 @@ import {
   Globe,
 } from "lucide-react";
 
-const features = [
-  {
-    icon: Plug,
-    title: "Kết nối Google một lần",
-    desc: "Liên kết Search Console, Analytics và Google Ads chỉ một lần. Mọi số liệu được đồng bộ về cùng một nơi — không còn đăng nhập rải rác qua nhiều công cụ.",
-    span: "md:col-span-2",
-  },
-  {
-    icon: Search,
-    title: "Theo dõi thứ hạng từ khóa",
-    desc: "Vị trí trung bình lấy trực tiếp từ Search Console, lưu lịch sử và trực quan hóa theo thời gian.",
-    span: "",
-  },
-  {
-    icon: Sparkles,
-    title: "Sản xuất nội dung với AI",
-    desc: "Từ dàn ý đến bài hoàn chỉnh chuẩn SEO, đúng giọng website của bạn. Bạn luôn duyệt trước khi xuất bản.",
-    span: "",
-  },
-  {
-    icon: BarChart3,
-    title: "Dashboard hợp nhất",
-    desc: "Thứ hạng, traffic và chi phí quảng cáo hiển thị cạnh nhau — đánh giá hiệu quả organic và paid chỉ trong một màn hình.",
-    span: "md:col-span-2",
-  },
-];
+export default async function Home({
+  params,
+}: {
+  params: Promise<{ locale: string }>;
+}) {
+  const { locale } = await params;
+  setRequestLocale(locale);
+  const t = await getTranslations();
 
-const steps = [
-  {
-    n: "01",
-    title: "Kết nối tài khoản Google",
-    desc: "Cấp quyền Search Console và Analytics một cách an toàn chỉ trong vài giây — dữ liệu bắt đầu đồng bộ ngay.",
-  },
-  {
-    n: "02",
-    title: "Theo dõi & phân tích",
-    desc: "Thêm từ khóa và xem thứ hạng, traffic được cập nhật hằng ngày trên một dashboard hợp nhất.",
-  },
-  {
-    n: "03",
-    title: "Sản xuất & tối ưu nội dung",
-    desc: "Dùng AI viết bài chuẩn SEO đúng giọng thương hiệu, duyệt lại và xuất bản.",
-  },
-];
+  const features = [
+    { icon: Plug, title: t("Features.f1Title"), desc: t("Features.f1Desc"), span: "md:col-span-2" },
+    { icon: Search, title: t("Features.f2Title"), desc: t("Features.f2Desc"), span: "" },
+    { icon: Sparkles, title: t("Features.f3Title"), desc: t("Features.f3Desc"), span: "" },
+    { icon: BarChart3, title: t("Features.f4Title"), desc: t("Features.f4Desc"), span: "md:col-span-2" },
+  ];
 
-const stats = [
-  { icon: Globe, value: "4 kênh", label: "Google hợp nhất một cổng" },
-  { icon: Search, value: "Top 100", label: "theo dõi thứ hạng từ khóa" },
-  { icon: Zap, value: "~60 giây", label: "tạo một bài chuẩn SEO" },
-  { icon: ShieldCheck, value: "Bảo mật", label: "mã hóa & phân quyền dữ liệu" },
-];
+  const stats = [
+    { icon: Globe, value: t("Stats.s1Value"), label: t("Stats.s1Label") },
+    { icon: Search, value: t("Stats.s2Value"), label: t("Stats.s2Label") },
+    { icon: Zap, value: t("Stats.s3Value"), label: t("Stats.s3Label") },
+    { icon: ShieldCheck, value: t("Stats.s4Value"), label: t("Stats.s4Label") },
+  ];
 
-const plans = [
-  {
-    name: "Free",
-    price: "0đ",
-    suffix: "",
-    desc: "Trải nghiệm đầy đủ với một website.",
-    features: ["1 website", "20 từ khóa", "5 bài AI/tháng", "Search Console"],
-    cta: "Bắt đầu miễn phí",
-    highlight: false,
-  },
-  {
-    name: "Pro",
-    price: "299k",
-    suffix: "/tháng",
-    desc: "Dành cho doanh nghiệp & marketer.",
-    features: [
-      "10 website",
-      "500 từ khóa",
-      "100 bài AI/tháng",
-      "Analytics + Ads",
-      "Báo cáo hợp nhất",
-    ],
-    cta: "Dùng thử Pro",
-    highlight: true,
-  },
-  {
-    name: "Agency",
-    price: "899k",
-    suffix: "/tháng",
-    desc: "Dành cho agency quản lý nhiều khách hàng.",
-    features: [
-      "100 website",
-      "5.000 từ khóa",
-      "1.000 bài AI/tháng",
-      "Thành viên & phân quyền",
-      "Ưu tiên hỗ trợ",
-    ],
-    cta: "Liên hệ",
-    highlight: false,
-  },
-];
+  const steps = [
+    { n: "01", title: t("How.step1Title"), desc: t("How.step1Desc") },
+    { n: "02", title: t("How.step2Title"), desc: t("How.step2Desc") },
+    { n: "03", title: t("How.step3Title"), desc: t("How.step3Desc") },
+  ];
 
-const faqs = [
-  {
-    q: "Dữ liệu thứ hạng từ khóa lấy từ đâu?",
-    a: "Trực tiếp từ Google Search Console (vị trí trung bình) — nguồn chính thức của Google, chính xác và miễn phí. Về sau có thể tích hợp thêm SERP API để đo thứ hạng theo thời điểm nếu bạn cần.",
-  },
-  {
-    q: "Nội dung do AI viết có bảo đảm chất lượng không?",
-    a: "AI xây dàn ý rồi viết theo giọng văn website của bạn. Quy trình luôn có bước bạn duyệt và chỉnh sửa trước khi xuất bản, kèm kiểm tra trùng lặp — bạn giữ toàn quyền kiểm soát.",
-  },
-  {
-    q: "Dữ liệu Google của tôi có được bảo vệ không?",
-    a: "Có. Token truy cập được mã hóa khi lưu trữ, dữ liệu mỗi khách hàng được cách ly hoàn toàn, và nền tảng chỉ đọc đúng phạm vi bạn cấp quyền.",
-  },
-  {
-    q: "Tôi có cần cài đặt phần mềm không?",
-    a: "Không. Đây là nền tảng web — chỉ cần trình duyệt trên máy tính hay điện thoại là sử dụng được, luôn cập nhật phiên bản mới nhất.",
-  },
-];
+  const plans = [
+    {
+      name: t("Pricing.freeName"),
+      price: "0đ",
+      suffix: "",
+      desc: t("Pricing.freeDesc"),
+      features: t.raw("Pricing.freeFeatures") as string[],
+      cta: t("Pricing.freeCta"),
+      highlight: false,
+    },
+    {
+      name: t("Pricing.proName"),
+      price: "299k",
+      suffix: "/mo",
+      desc: t("Pricing.proDesc"),
+      features: t.raw("Pricing.proFeatures") as string[],
+      cta: t("Pricing.proCta"),
+      highlight: true,
+    },
+    {
+      name: t("Pricing.agencyName"),
+      price: "899k",
+      suffix: "/mo",
+      desc: t("Pricing.agencyDesc"),
+      features: t.raw("Pricing.agencyFeatures") as string[],
+      cta: t("Pricing.agencyCta"),
+      highlight: false,
+    },
+  ];
 
-export default function Home() {
+  const faqs = [
+    { q: t("Faq.q1"), a: t("Faq.a1") },
+    { q: t("Faq.q2"), a: t("Faq.a2") },
+    { q: t("Faq.q3"), a: t("Faq.a3") },
+    { q: t("Faq.q4"), a: t("Faq.a4") },
+  ];
+
   return (
     <div className="flex flex-col">
       {/* ===== Header ===== */}
@@ -141,25 +95,26 @@ export default function Home() {
           </Link>
           <nav className="hidden items-center gap-8 text-sm font-medium text-muted-foreground md:flex">
             <a href="#features" className="transition-colors hover:text-foreground">
-              Tính năng
+              {t("Nav.features")}
             </a>
             <a href="#how" className="transition-colors hover:text-foreground">
-              Cách hoạt động
+              {t("Nav.how")}
             </a>
             <a href="#pricing" className="transition-colors hover:text-foreground">
-              Bảng giá
+              {t("Nav.pricing")}
             </a>
             <a href="#faq" className="transition-colors hover:text-foreground">
-              FAQ
+              {t("Nav.faq")}
             </a>
           </nav>
           <div className="flex items-center gap-1">
+            <LanguageSwitcher />
             <ThemeToggle />
             <Link href="/login" className="hidden sm:block">
-              <Button variant="ghost">Đăng nhập</Button>
+              <Button variant="ghost">{t("Nav.login")}</Button>
             </Link>
             <Link href="/signup">
-              <Button>Đăng ký</Button>
+              <Button>{t("Nav.signup")}</Button>
             </Link>
           </div>
         </div>
@@ -177,43 +132,41 @@ export default function Home() {
                 <span className="absolute inline-flex size-full animate-ping rounded-full bg-primary opacity-75" />
                 <span className="relative inline-flex size-2 rounded-full bg-primary" />
               </span>
-              Nền tảng quản lý SEO &amp; Marketing hợp nhất
+              {t("Hero.badge")}
             </div>
 
             <h1 className="mt-6 text-4xl font-bold leading-[1.1] tracking-tight sm:text-5xl lg:text-6xl">
-              Hợp nhất SEO &amp; Marketing
+              {t("Hero.title1")}
               <br />
-              <span className="text-gradient">về một cổng duy nhất</span>
+              <span className="text-gradient">{t("Hero.title2")}</span>
             </h1>
 
             <p className="mt-6 max-w-xl text-lg text-muted-foreground">
-              Kết nối Google Search Console, Analytics và Ads chỉ một lần. Theo
-              dõi thứ hạng từ khóa và sản xuất nội dung chuẩn SEO — tất cả trong
-              một giao diện, thay cho hàng chục công cụ rời rạc.
+              {t("Hero.subtitle")}
             </p>
 
             <div className="mt-8 flex flex-wrap gap-3">
               <Link href="/signup">
                 <Button size="lg" className="gap-2">
-                  Bắt đầu miễn phí <ArrowRight className="size-4" />
+                  {t("Hero.ctaPrimary")} <ArrowRight className="size-4" />
                 </Button>
               </Link>
               <Link href="/dashboard">
                 <Button size="lg" variant="outline">
-                  Xem demo dashboard
+                  {t("Hero.ctaSecondary")}
                 </Button>
               </Link>
             </div>
 
-            <div className="mt-6 flex items-center gap-4 text-sm text-muted-foreground">
+            <div className="mt-6 flex flex-wrap items-center gap-4 text-sm text-muted-foreground">
               <span className="flex items-center gap-1.5">
-                <Check className="size-4 text-primary" /> Miễn phí để bắt đầu
+                <Check className="size-4 text-primary" /> {t("Hero.trust1")}
               </span>
               <span className="flex items-center gap-1.5">
-                <Check className="size-4 text-primary" /> Không cần thẻ tín dụng
+                <Check className="size-4 text-primary" /> {t("Hero.trust2")}
               </span>
               <span className="hidden items-center gap-1.5 sm:flex">
-                <Check className="size-4 text-primary" /> Dữ liệu được mã hóa
+                <Check className="size-4 text-primary" /> {t("Hero.trust3")}
               </span>
             </div>
           </div>
@@ -245,15 +198,12 @@ export default function Home() {
       <section id="features" className="mx-auto max-w-6xl px-4 py-24">
         <Reveal className="mx-auto max-w-2xl text-center">
           <div className="text-sm font-semibold uppercase tracking-wider text-primary">
-            Tính năng
+            {t("Features.label")}
           </div>
           <h2 className="mt-2 text-3xl font-bold tracking-tight sm:text-4xl">
-            Một nền tảng, trọn vẹn quy trình SEO
+            {t("Features.title")}
           </h2>
-          <p className="mt-3 text-muted-foreground">
-            Từ theo dõi thứ hạng đến sản xuất nội dung — mọi công cụ được đặt
-            trong cùng một quy trình mạch lạc, dễ kiểm soát.
-          </p>
+          <p className="mt-3 text-muted-foreground">{t("Features.subtitle")}</p>
         </Reveal>
 
         <div className="mt-14 grid gap-5 md:grid-cols-3">
@@ -276,10 +226,10 @@ export default function Home() {
         <div className="mx-auto max-w-6xl px-4 py-24">
           <Reveal className="mx-auto max-w-2xl text-center">
             <div className="text-sm font-semibold uppercase tracking-wider text-primary">
-              Cách hoạt động
+              {t("How.label")}
             </div>
             <h2 className="mt-2 text-3xl font-bold tracking-tight sm:text-4xl">
-              Bắt đầu chỉ trong ba bước
+              {t("How.title")}
             </h2>
           </Reveal>
 
@@ -301,14 +251,12 @@ export default function Home() {
       <section id="pricing" className="mx-auto max-w-6xl px-4 py-24">
         <Reveal className="mx-auto max-w-2xl text-center">
           <div className="text-sm font-semibold uppercase tracking-wider text-primary">
-            Bảng giá
+            {t("Pricing.label")}
           </div>
           <h2 className="mt-2 text-3xl font-bold tracking-tight sm:text-4xl">
-            Giá đơn giản, minh bạch
+            {t("Pricing.title")}
           </h2>
-          <p className="mt-3 text-muted-foreground">
-            Bắt đầu miễn phí, nâng cấp khi cần.
-          </p>
+          <p className="mt-3 text-muted-foreground">{t("Pricing.subtitle")}</p>
         </Reveal>
 
         <div className="mt-14 grid gap-6 md:grid-cols-3">
@@ -323,7 +271,7 @@ export default function Home() {
               >
                 {p.highlight && (
                   <span className="absolute -top-3 left-1/2 -translate-x-1/2 rounded-full bg-brand-gradient px-3 py-1 text-xs font-medium text-white shadow">
-                    Phổ biến nhất
+                    {t("Pricing.popular")}
                   </span>
                 )}
                 <div className="text-lg font-semibold">{p.name}</div>
@@ -362,7 +310,7 @@ export default function Home() {
         <div className="mx-auto max-w-3xl px-4 py-24">
           <Reveal className="text-center">
             <h2 className="text-3xl font-bold tracking-tight sm:text-4xl">
-              Câu hỏi thường gặp
+              {t("Faq.title")}
             </h2>
           </Reveal>
           <div className="mt-10 space-y-3">
@@ -390,17 +338,17 @@ export default function Home() {
             <div className="pointer-events-none absolute inset-0 bg-grid opacity-20" />
             <div className="relative">
               <h2 className="text-3xl font-bold tracking-tight sm:text-4xl">
-                Sẵn sàng hợp nhất công việc SEO của bạn?
+                {t("Cta.title")}
               </h2>
               <p className="mx-auto mt-3 max-w-xl text-white/80">
-                Tạo tài khoản miễn phí và kết nối Google chỉ trong vài phút.
+                {t("Cta.subtitle")}
               </p>
               <Link href="/signup" className="mt-8 inline-block">
                 <Button
                   size="lg"
                   className="gap-2 bg-white text-primary hover:bg-white/90"
                 >
-                  Bắt đầu miễn phí <ArrowRight className="size-4" />
+                  {t("Cta.button")} <ArrowRight className="size-4" />
                 </Button>
               </Link>
             </div>
@@ -417,25 +365,39 @@ export default function Home() {
               Centrank
             </div>
             <p className="mt-3 max-w-xs text-sm text-muted-foreground">
-              Cổng quản lý SEO &amp; Marketing hợp nhất cho website Việt.
+              {t("Footer.tagline")}
             </p>
           </div>
           <FooterCol
-            title="Sản phẩm"
-            links={["Tính năng", "Bảng giá", "Dashboard", "Kết nối Google"]}
+            title={t("Footer.product")}
+            links={[
+              t("Footer.linkFeatures"),
+              t("Footer.linkPricing"),
+              t("Footer.linkDashboard"),
+              t("Footer.linkConnect"),
+            ]}
           />
           <FooterCol
-            title="Tài nguyên"
-            links={["Hướng dẫn", "Blog SEO", "Trạng thái", "Liên hệ"]}
+            title={t("Footer.resources")}
+            links={[
+              t("Footer.linkGuide"),
+              t("Footer.linkBlog"),
+              t("Footer.linkStatus"),
+              t("Footer.linkContact"),
+            ]}
           />
           <FooterCol
-            title="Công ty"
-            links={["Về chúng tôi", "Điều khoản", "Bảo mật"]}
+            title={t("Footer.company")}
+            links={[
+              t("Footer.linkAbout"),
+              t("Footer.linkTerms"),
+              t("Footer.linkPrivacy"),
+            ]}
           />
         </div>
         <div className="border-t">
           <div className="mx-auto max-w-6xl px-4 py-6 text-center text-sm text-muted-foreground">
-            © 2026 Centrank. Xây bằng Next.js + Supabase.
+            {t("Footer.copyright")}
           </div>
         </div>
       </footer>

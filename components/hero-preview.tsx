@@ -26,9 +26,9 @@ export function HeroPreview() {
             Centrank
           </div>
           {[
-            { icon: LayoutDashboard, label: "Tổng quan", active: true },
-            { icon: Search, label: "Thứ hạng" },
-            { icon: Sparkles, label: "Viết bài AI" },
+            { icon: LayoutDashboard, label: "Overview", active: true },
+            { icon: Search, label: "Rankings" },
+            { icon: Sparkles, label: "AI Writer" },
           ].map((it) => (
             <div
               key={it.label}
@@ -49,8 +49,8 @@ export function HeroPreview() {
           {/* KPI tiles */}
           <div className="grid grid-cols-3 gap-3">
             {[
-              { label: "Clicks", value: "12.480", up: "8,2%" },
-              { label: "Người dùng", value: "8.913", up: "3,1%" },
+              { label: "Clicks", value: "12,480", up: "8.2%" },
+              { label: "Users", value: "8,913", up: "3.1%" },
               { label: "Top 10", value: "37", up: "5" },
             ].map((k) => (
               <div key={k.label} className="rounded-lg border p-3">
@@ -69,7 +69,7 @@ export function HeroPreview() {
           {/* Biểu đồ area SVG */}
           <div className="rounded-lg border p-3">
             <div className="mb-2 flex items-center justify-between">
-              <span className="text-xs font-medium">Traffic 7 ngày</span>
+              <span className="text-xs font-medium">Traffic (7d)</span>
               <span className="text-[10px] text-muted-foreground">
                 Organic vs Paid
               </span>
@@ -113,9 +113,9 @@ export function HeroPreview() {
           {/* Keyword list */}
           <div className="space-y-2 rounded-lg border p-3">
             {[
-              { t: "dịch vụ seo hà nội", p: 3, c: "+2" },
-              { t: "phần mềm quản lý seo", p: 5, c: "+4" },
-              { t: "viết bài chuẩn seo", p: 11, c: "+6" },
+              { t: "seo services", p: 3, c: "+2" },
+              { t: "seo management software", p: 5, c: "+4" },
+              { t: "seo content writing", p: 11, c: "+6" },
             ].map((k) => (
               <div
                 key={k.t}
@@ -142,8 +142,8 @@ export function HeroPreview() {
           <Sparkles className="size-4" />
         </span>
         <div className="text-xs">
-          <div className="font-semibold">AI vừa viết xong</div>
-          <div className="text-muted-foreground">Bài chuẩn SEO 1.200 từ</div>
+          <div className="font-semibold">AI just finished</div>
+          <div className="text-muted-foreground">1,200-word SEO article</div>
         </div>
       </div>
     </div>

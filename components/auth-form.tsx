@@ -1,9 +1,9 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { useRouter } from "next/navigation";
-import Link from "next/link";
+import { useTranslations } from "next-intl";
 import { toast } from "sonner";
+import { Link, useRouter } from "@/i18n/navigation";
 import { createClient } from "@/lib/supabase/client";
 import { isSupabaseConfigured } from "@/lib/config";
 import { Button } from "@/components/ui/button";
@@ -41,6 +41,7 @@ function GoogleIcon() {
 }
 
 export function AuthForm({ mode }: { mode: "login" | "signup" }) {
+  const t = useTranslations("Auth");
   const router = useRouter();
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
@@ -61,7 +62,7 @@ export function AuthForm({ mode }: { mode: "login" | "signup" }) {
   async function handleSubmit(e: React.FormEvent) {
     e.preventDefault();
     if (!configured) {
-      toast.error("Chưa cấu hình Supabase. Điền .env.local rồi thử lại.");
+      toast.error(t("notConfigured"));
       return;
     }
     setLoading(true);
@@ -70,7 +71,7 @@ export function AuthForm({ mode }: { mode: "login" | "signup" }) {
       if (mode === "signup") {
         const { error } = await supabase.auth.signUp({ email, password });
         if (error) throw error;
-        toast.success("Đăng ký thành công! Kiểm tra email để xác nhận.");
+        toast.success(t("signupSuccess"));
         router.push(getNext());
       } else {
         const { error } = await supabase.auth.signInWithPassword({
@@ -81,7 +82,7 @@ export function AuthForm({ mode }: { mode: "login" | "signup" }) {
         router.push(getNext());
       }
     } catch (err) {
-      toast.error(err instanceof Error ? err.message : "Có lỗi xảy ra");
+      toast.error(err instanceof Error ? err.message : t("genericError"));
     } finally {
       setLoading(false);
     }
@@ -89,7 +90,7 @@ export function AuthForm({ mode }: { mode: "login" | "signup" }) {
 
   async function handleGoogle() {
     if (!configured) {
-      toast.error("Chưa cấu hình Supabase.");
+      toast.error(t("notConfigured"));
       return;
     }
     const supabase = createClient();
@@ -108,24 +109,21 @@ export function AuthForm({ mode }: { mode: "login" | "signup" }) {
     <Card className="w-full max-w-sm">
       <CardHeader>
         <CardTitle className="text-2xl">
-          {mode === "login" ? "Đăng nhập" : "Tạo tài khoản"}
+          {mode === "login" ? t("loginTitle") : t("signupTitle")}
         </CardTitle>
         <CardDescription>
-          {mode === "login"
-            ? "Chào mừng trở lại Centrank."
-            : "Bắt đầu miễn phí, không cần thẻ tín dụng."}
+          {mode === "login" ? t("loginSubtitle") : t("signupSubtitle")}
         </CardDescription>
       </CardHeader>
       <CardContent>
         {!configured && (
           <div className="mb-4 rounded-md border border-amber-300 bg-amber-50 p-3 text-sm text-amber-800">
-            ⚠️ Chưa cấu hình Supabase — hãy điền <code>.env.local</code> để bật
-            đăng nhập.
+            ⚠️ {t("notConfigured")}
           </div>
         )}
         <form onSubmit={handleSubmit} className="space-y-4">
           <div className="space-y-2">
-            <Label htmlFor="email">Email</Label>
+            <Label htmlFor="email">{t("email")}</Label>
             <Input
               id="email"
               type="email"
@@ -135,7 +133,7 @@ export function AuthForm({ mode }: { mode: "login" | "signup" }) {
             />
           </div>
           <div className="space-y-2">
-            <Label htmlFor="password">Mật khẩu</Label>
+            <Label htmlFor="password">{t("password")}</Label>
             <Input
               id="password"
               type="password"
@@ -147,15 +145,15 @@ export function AuthForm({ mode }: { mode: "login" | "signup" }) {
           </div>
           <Button type="submit" className="w-full" disabled={loading}>
             {loading
-              ? "Đang xử lý..."
+              ? t("processing")
               : mode === "login"
-                ? "Đăng nhập"
-                : "Đăng ký"}
+                ? t("loginButton")
+                : t("signupButton")}
           </Button>
         </form>
 
         <div className="my-4 flex items-center gap-2 text-xs text-muted-foreground">
-          <div className="h-px flex-1 bg-border" /> hoặc{" "}
+          <div className="h-px flex-1 bg-border" /> {t("or")}{" "}
           <div className="h-px flex-1 bg-border" />
         </div>
         <Button
@@ -165,22 +163,22 @@ export function AuthForm({ mode }: { mode: "login" | "signup" }) {
           type="button"
         >
           <GoogleIcon />
-          Tiếp tục với Google
+          {t("google")}
         </Button>
 
         <p className="mt-4 text-center text-sm text-muted-foreground">
           {mode === "login" ? (
             <>
-              Chưa có tài khoản?{" "}
+              {t("noAccount")}{" "}
               <Link href="/signup" className="text-primary underline">
-                Đăng ký
+                {t("signupButton")}
               </Link>
             </>
           ) : (
             <>
-              Đã có tài khoản?{" "}
+              {t("haveAccount")}{" "}
               <Link href="/login" className="text-primary underline">
-                Đăng nhập
+                {t("loginButton")}
               </Link>
             </>
           )}

@@ -1,0 +1,127 @@
+{
+  "Nav": {
+    "features": "Fonctionnalités",
+    "how": "Comment ça marche",
+    "pricing": "Tarifs",
+    "faq": "FAQ",
+    "login": "Se connecter",
+    "signup": "S'inscrire"
+  },
+  "Hero": {
+    "badge": "SEO + IA + Google · un seul portail",
+    "title1": "Unifiez votre SEO et Marketing",
+    "title2": "dans un seul portail",
+    "subtitle": "Connectez Google Search Console, Analytics et Ads une seule fois. Suivez le classement des mots-clés et produisez du contenu optimisé SEO — le tout dans une seule interface, au lieu de dizaines d'outils éparpillés.",
+    "ctaPrimary": "Commencer gratuitement",
+    "ctaSecondary": "Voir la démo",
+    "trust1": "Gratuit pour commencer",
+    "trust2": "Sans carte bancaire",
+    "trust3": "Données chiffrées"
+  },
+  "Features": {
+    "label": "Fonctionnalités",
+    "title": "Une plateforme, tout le flux SEO",
+    "subtitle": "Du suivi de positions à la production de contenu — chaque outil s'inscrit dans le même flux cohérent et maîtrisable.",
+    "f1Title": "Connectez Google une fois",
+    "f1Desc": "Reliez Search Console, Analytics et Google Ads une seule fois. Chaque métrique se synchronise au même endroit — fini les connexions dispersées.",
+    "f2Title": "Suivez le classement des mots-clés",
+    "f2Desc": "Positions moyennes directement depuis Search Console, avec historique enregistré et visualisé dans le temps.",
+    "f3Title": "Produisez du contenu avec l'IA",
+    "f3Desc": "Du plan à un article finalisé optimisé SEO, dans la voix de votre site. Vous validez toujours avant publication.",
+    "f4Title": "Tableau de bord unifié",
+    "f4Desc": "Positions, trafic et dépenses publicitaires côte à côte — mesurez l'organique et le payant en un seul coup d'œil."
+  },
+  "Stats": {
+    "s1Value": "4 canaux",
+    "s1Label": "Google unifié en un portail",
+    "s2Value": "Top 100",
+    "s2Label": "suivi des positions",
+    "s3Value": "~60 s",
+    "s3Label": "pour rédiger un article SEO",
+    "s4Value": "Sécurisé",
+    "s4Label": "données chiffrées et cloisonnées"
+  },
+  "How": {
+    "label": "Comment ça marche",
+    "title": "Commencez en trois étapes",
+    "step1Title": "Connectez votre compte Google",
+    "step1Desc": "Accordez un accès sécurisé à Search Console et Analytics en quelques secondes — les données se synchronisent aussitôt.",
+    "step2Title": "Suivez et analysez",
+    "step2Desc": "Ajoutez des mots-clés et suivez les positions et le trafic mis à jour chaque jour sur un tableau de bord unifié.",
+    "step3Title": "Produisez et optimisez le contenu",
+    "step3Desc": "Utilisez l'IA pour rédiger des articles optimisés dans la voix de votre marque, relisez et publiez."
+  },
+  "Pricing": {
+    "label": "Tarifs",
+    "title": "Tarifs simples et transparents",
+    "subtitle": "Commencez gratuitement, évoluez selon vos besoins.",
+    "popular": "Le plus populaire",
+    "freeName": "Free",
+    "freeDesc": "Expérience complète pour un site.",
+    "freeCta": "Commencer gratuitement",
+    "freeFeatures": ["1 site web", "20 mots-clés", "5 articles IA/mois", "Search Console"],
+    "proName": "Pro",
+    "proDesc": "Pour les entreprises et marketeurs.",
+    "proCta": "Essayer Pro",
+    "proFeatures": ["10 sites web", "500 mots-clés", "100 articles IA/mois", "Analytics + Ads", "Rapports unifiés"],
+    "agencyName": "Agency",
+    "agencyDesc": "Pour les agences multi-clients.",
+    "agencyCta": "Contactez-nous",
+    "agencyFeatures": ["100 sites web", "5 000 mots-clés", "1 000 articles IA/mois", "Équipe et permissions", "Support prioritaire"]
+  },
+  "Faq": {
+    "title": "Questions fréquentes",
+    "q1": "D'où viennent les données de classement ?",
+    "a1": "Directement de Google Search Console (position moyenne) — la source officielle de Google, précise et gratuite. Vous pourrez ajouter une SERP API plus tard pour des positions en temps réel si besoin.",
+    "q2": "Le contenu rédigé par l'IA est-il de qualité ?",
+    "a2": "L'IA construit un plan puis rédige dans la voix de votre site. Le flux comprend toujours une étape de relecture et d'édition avant publication, plus une vérification des doublons — vous gardez le contrôle total.",
+    "q3": "Mes données Google sont-elles protégées ?",
+    "a3": "Oui. Les jetons d'accès sont chiffrés au repos, les données de chaque client sont totalement isolées, et la plateforme ne lit que la portée exacte que vous accordez.",
+    "q4": "Dois-je installer un logiciel ?",
+    "a4": "Non. C'est une plateforme web — un simple navigateur sur votre ordinateur ou téléphone, toujours dans la dernière version."
+  },
+  "Cta": {
+    "title": "Prêt à unifier votre travail SEO ?",
+    "subtitle": "Créez un compte gratuit et connectez Google en quelques minutes.",
+    "button": "Commencer gratuitement"
+  },
+  "Footer": {
+    "tagline": "Le portail unifié SEO et Marketing.",
+    "product": "Produit",
+    "resources": "Ressources",
+    "company": "Entreprise",
+    "linkFeatures": "Fonctionnalités",
+    "linkPricing": "Tarifs",
+    "linkDashboard": "Tableau de bord",
+    "linkConnect": "Connecter Google",
+    "linkGuide": "Guides",
+    "linkBlog": "Blog SEO",
+    "linkStatus": "État",
+    "linkContact": "Contact",
+    "linkAbout": "À propos",
+    "linkTerms": "Conditions",
+    "linkPrivacy": "Confidentialité",
+    "copyright": "© 2026 Centrank. Conçu avec Next.js + Supabase."
+  },
+  "Auth": {
+    "loginTitle": "Se connecter",
+    "loginSubtitle": "Bon retour sur Centrank.",
+    "signupTitle": "Créez votre compte",
+    "signupSubtitle": "Commencez gratuitement, sans carte bancaire.",
+    "email": "E-mail",
+    "password": "Mot de passe",
+    "loginButton": "Se connecter",
+    "signupButton": "S'inscrire",
+    "processing": "Traitement...",
+    "or": "ou",
+    "google": "Continuer avec Google",
+    "noAccount": "Pas de compte ?",
+    "haveAccount": "Déjà un compte ?",
+    "notConfigured": "Supabase n'est pas encore configuré — remplissez .env.local pour activer la connexion.",
+    "signupSuccess": "Inscription réussie ! Vérifiez votre e-mail pour confirmer.",
+    "genericError": "Une erreur est survenue"
+  },
+  "LangSwitcher": {
+    "label": "Langue"
+  }
+}

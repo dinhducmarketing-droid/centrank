@@ -1,0 +1,127 @@
+{
+  "Nav": {
+    "features": "Features",
+    "how": "How it works",
+    "pricing": "Pricing",
+    "faq": "FAQ",
+    "login": "Log in",
+    "signup": "Sign up"
+  },
+  "Hero": {
+    "badge": "SEO + AI + Google · one single portal",
+    "title1": "Unify your SEO & Marketing",
+    "title2": "in one single portal",
+    "subtitle": "Connect Google Search Console, Analytics and Ads just once. Track keyword rankings and produce SEO-ready content — all in one interface, instead of dozens of scattered tools.",
+    "ctaPrimary": "Start for free",
+    "ctaSecondary": "View demo dashboard",
+    "trust1": "Free to start",
+    "trust2": "No credit card",
+    "trust3": "Data encrypted"
+  },
+  "Features": {
+    "label": "Features",
+    "title": "One platform, the whole SEO workflow",
+    "subtitle": "From rank tracking to content production — every tool lives in the same coherent, controllable workflow.",
+    "f1Title": "Connect Google once",
+    "f1Desc": "Link Search Console, Analytics and Google Ads a single time. Every metric syncs to one place — no more logging in across scattered tools.",
+    "f2Title": "Track keyword rankings",
+    "f2Desc": "Average positions straight from Search Console, with history saved and visualized over time.",
+    "f3Title": "Produce content with AI",
+    "f3Desc": "From outline to a finished, SEO-ready article in your website's voice. You always review before publishing.",
+    "f4Title": "Unified dashboard",
+    "f4Desc": "Rankings, traffic and ad spend side by side — measure organic vs paid performance in a single view."
+  },
+  "Stats": {
+    "s1Value": "4 channels",
+    "s1Label": "Google unified in one portal",
+    "s2Value": "Top 100",
+    "s2Label": "keyword rank tracking",
+    "s3Value": "~60 sec",
+    "s3Label": "to draft an SEO article",
+    "s4Value": "Secure",
+    "s4Label": "encrypted & scoped data"
+  },
+  "How": {
+    "label": "How it works",
+    "title": "Get started in three steps",
+    "step1Title": "Connect your Google account",
+    "step1Desc": "Securely grant Search Console and Analytics access in seconds — data starts syncing right away.",
+    "step2Title": "Track & analyze",
+    "step2Desc": "Add keywords and watch rankings and traffic update daily on one unified dashboard.",
+    "step3Title": "Produce & optimize content",
+    "step3Desc": "Use AI to write SEO-ready articles in your brand voice, review, and publish."
+  },
+  "Pricing": {
+    "label": "Pricing",
+    "title": "Simple, transparent pricing",
+    "subtitle": "Start for free, upgrade when you need to.",
+    "popular": "Most popular",
+    "freeName": "Free",
+    "freeDesc": "Full experience for one website.",
+    "freeCta": "Start for free",
+    "freeFeatures": ["1 website", "20 keywords", "5 AI articles/month", "Search Console"],
+    "proName": "Pro",
+    "proDesc": "For businesses & marketers.",
+    "proCta": "Try Pro",
+    "proFeatures": ["10 websites", "500 keywords", "100 AI articles/month", "Analytics + Ads", "Unified reports"],
+    "agencyName": "Agency",
+    "agencyDesc": "For agencies with many clients.",
+    "agencyCta": "Contact us",
+    "agencyFeatures": ["100 websites", "5,000 keywords", "1,000 AI articles/month", "Team & permissions", "Priority support"]
+  },
+  "Faq": {
+    "title": "Frequently asked questions",
+    "q1": "Where does the keyword ranking data come from?",
+    "a1": "Straight from Google Search Console (average position) — Google's official, accurate and free source. Later you can add a SERP API for point-in-time rankings if needed.",
+    "q2": "Is AI-written content good quality?",
+    "a2": "The AI builds an outline then writes in your website's voice. The workflow always includes a step where you review and edit before publishing, plus a duplicate check — you stay in full control.",
+    "q3": "Is my Google data protected?",
+    "a3": "Yes. Access tokens are encrypted at rest, each customer's data is fully isolated, and the platform only reads the exact scope you grant.",
+    "q4": "Do I need to install any software?",
+    "a4": "No. It's a web platform — just a browser on your computer or phone, always on the latest version."
+  },
+  "Cta": {
+    "title": "Ready to unify your SEO work?",
+    "subtitle": "Create a free account and connect Google in just a few minutes.",
+    "button": "Start for free"
+  },
+  "Footer": {
+    "tagline": "The unified SEO & Marketing portal.",
+    "product": "Product",
+    "resources": "Resources",
+    "company": "Company",
+    "linkFeatures": "Features",
+    "linkPricing": "Pricing",
+    "linkDashboard": "Dashboard",
+    "linkConnect": "Connect Google",
+    "linkGuide": "Guides",
+    "linkBlog": "SEO Blog",
+    "linkStatus": "Status",
+    "linkContact": "Contact",
+    "linkAbout": "About us",
+    "linkTerms": "Terms",
+    "linkPrivacy": "Privacy",
+    "copyright": "© 2026 Centrank. Built with Next.js + Supabase."
+  },
+  "Auth": {
+    "loginTitle": "Log in",
+    "loginSubtitle": "Welcome back to Centrank.",
+    "signupTitle": "Create your account",
+    "signupSubtitle": "Start for free, no credit card required.",
+    "email": "Email",
+    "password": "Password",
+    "loginButton": "Log in",
+    "signupButton": "Sign up",
+    "processing": "Processing...",
+    "or": "or",
+    "google": "Continue with Google",
+    "noAccount": "Don't have an account?",
+    "haveAccount": "Already have an account?",
+    "notConfigured": "Supabase is not configured yet — fill in .env.local to enable sign-in.",
+    "signupSuccess": "Signed up successfully! Check your email to confirm.",
+    "genericError": "Something went wrong"
+  },
+  "LangSwitcher": {
+    "label": "Language"
+  }
+}
