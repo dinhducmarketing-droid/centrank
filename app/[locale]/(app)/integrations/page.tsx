@@ -1,3 +1,4 @@
+import { getTranslations, setRequestLocale } from "next-intl/server";
 import { PageHeader } from "@/components/page-header";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
@@ -5,45 +6,47 @@ import { Badge } from "@/components/ui/badge";
 import { isGoogleConfigured } from "@/lib/config";
 import { Search, BarChart3, Megaphone } from "lucide-react";
 
-export default function IntegrationsPage() {
+export default async function IntegrationsPage({
+  params,
+}: {
+  params: Promise<{ locale: string }>;
+}) {
+  const { locale } = await params;
+  setRequestLocale(locale);
+  const t = await getTranslations("Integrations");
   const googleReady = isGoogleConfigured();
 
   const items = [
     {
       key: "gsc",
       icon: Search,
-      title: "Google Search Console",
-      desc: "Thứ hạng từ khóa, click, impression. Nguồn dữ liệu chính cho rank tracker.",
+      title: t("gscTitle"),
+      desc: t("gscDesc"),
       status: "available" as const,
     },
     {
       key: "ga4",
       icon: BarChart3,
-      title: "Google Analytics 4",
-      desc: "Traffic, người dùng, nguồn truy cập, chuyển đổi.",
+      title: t("ga4Title"),
+      desc: t("ga4Desc"),
       status: "phase2" as const,
     },
     {
       key: "ads",
       icon: Megaphone,
-      title: "Google Ads",
-      desc: "Chiến dịch, chi phí, CTR, conversions. (Cần developer token — giai đoạn sau.)",
+      title: t("adsTitle"),
+      desc: t("adsDesc"),
       status: "phase3" as const,
     },
   ];
 
   return (
     <>
-      <PageHeader
-        title="Kết nối Google"
-        description="Nối tài khoản Google một lần để đồng bộ dữ liệu về cổng."
-      />
+      <PageHeader title={t("title")} description={t("subtitle")} />
 
       {!googleReady && (
         <div className="mb-4 rounded-md border border-amber-300 bg-amber-50 p-3 text-sm text-amber-800">
-          ⚠️ Chưa cấu hình Google OAuth. Điền <code>GOOGLE_CLIENT_ID</code> và{" "}
-          <code>GOOGLE_CLIENT_SECRET</code> trong <code>.env.local</code> để bật
-          nút kết nối.
+          ⚠️ {t("notConfigured")}
         </div>
       )}
 
@@ -63,12 +66,12 @@ export default function IntegrationsPage() {
                     className="w-full"
                     disabled={!googleReady}
                   >
-                    Kết nối
+                    {t("connect")}
                   </Button>
                 </form>
               ) : (
                 <Badge variant="outline">
-                  {it.status === "phase2" ? "Giai đoạn 2" : "Giai đoạn 3"}
+                  {it.status === "phase2" ? t("phase2") : t("phase3")}
                 </Badge>
               )}
             </CardContent>

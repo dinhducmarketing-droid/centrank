@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import { useTranslations } from "next-intl";
 import { toast } from "sonner";
 import { PageHeader } from "@/components/page-header";
 import { Button } from "@/components/ui/button";
@@ -17,6 +18,7 @@ interface Outline {
 }
 
 export default function ContentPage() {
+  const t = useTranslations("Content");
   const [topic, setTopic] = useState("");
   const [keywords, setKeywords] = useState("");
   const [wordCount, setWordCount] = useState(1200);
@@ -31,7 +33,7 @@ export default function ContentPage() {
       .filter(Boolean);
 
   async function makeOutline() {
-    if (!topic.trim()) return toast.error("Nhập chủ đề trước");
+    if (!topic.trim()) return toast.error(t("needTopic"));
     setLoading("outline");
     setArticle("");
     try {
@@ -43,9 +45,9 @@ export default function ContentPage() {
       const data = await res.json();
       if (!res.ok) throw new Error(data.error);
       setOutline(data.outline);
-      toast.success("Đã tạo dàn ý — xem lại rồi bấm Viết bài");
+      toast.success(t("outlineDone"));
     } catch (err) {
-      toast.error(err instanceof Error ? err.message : "Lỗi");
+      toast.error(err instanceof Error ? err.message : t("error"));
     } finally {
       setLoading(null);
     }
@@ -68,9 +70,9 @@ export default function ContentPage() {
       const data = await res.json();
       if (!res.ok) throw new Error(data.error);
       setArticle(data.article);
-      toast.success("Đã viết xong bài — bạn có thể chỉnh sửa bên dưới");
+      toast.success(t("articleDone"));
     } catch (err) {
-      toast.error(err instanceof Error ? err.message : "Lỗi");
+      toast.error(err instanceof Error ? err.message : t("error"));
     } finally {
       setLoading(null);
     }
@@ -78,38 +80,35 @@ export default function ContentPage() {
 
   return (
     <>
-      <PageHeader
-        title="Viết bài AI"
-        description="Pipeline: nhập chủ đề → tạo dàn ý (duyệt) → viết bài → chỉnh sửa → xuất."
-      />
+      <PageHeader title={t("title")} description={t("subtitle")} />
 
       <div className="grid gap-6 lg:grid-cols-[360px_1fr]">
-        {/* Cột trái: input */}
+        {/* Left column: input */}
         <Card className="h-fit">
           <CardHeader>
             <CardTitle className="flex items-center gap-2 text-base">
-              <Sparkles className="size-4 text-primary" /> Thông tin bài viết
+              <Sparkles className="size-4 text-primary" /> {t("infoTitle")}
             </CardTitle>
           </CardHeader>
           <CardContent className="space-y-4">
             <div className="space-y-2">
-              <Label>Chủ đề</Label>
+              <Label>{t("topic")}</Label>
               <Input
                 value={topic}
                 onChange={(e) => setTopic(e.target.value)}
-                placeholder="vd: Hướng dẫn SEO cho người mới"
+                placeholder={t("topicPh")}
               />
             </div>
             <div className="space-y-2">
-              <Label>Từ khóa (phân cách bằng dấu phẩy)</Label>
+              <Label>{t("keywords")}</Label>
               <Input
                 value={keywords}
                 onChange={(e) => setKeywords(e.target.value)}
-                placeholder="seo cơ bản, tối ưu onpage"
+                placeholder={t("keywordsPh")}
               />
             </div>
             <div className="space-y-2">
-              <Label>Độ dài (số từ)</Label>
+              <Label>{t("length")}</Label>
               <Input
                 type="number"
                 value={wordCount}
@@ -123,28 +122,30 @@ export default function ContentPage() {
               onClick={makeOutline}
               disabled={loading !== null}
             >
-              {loading === "outline" ? "Đang tạo dàn ý..." : "1. Tạo dàn ý"}
+              {loading === "outline" ? t("step1Loading") : t("step1")}
             </Button>
           </CardContent>
         </Card>
 
-        {/* Cột phải: kết quả */}
+        {/* Right column: results */}
         <div className="space-y-6">
           {outline && (
             <Card>
               <CardHeader>
                 <CardTitle className="flex items-center gap-2 text-base">
-                  <ListTree className="size-4 text-primary" /> Dàn ý
+                  <ListTree className="size-4 text-primary" /> {t("outlineHeading")}
                 </CardTitle>
               </CardHeader>
               <CardContent className="space-y-3">
                 <div>
-                  <div className="text-xs text-muted-foreground">Tiêu đề</div>
+                  <div className="text-xs text-muted-foreground">
+                    {t("titleLabel")}
+                  </div>
                   <div className="font-medium">{outline.title}</div>
                 </div>
                 <div>
                   <div className="text-xs text-muted-foreground">
-                    Meta description
+                    {t("metaLabel")}
                   </div>
                   <div className="text-sm">{outline.metaDescription}</div>
                 </div>
@@ -166,7 +167,7 @@ export default function ContentPage() {
                   ))}
                 </ul>
                 <Button onClick={makeArticle} disabled={loading !== null}>
-                  {loading === "article" ? "Đang viết bài..." : "2. Viết bài"}
+                  {loading === "article" ? t("step2Loading") : t("step2")}
                 </Button>
               </CardContent>
             </Card>
@@ -176,8 +177,7 @@ export default function ContentPage() {
             <Card>
               <CardHeader>
                 <CardTitle className="flex items-center gap-2 text-base">
-                  <FileText className="size-4 text-primary" /> Bài viết
-                  (Markdown)
+                  <FileText className="size-4 text-primary" /> {t("articleHeading")}
                 </CardTitle>
               </CardHeader>
               <CardContent>
@@ -191,13 +191,13 @@ export default function ContentPage() {
                     variant="outline"
                     onClick={() => {
                       navigator.clipboard.writeText(article);
-                      toast.success("Đã copy Markdown");
+                      toast.success(t("copied"));
                     }}
                   >
-                    Copy Markdown
+                    {t("copyMd")}
                   </Button>
                   <Button variant="outline" disabled>
-                    Đăng lên WordPress (sắp có)
+                    {t("wordpressSoon")}
                   </Button>
                 </div>
               </CardContent>
@@ -206,7 +206,7 @@ export default function ContentPage() {
 
           {!outline && !article && (
             <div className="flex h-64 items-center justify-center rounded-lg border border-dashed text-center text-sm text-muted-foreground">
-              Nhập chủ đề bên trái và bấm “Tạo dàn ý” để bắt đầu.
+              {t("emptyState")}
             </div>
           )}
         </div>

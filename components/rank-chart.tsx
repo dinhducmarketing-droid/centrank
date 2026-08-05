@@ -12,15 +12,17 @@ import {
 
 export function RankChart({
   data,
+  name = "Position",
 }: {
   data: { date: string; position: number }[];
+  name?: string;
 }) {
   return (
     <ResponsiveContainer width="100%" height={220}>
       <LineChart data={data} margin={{ left: -20, right: 8, top: 8 }}>
         <CartesianGrid strokeDasharray="3 3" className="stroke-muted" />
         <XAxis dataKey="date" fontSize={12} tickLine={false} axisLine={false} />
-        {/* Vị trí nhỏ = tốt hơn → đảo trục */}
+        {/* Lower position = better → reverse the axis */}
         <YAxis
           reversed
           domain={[1, "dataMax + 5"]}
@@ -38,7 +40,7 @@ export function RankChart({
         <Line
           type="monotone"
           dataKey="position"
-          name="Vị trí"
+          name={name}
           stroke="var(--primary)"
           strokeWidth={2}
           dot={{ r: 3 }}

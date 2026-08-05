@@ -1,7 +1,6 @@
 "use client";
 
-import Link from "next/link";
-import { usePathname, useRouter } from "next/navigation";
+import { useTranslations } from "next-intl";
 import { toast } from "sonner";
 import {
   LayoutDashboard,
@@ -11,6 +10,7 @@ import {
   Plug,
   LogOut,
 } from "lucide-react";
+import { Link, usePathname, useRouter } from "@/i18n/navigation";
 import { LogoMark } from "@/components/logo";
 import { cn } from "@/lib/utils";
 import { createClient } from "@/lib/supabase/client";
@@ -18,14 +18,15 @@ import { isSupabaseConfigured } from "@/lib/config";
 import { Button } from "@/components/ui/button";
 
 const nav = [
-  { href: "/dashboard", label: "Tổng quan", icon: LayoutDashboard },
-  { href: "/projects", label: "Website", icon: Globe },
-  { href: "/rank", label: "Thứ hạng từ khóa", icon: Search },
-  { href: "/content", label: "Viết bài AI", icon: Sparkles },
-  { href: "/integrations", label: "Kết nối Google", icon: Plug },
-];
+  { href: "/dashboard", key: "overview", icon: LayoutDashboard },
+  { href: "/projects", key: "websites", icon: Globe },
+  { href: "/rank", key: "rankings", icon: Search },
+  { href: "/content", key: "aiContent", icon: Sparkles },
+  { href: "/integrations", key: "connectGoogle", icon: Plug },
+] as const;
 
 export function AppSidebar() {
+  const t = useTranslations("Sidebar");
   const pathname = usePathname();
   const router = useRouter();
 
@@ -33,7 +34,7 @@ export function AppSidebar() {
     if (isSupabaseConfigured()) {
       await createClient().auth.signOut();
     }
-    toast.success("Đã đăng xuất");
+    toast.success(t("signedOut"));
     router.push("/login");
   }
 
@@ -59,7 +60,7 @@ export function AppSidebar() {
               )}
             >
               <item.icon className="size-4" />
-              {item.label}
+              {t(item.key)}
             </Link>
           );
         })}
@@ -71,7 +72,7 @@ export function AppSidebar() {
           onClick={signOut}
         >
           <LogOut className="size-4" />
-          Đăng xuất
+          {t("signOut")}
         </Button>
       </div>
     </aside>

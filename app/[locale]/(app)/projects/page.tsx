@@ -1,8 +1,9 @@
 "use client";
 
 import { useState } from "react";
+import { useTranslations } from "next-intl";
 import { toast } from "sonner";
-import Link from "next/link";
+import { Link } from "@/i18n/navigation";
 import { PageHeader } from "@/components/page-header";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -27,10 +28,11 @@ interface Project {
 }
 
 export default function ProjectsPage() {
+  const t = useTranslations("Projects");
   const [projects, setProjects] = useState<Project[]>([
     {
       id: "1",
-      name: "Website chính",
+      name: t("mainSite"),
       domain: "centrank.com",
       keywords: 24,
       connected: true,
@@ -41,8 +43,7 @@ export default function ProjectsPage() {
   const [domain, setDomain] = useState("");
 
   function addProject() {
-    if (!name.trim() || !domain.trim())
-      return toast.error("Nhập tên và tên miền");
+    if (!name.trim() || !domain.trim()) return toast.error(t("nameRequired"));
     setProjects((p) => [
       ...p,
       {
@@ -56,47 +57,47 @@ export default function ProjectsPage() {
     setName("");
     setDomain("");
     setOpen(false);
-    toast.success("Đã thêm website (demo — chưa lưu vào DB)");
+    toast.success(t("added"));
   }
 
   return (
     <>
       <PageHeader
-        title="Website"
-        description="Quản lý các website bạn theo dõi. Mỗi website nối riêng với Google."
+        title={t("title")}
+        description={t("subtitle")}
         action={
           <>
             <Button onClick={() => setOpen(true)}>
-              <Plus className="size-4" /> Thêm website
+              <Plus className="size-4" /> {t("add")}
             </Button>
             <Dialog open={open} onOpenChange={setOpen}>
-            <DialogContent>
-              <DialogHeader>
-                <DialogTitle>Thêm website mới</DialogTitle>
-              </DialogHeader>
-              <div className="space-y-4">
-                <div className="space-y-2">
-                  <Label>Tên</Label>
-                  <Input
-                    value={name}
-                    onChange={(e) => setName(e.target.value)}
-                    placeholder="Website của tôi"
-                  />
+              <DialogContent>
+                <DialogHeader>
+                  <DialogTitle>{t("dialogTitle")}</DialogTitle>
+                </DialogHeader>
+                <div className="space-y-4">
+                  <div className="space-y-2">
+                    <Label>{t("name")}</Label>
+                    <Input
+                      value={name}
+                      onChange={(e) => setName(e.target.value)}
+                      placeholder="My website"
+                    />
+                  </div>
+                  <div className="space-y-2">
+                    <Label>{t("domain")}</Label>
+                    <Input
+                      value={domain}
+                      onChange={(e) => setDomain(e.target.value)}
+                      placeholder="example.com"
+                    />
+                  </div>
                 </div>
-                <div className="space-y-2">
-                  <Label>Tên miền</Label>
-                  <Input
-                    value={domain}
-                    onChange={(e) => setDomain(e.target.value)}
-                    placeholder="example.com"
-                  />
-                </div>
-              </div>
-              <DialogFooter>
-                <Button onClick={addProject}>Thêm</Button>
-              </DialogFooter>
-            </DialogContent>
-          </Dialog>
+                <DialogFooter>
+                  <Button onClick={addProject}>{t("addButton")}</Button>
+                </DialogFooter>
+              </DialogContent>
+            </Dialog>
           </>
         }
       />
@@ -113,13 +114,13 @@ export default function ProjectsPage() {
             </CardHeader>
             <CardContent className="flex items-center justify-between">
               <div className="text-sm">
-                <span className="font-medium">{p.keywords}</span> từ khóa
+                <span className="font-medium">{p.keywords}</span> {t("keywords")}
               </div>
               {p.connected ? (
-                <Badge className="bg-emerald-600">Đã nối Google</Badge>
+                <Badge className="bg-emerald-600">{t("connected")}</Badge>
               ) : (
                 <Link href="/integrations">
-                  <Badge variant="outline">Chưa nối</Badge>
+                  <Badge variant="outline">{t("notConnected")}</Badge>
                 </Link>
               )}
             </CardContent>
