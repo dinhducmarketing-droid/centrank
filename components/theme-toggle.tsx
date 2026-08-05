@@ -9,10 +9,12 @@ export function ThemeToggle() {
   const [dark, setDark] = useState(false);
 
   useEffect(() => {
+    // Đọc theme phía client sau khi hydrate (tránh lệch SSR) — cần setState ở đây.
     const saved = localStorage.getItem("theme");
     const prefers =
       saved === "dark" ||
       (!saved && window.matchMedia("(prefers-color-scheme: dark)").matches);
+    // eslint-disable-next-line react-hooks/set-state-in-effect
     setDark(prefers);
     document.documentElement.classList.toggle("dark", prefers);
   }, []);
