@@ -237,3 +237,70 @@
     transition: none;
   }
 }
+
+@layer utilities {
+  /* Nền aurora mềm (các quầng màu thương hiệu) cho hero */
+  .bg-aurora {
+    background-image:
+      radial-gradient(
+        42% 55% at 18% 8%,
+        color-mix(in oklch, var(--brand-1) 32%, transparent),
+        transparent 70%
+      ),
+      radial-gradient(
+        40% 48% at 82% 4%,
+        color-mix(in oklch, var(--brand-2) 30%, transparent),
+        transparent 70%
+      ),
+      radial-gradient(
+        45% 45% at 55% 34%,
+        color-mix(in oklch, var(--brand-3) 22%, transparent),
+        transparent 72%
+      );
+  }
+
+  /* Viền gradient tinh tế cho thẻ cao cấp */
+  .ring-gradient {
+    position: relative;
+  }
+  .ring-gradient::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    padding: 1px;
+    background: linear-gradient(
+      140deg,
+      color-mix(in oklch, var(--brand-1) 55%, transparent),
+      transparent 40%,
+      transparent 60%,
+      color-mix(in oklch, var(--brand-2) 45%, transparent)
+    );
+    -webkit-mask:
+      linear-gradient(#000 0 0) content-box,
+      linear-gradient(#000 0 0);
+    -webkit-mask-composite: xor;
+    mask-composite: exclude;
+    pointer-events: none;
+  }
+
+  /* Dải chạy ngang (logo tích hợp) */
+  .animate-marquee {
+    animation: marquee 26s linear infinite;
+  }
+}
+
+@keyframes marquee {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-marquee {
+    animation: none;
+  }
+}

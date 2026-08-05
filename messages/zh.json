@@ -214,5 +214,15 @@
     "connect": "连接",
     "phase2": "第 2 阶段",
     "phase3": "第 3 阶段"
+  },
+  "Landing": {
+    "worksWith": "适配你的整套 Google 工具",
+    "showcaseLabel": "产品",
+    "showcaseTitle": "你的整个 SEO 驾驶舱，尽在一屏",
+    "showcaseSubtitle": "排名、流量、广告花费与 AI 内容——无需在割裂的工具间来回切换标签页。",
+    "globalLabel": "面向全球",
+    "globalTitle": "为面向全球销售而打造",
+    "globalSubtitle": "Centrank 讲你客户的语言——开箱即支持 6 种语言，并配有简洁的本地化 URL，助你在每个市场获得排名。",
+    "languagesNote": "6 种语言 · 更多即将推出"
   }
 }

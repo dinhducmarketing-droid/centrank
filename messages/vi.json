@@ -214,5 +214,15 @@
     "connect": "Kết nối",
     "phase2": "Giai đoạn 2",
     "phase3": "Giai đoạn 3"
+  },
+  "Landing": {
+    "worksWith": "Hoạt động với toàn bộ hệ sinh thái Google của bạn",
+    "showcaseLabel": "Sản phẩm",
+    "showcaseTitle": "Toàn bộ buồng lái SEO của bạn, trong một màn hình",
+    "showcaseSubtitle": "Thứ hạng, traffic, chi phí quảng cáo và nội dung AI — không còn chuyển tab giữa các công cụ rời rạc.",
+    "globalLabel": "Sẵn sàng toàn cầu",
+    "globalTitle": "Xây để bán ra toàn thế giới",
+    "globalSubtitle": "Centrank nói đúng ngôn ngữ của khách hàng bạn — sẵn 6 ngôn ngữ, kèm URL bản địa hóa gọn gàng giúp lên top ở mọi thị trường.",
+    "languagesNote": "6 ngôn ngữ · còn thêm nữa"
   }
 }

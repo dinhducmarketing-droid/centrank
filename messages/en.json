@@ -214,5 +214,15 @@
     "connect": "Connect",
     "phase2": "Phase 2",
     "phase3": "Phase 3"
+  },
+  "Landing": {
+    "worksWith": "Works with your entire Google stack",
+    "showcaseLabel": "Product",
+    "showcaseTitle": "Your whole SEO cockpit, in one screen",
+    "showcaseSubtitle": "Rankings, traffic, ad spend and AI content — no more tab-hopping between disconnected tools.",
+    "globalLabel": "Global-ready",
+    "globalTitle": "Built to sell worldwide",
+    "globalSubtitle": "Centrank speaks your customers' language — available in 6 languages out of the box, with clean localized URLs that rank in every market.",
+    "languagesNote": "6 languages · more coming"
   }
 }

@@ -214,5 +214,15 @@
     "connect": "Conectar",
     "phase2": "Fase 2",
     "phase3": "Fase 3"
+  },
+  "Landing": {
+    "worksWith": "Funciona com toda a sua stack do Google",
+    "showcaseLabel": "Produto",
+    "showcaseTitle": "Toda a sua cabine de SEO, em uma só tela",
+    "showcaseSubtitle": "Posições, tráfego, gasto com anúncios e conteúdo com IA — sem ficar pulando entre ferramentas desconectadas.",
+    "globalLabel": "Pronto para o mundo",
+    "globalTitle": "Feito para vender no mundo todo",
+    "globalSubtitle": "O Centrank fala a língua dos seus clientes — disponível em 6 idiomas de fábrica, com URLs localizadas e limpas que rankeiam em cada mercado.",
+    "languagesNote": "6 idiomas · e mais a caminho"
   }
 }

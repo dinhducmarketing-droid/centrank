@@ -1,5 +1,6 @@
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import { Link } from "@/i18n/navigation";
+import { routing, localeNames, type Locale } from "@/i18n/routing";
 import { Button } from "@/components/ui/button";
 import { Reveal } from "@/components/reveal";
 import { ThemeToggle } from "@/components/theme-toggle";
@@ -16,7 +17,18 @@ import {
   ShieldCheck,
   Zap,
   Globe,
+  Megaphone,
+  FileText,
 } from "lucide-react";
+
+const localeFlags: Record<Locale, string> = {
+  en: "🇬🇧",
+  vi: "🇻🇳",
+  es: "🇪🇸",
+  zh: "🇨🇳",
+  fr: "🇫🇷",
+  pt: "🇵🇹",
+};
 
 export default async function Home({
   params,
@@ -26,6 +38,13 @@ export default async function Home({
   const { locale } = await params;
   setRequestLocale(locale);
   const t = await getTranslations();
+
+  const integrations = [
+    { icon: Search, name: "Search Console" },
+    { icon: BarChart3, name: "Analytics" },
+    { icon: Megaphone, name: "Google Ads" },
+    { icon: FileText, name: "WordPress" },
+  ];
 
   const features = [
     { icon: Plug, title: t("Features.f1Title"), desc: t("Features.f1Desc"), span: "md:col-span-2" },
@@ -48,33 +67,9 @@ export default async function Home({
   ];
 
   const plans = [
-    {
-      name: t("Pricing.freeName"),
-      price: "0đ",
-      suffix: "",
-      desc: t("Pricing.freeDesc"),
-      features: t.raw("Pricing.freeFeatures") as string[],
-      cta: t("Pricing.freeCta"),
-      highlight: false,
-    },
-    {
-      name: t("Pricing.proName"),
-      price: "299k",
-      suffix: "/mo",
-      desc: t("Pricing.proDesc"),
-      features: t.raw("Pricing.proFeatures") as string[],
-      cta: t("Pricing.proCta"),
-      highlight: true,
-    },
-    {
-      name: t("Pricing.agencyName"),
-      price: "899k",
-      suffix: "/mo",
-      desc: t("Pricing.agencyDesc"),
-      features: t.raw("Pricing.agencyFeatures") as string[],
-      cta: t("Pricing.agencyCta"),
-      highlight: false,
-    },
+    { name: t("Pricing.freeName"), price: "$0", suffix: "", desc: t("Pricing.freeDesc"), features: t.raw("Pricing.freeFeatures") as string[], cta: t("Pricing.freeCta"), highlight: false },
+    { name: t("Pricing.proName"), price: "$19", suffix: "/mo", desc: t("Pricing.proDesc"), features: t.raw("Pricing.proFeatures") as string[], cta: t("Pricing.proCta"), highlight: true },
+    { name: t("Pricing.agencyName"), price: "$49", suffix: "/mo", desc: t("Pricing.agencyDesc"), features: t.raw("Pricing.agencyFeatures") as string[], cta: t("Pricing.agencyCta"), highlight: false },
   ];
 
   const faqs = [
@@ -94,18 +89,10 @@ export default async function Home({
             Centrank
           </Link>
           <nav className="hidden items-center gap-8 text-sm font-medium text-muted-foreground md:flex">
-            <a href="#features" className="transition-colors hover:text-foreground">
-              {t("Nav.features")}
-            </a>
-            <a href="#how" className="transition-colors hover:text-foreground">
-              {t("Nav.how")}
-            </a>
-            <a href="#pricing" className="transition-colors hover:text-foreground">
-              {t("Nav.pricing")}
-            </a>
-            <a href="#faq" className="transition-colors hover:text-foreground">
-              {t("Nav.faq")}
-            </a>
+            <a href="#features" className="transition-colors hover:text-foreground">{t("Nav.features")}</a>
+            <a href="#how" className="transition-colors hover:text-foreground">{t("Nav.how")}</a>
+            <a href="#pricing" className="transition-colors hover:text-foreground">{t("Nav.pricing")}</a>
+            <a href="#faq" className="transition-colors hover:text-foreground">{t("Nav.faq")}</a>
           </nav>
           <div className="flex items-center gap-1">
             <LanguageSwitcher />
@@ -120,69 +107,83 @@ export default async function Home({
         </div>
       </header>
 
-      {/* ===== Hero ===== */}
-      <section className="relative overflow-hidden border-b">
-        <div className="pointer-events-none absolute inset-0 bg-grid [mask-image:radial-gradient(ellipse_at_center,black,transparent_75%)]" />
-        <div className="pointer-events-none absolute left-1/2 top-[-10%] -z-0 h-[420px] w-[720px] -translate-x-1/2 glow opacity-60" />
+      {/* ===== Hero (centered) ===== */}
+      <section className="relative overflow-hidden">
+        <div className="pointer-events-none absolute inset-0 bg-aurora opacity-70" />
+        <div className="pointer-events-none absolute inset-0 bg-grid [mask-image:radial-gradient(ellipse_at_top,black,transparent_65%)] opacity-40" />
 
-        <div className="relative mx-auto grid max-w-6xl items-center gap-12 px-4 py-20 lg:grid-cols-2 lg:py-28">
-          <div className="animate-fade-up">
-            <div className="inline-flex items-center gap-2 rounded-full border bg-background/60 px-3 py-1 text-sm text-muted-foreground backdrop-blur">
-              <span className="relative flex size-2">
-                <span className="absolute inline-flex size-full animate-ping rounded-full bg-primary opacity-75" />
-                <span className="relative inline-flex size-2 rounded-full bg-primary" />
-              </span>
-              {t("Hero.badge")}
-            </div>
-
-            <h1 className="mt-6 text-4xl font-bold leading-[1.1] tracking-tight sm:text-5xl lg:text-6xl">
-              {t("Hero.title1")}
-              <br />
-              <span className="text-gradient">{t("Hero.title2")}</span>
-            </h1>
-
-            <p className="mt-6 max-w-xl text-lg text-muted-foreground">
-              {t("Hero.subtitle")}
-            </p>
-
-            <div className="mt-8 flex flex-wrap gap-3">
-              <Link href="/signup">
-                <Button size="lg" className="gap-2">
-                  {t("Hero.ctaPrimary")} <ArrowRight className="size-4" />
-                </Button>
-              </Link>
-              <Link href="/dashboard">
-                <Button size="lg" variant="outline">
-                  {t("Hero.ctaSecondary")}
-                </Button>
-              </Link>
-            </div>
-
-            <div className="mt-6 flex flex-wrap items-center gap-4 text-sm text-muted-foreground">
-              <span className="flex items-center gap-1.5">
-                <Check className="size-4 text-primary" /> {t("Hero.trust1")}
-              </span>
-              <span className="flex items-center gap-1.5">
-                <Check className="size-4 text-primary" /> {t("Hero.trust2")}
-              </span>
-              <span className="hidden items-center gap-1.5 sm:flex">
-                <Check className="size-4 text-primary" /> {t("Hero.trust3")}
-              </span>
-            </div>
+        <div className="relative mx-auto max-w-3xl px-4 pt-24 pb-12 text-center lg:pt-32">
+          <div className="mx-auto inline-flex items-center gap-2 rounded-full border bg-background/60 px-3 py-1 text-sm text-muted-foreground backdrop-blur animate-fade-up">
+            <span className="relative flex size-2">
+              <span className="absolute inline-flex size-full animate-ping rounded-full bg-primary opacity-75" />
+              <span className="relative inline-flex size-2 rounded-full bg-primary" />
+            </span>
+            {t("Hero.badge")}
           </div>
 
-          <div className="animate-fade-up [animation-delay:150ms]">
+          <h1 className="mt-6 text-4xl font-bold leading-[1.05] tracking-tight animate-fade-up [animation-delay:60ms] sm:text-6xl lg:text-7xl">
+            {t("Hero.title1")}
+            <br />
+            <span className="text-gradient">{t("Hero.title2")}</span>
+          </h1>
+
+          <p className="mx-auto mt-6 max-w-2xl text-lg text-muted-foreground animate-fade-up [animation-delay:120ms]">
+            {t("Hero.subtitle")}
+          </p>
+
+          <div className="mt-8 flex flex-wrap justify-center gap-3 animate-fade-up [animation-delay:180ms]">
+            <Link href="/signup">
+              <Button size="lg" className="gap-2">
+                {t("Hero.ctaPrimary")} <ArrowRight className="size-4" />
+              </Button>
+            </Link>
+            <Link href="/dashboard">
+              <Button size="lg" variant="outline">{t("Hero.ctaSecondary")}</Button>
+            </Link>
+          </div>
+
+          <div className="mt-6 flex flex-wrap items-center justify-center gap-x-4 gap-y-2 text-sm text-muted-foreground animate-fade-up [animation-delay:240ms]">
+            <span className="flex items-center gap-1.5"><Check className="size-4 text-primary" /> {t("Hero.trust1")}</span>
+            <span className="flex items-center gap-1.5"><Check className="size-4 text-primary" /> {t("Hero.trust2")}</span>
+            <span className="flex items-center gap-1.5"><Check className="size-4 text-primary" /> {t("Hero.trust3")}</span>
+          </div>
+        </div>
+
+        {/* Product screenshot */}
+        <div className="relative mx-auto max-w-5xl px-4 pb-16">
+          <div className="pointer-events-none absolute left-1/2 top-10 -z-0 h-[380px] w-[760px] -translate-x-1/2 glow opacity-50" />
+          <div className="relative animate-fade-up [animation-delay:300ms]">
             <HeroPreview />
+          </div>
+        </div>
+
+        {/* Works-with strip */}
+        <div className="border-y bg-muted/30">
+          <div className="mx-auto flex max-w-6xl flex-col items-center gap-4 px-4 py-8 sm:flex-row sm:justify-between">
+            <span className="text-sm font-medium text-muted-foreground">
+              {t("Landing.worksWith")}
+            </span>
+            <div className="flex flex-wrap items-center justify-center gap-2">
+              {integrations.map((it) => (
+                <span
+                  key={it.name}
+                  className="inline-flex items-center gap-1.5 rounded-full border bg-background px-3 py-1.5 text-sm font-medium"
+                >
+                  <it.icon className="size-4 text-primary" />
+                  {it.name}
+                </span>
+              ))}
+            </div>
           </div>
         </div>
       </section>
 
       {/* ===== Stats band ===== */}
-      <section className="border-b bg-muted/30">
-        <div className="mx-auto grid max-w-6xl grid-cols-2 gap-6 px-4 py-10 md:grid-cols-4">
+      <section className="border-b">
+        <div className="mx-auto grid max-w-6xl grid-cols-2 gap-6 px-4 py-12 md:grid-cols-4">
           {stats.map((s) => (
             <div key={s.label} className="flex items-center gap-3">
-              <span className="grid size-10 place-items-center rounded-lg bg-accent text-accent-foreground">
+              <span className="grid size-11 place-items-center rounded-xl bg-accent text-accent-foreground">
                 <s.icon className="size-5" />
               </span>
               <div>
@@ -197,19 +198,15 @@ export default async function Home({
       {/* ===== Features ===== */}
       <section id="features" className="mx-auto max-w-6xl px-4 py-24">
         <Reveal className="mx-auto max-w-2xl text-center">
-          <div className="text-sm font-semibold uppercase tracking-wider text-primary">
-            {t("Features.label")}
-          </div>
-          <h2 className="mt-2 text-3xl font-bold tracking-tight sm:text-4xl">
-            {t("Features.title")}
-          </h2>
+          <div className="text-sm font-semibold uppercase tracking-wider text-primary">{t("Features.label")}</div>
+          <h2 className="mt-2 text-3xl font-bold tracking-tight sm:text-4xl">{t("Features.title")}</h2>
           <p className="mt-3 text-muted-foreground">{t("Features.subtitle")}</p>
         </Reveal>
 
         <div className="mt-14 grid gap-5 md:grid-cols-3">
           {features.map((f, i) => (
             <Reveal key={f.title} delay={i * 90} className={f.span}>
-              <div className="group h-full rounded-2xl border bg-card p-6 transition-all hover:-translate-y-1 hover:border-primary/40 hover:shadow-lg hover:shadow-primary/5">
+              <div className="group h-full rounded-2xl border bg-card p-6 transition-all hover:-translate-y-1 hover:border-primary/40 hover:shadow-xl hover:shadow-primary/5">
                 <span className="grid size-12 place-items-center rounded-xl bg-accent text-primary transition-colors group-hover:bg-brand-gradient group-hover:text-white">
                   <f.icon className="size-6" />
                 </span>
@@ -225,12 +222,8 @@ export default async function Home({
       <section id="how" className="border-y bg-muted/30">
         <div className="mx-auto max-w-6xl px-4 py-24">
           <Reveal className="mx-auto max-w-2xl text-center">
-            <div className="text-sm font-semibold uppercase tracking-wider text-primary">
-              {t("How.label")}
-            </div>
-            <h2 className="mt-2 text-3xl font-bold tracking-tight sm:text-4xl">
-              {t("How.title")}
-            </h2>
+            <div className="text-sm font-semibold uppercase tracking-wider text-primary">{t("How.label")}</div>
+            <h2 className="mt-2 text-3xl font-bold tracking-tight sm:text-4xl">{t("How.title")}</h2>
           </Reveal>
 
           <div className="mt-14 grid gap-6 md:grid-cols-3">
@@ -247,28 +240,48 @@ export default async function Home({
         </div>
       </section>
 
+      {/* ===== Global / multilingual band ===== */}
+      <section className="mx-auto max-w-6xl px-4 py-24">
+        <Reveal>
+          <div className="relative overflow-hidden rounded-3xl border bg-card p-8 sm:p-14">
+            <div className="pointer-events-none absolute inset-0 bg-aurora opacity-40" />
+            <div className="relative grid items-center gap-10 lg:grid-cols-2">
+              <div>
+                <div className="text-sm font-semibold uppercase tracking-wider text-primary">{t("Landing.globalLabel")}</div>
+                <h2 className="mt-2 text-3xl font-bold tracking-tight sm:text-4xl">{t("Landing.globalTitle")}</h2>
+                <p className="mt-4 max-w-lg text-muted-foreground">{t("Landing.globalSubtitle")}</p>
+                <div className="mt-6 inline-flex items-center gap-2 rounded-full bg-brand-gradient px-4 py-1.5 text-sm font-medium text-white">
+                  <Globe className="size-4" /> {t("Landing.languagesNote")}
+                </div>
+              </div>
+              <div className="grid grid-cols-2 gap-3 sm:grid-cols-3">
+                {routing.locales.map((l) => (
+                  <div
+                    key={l}
+                    className="flex items-center gap-2 rounded-xl border bg-background/70 px-3 py-3 text-sm font-medium backdrop-blur"
+                  >
+                    <span className="text-xl leading-none">{localeFlags[l]}</span>
+                    {localeNames[l]}
+                  </div>
+                ))}
+              </div>
+            </div>
+          </div>
+        </Reveal>
+      </section>
+
       {/* ===== Pricing ===== */}
       <section id="pricing" className="mx-auto max-w-6xl px-4 py-24">
         <Reveal className="mx-auto max-w-2xl text-center">
-          <div className="text-sm font-semibold uppercase tracking-wider text-primary">
-            {t("Pricing.label")}
-          </div>
-          <h2 className="mt-2 text-3xl font-bold tracking-tight sm:text-4xl">
-            {t("Pricing.title")}
-          </h2>
+          <div className="text-sm font-semibold uppercase tracking-wider text-primary">{t("Pricing.label")}</div>
+          <h2 className="mt-2 text-3xl font-bold tracking-tight sm:text-4xl">{t("Pricing.title")}</h2>
           <p className="mt-3 text-muted-foreground">{t("Pricing.subtitle")}</p>
         </Reveal>
 
         <div className="mt-14 grid gap-6 md:grid-cols-3">
           {plans.map((p, i) => (
             <Reveal key={p.name} delay={i * 90}>
-              <div
-                className={`relative flex h-full flex-col rounded-2xl border p-6 ${
-                  p.highlight
-                    ? "border-primary/50 bg-card shadow-xl shadow-primary/10"
-                    : "bg-card"
-                }`}
-              >
+              <div className={`relative flex h-full flex-col rounded-2xl border p-6 ${p.highlight ? "ring-gradient border-transparent bg-card shadow-xl shadow-primary/10" : "bg-card"}`}>
                 {p.highlight && (
                   <span className="absolute -top-3 left-1/2 -translate-x-1/2 rounded-full bg-brand-gradient px-3 py-1 text-xs font-medium text-white shadow">
                     {t("Pricing.popular")}
@@ -291,13 +304,7 @@ export default async function Home({
                   ))}
                 </ul>
                 <Link href="/signup" className="mt-8">
-                  <Button
-                    className="w-full"
-                    size="lg"
-                    variant={p.highlight ? "default" : "outline"}
-                  >
-                    {p.cta}
-                  </Button>
+                  <Button className="w-full" size="lg" variant={p.highlight ? "default" : "outline"}>{p.cta}</Button>
                 </Link>
               </div>
             </Reveal>
@@ -309,9 +316,7 @@ export default async function Home({
       <section id="faq" className="border-y bg-muted/30">
         <div className="mx-auto max-w-3xl px-4 py-24">
           <Reveal className="text-center">
-            <h2 className="text-3xl font-bold tracking-tight sm:text-4xl">
-              {t("Faq.title")}
-            </h2>
+            <h2 className="text-3xl font-bold tracking-tight sm:text-4xl">{t("Faq.title")}</h2>
           </Reveal>
           <div className="mt-10 space-y-3">
             {faqs.map((f, i) => (
@@ -319,9 +324,7 @@ export default async function Home({
                 <details className="group rounded-xl border bg-card p-5 [&_summary::-webkit-details-marker]:hidden">
                   <summary className="flex cursor-pointer items-center justify-between gap-4 font-medium">
                     {f.q}
-                    <span className="grid size-6 shrink-0 place-items-center rounded-full border text-muted-foreground transition-transform group-open:rotate-45">
-                      +
-                    </span>
+                    <span className="grid size-6 shrink-0 place-items-center rounded-full border text-muted-foreground transition-transform group-open:rotate-45">+</span>
                   </summary>
                   <p className="mt-3 text-sm text-muted-foreground">{f.a}</p>
                 </details>
@@ -337,17 +340,10 @@ export default async function Home({
           <div className="relative overflow-hidden rounded-3xl bg-brand-gradient px-8 py-16 text-center text-white shadow-2xl shadow-primary/20">
             <div className="pointer-events-none absolute inset-0 bg-grid opacity-20" />
             <div className="relative">
-              <h2 className="text-3xl font-bold tracking-tight sm:text-4xl">
-                {t("Cta.title")}
-              </h2>
-              <p className="mx-auto mt-3 max-w-xl text-white/80">
-                {t("Cta.subtitle")}
-              </p>
+              <h2 className="text-3xl font-bold tracking-tight sm:text-4xl">{t("Cta.title")}</h2>
+              <p className="mx-auto mt-3 max-w-xl text-white/80">{t("Cta.subtitle")}</p>
               <Link href="/signup" className="mt-8 inline-block">
-                <Button
-                  size="lg"
-                  className="gap-2 bg-white text-primary hover:bg-white/90"
-                >
+                <Button size="lg" className="gap-2 bg-white text-primary hover:bg-white/90">
                   {t("Cta.button")} <ArrowRight className="size-4" />
                 </Button>
               </Link>
@@ -364,41 +360,14 @@ export default async function Home({
               <LogoMark className="size-8" />
               Centrank
             </div>
-            <p className="mt-3 max-w-xs text-sm text-muted-foreground">
-              {t("Footer.tagline")}
-            </p>
+            <p className="mt-3 max-w-xs text-sm text-muted-foreground">{t("Footer.tagline")}</p>
           </div>
-          <FooterCol
-            title={t("Footer.product")}
-            links={[
-              t("Footer.linkFeatures"),
-              t("Footer.linkPricing"),
-              t("Footer.linkDashboard"),
-              t("Footer.linkConnect"),
-            ]}
-          />
-          <FooterCol
-            title={t("Footer.resources")}
-            links={[
-              t("Footer.linkGuide"),
-              t("Footer.linkBlog"),
-              t("Footer.linkStatus"),
-              t("Footer.linkContact"),
-            ]}
-          />
-          <FooterCol
-            title={t("Footer.company")}
-            links={[
-              t("Footer.linkAbout"),
-              t("Footer.linkTerms"),
-              t("Footer.linkPrivacy"),
-            ]}
-          />
+          <FooterCol title={t("Footer.product")} links={[t("Footer.linkFeatures"), t("Footer.linkPricing"), t("Footer.linkDashboard"), t("Footer.linkConnect")]} />
+          <FooterCol title={t("Footer.resources")} links={[t("Footer.linkGuide"), t("Footer.linkBlog"), t("Footer.linkStatus"), t("Footer.linkContact")]} />
+          <FooterCol title={t("Footer.company")} links={[t("Footer.linkAbout"), t("Footer.linkTerms"), t("Footer.linkPrivacy")]} />
         </div>
         <div className="border-t">
-          <div className="mx-auto max-w-6xl px-4 py-6 text-center text-sm text-muted-foreground">
-            {t("Footer.copyright")}
-          </div>
+          <div className="mx-auto max-w-6xl px-4 py-6 text-center text-sm text-muted-foreground">{t("Footer.copyright")}</div>
         </div>
       </footer>
     </div>
@@ -412,9 +381,7 @@ function FooterCol({ title, links }: { title: string; links: string[] }) {
       <ul className="mt-3 space-y-2 text-sm text-muted-foreground">
         {links.map((l) => (
           <li key={l}>
-            <a href="#" className="transition-colors hover:text-foreground">
-              {l}
-            </a>
+            <a href="#" className="transition-colors hover:text-foreground">{l}</a>
           </li>
         ))}
       </ul>
