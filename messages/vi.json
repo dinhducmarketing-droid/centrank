@@ -106,7 +106,7 @@
     "linkAbout": "Về chúng tôi",
     "linkTerms": "Điều khoản",
     "linkPrivacy": "Bảo mật",
-    "copyright": "© 2026 Centrank. Xây bằng Next.js + Supabase."
+    "copyright": "© 2026 Centrank. Bảo lưu mọi quyền."
   },
   "Auth": {
     "loginTitle": "Đăng nhập",

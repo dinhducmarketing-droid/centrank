@@ -106,7 +106,7 @@
     "linkAbout": "About us",
     "linkTerms": "Terms",
     "linkPrivacy": "Privacy",
-    "copyright": "© 2026 Centrank. Built with Next.js + Supabase."
+    "copyright": "© 2026 Centrank. All rights reserved."
   },
   "Auth": {
     "loginTitle": "Log in",

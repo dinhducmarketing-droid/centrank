@@ -101,7 +101,7 @@
     "linkAbout": "关于我们",
     "linkTerms": "条款",
     "linkPrivacy": "隐私",
-    "copyright": "© 2026 Centrank. 使用 Next.js + Supabase 构建。"
+    "copyright": "© 2026 Centrank. 保留所有权利。"
   },
   "Auth": {
     "loginTitle": "登录",
