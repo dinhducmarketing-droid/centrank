@@ -1,4 +1,9 @@
 {
+  "Meta": {
+    "title": "Centrank – SEO & Marketing management platform",
+    "description": "Unify Search Console, GA4, Google Ads, keyword rankings and AI content in one dashboard. Track website performance clearly and save time every day.",
+    "ogAlt": "Centrank — unified SEO & Marketing dashboard"
+  },
   "Nav": {
     "features": "Features",
     "how": "How it works",
@@ -224,5 +229,101 @@
     "globalTitle": "Built to sell worldwide",
     "globalSubtitle": "Centrank speaks your customers' language — available in 6 languages out of the box, with clean localized URLs that rank in every market.",
     "languagesNote": "6 languages · more coming"
+  },
+  "Home": {
+    "nav": { "product": "Product", "solutions": "Solutions", "how": "How it works", "pricing": "Pricing", "resources": "Resources", "login": "Log in", "cta": "Start for free" },
+    "hero": {
+      "badge": "SEO · Analytics · Ads · AI — in one platform",
+      "title": "Manage all your SEO & Marketing performance on one screen",
+      "subtitle": "Connect Search Console, GA4 and Google Ads to track rankings, traffic, spend, conversions and website content in one unified workflow.",
+      "value": "Know what's changing, why it's changing, and what to do next.",
+      "ctaPrimary": "Start for free",
+      "ctaSecondary": "See sample dashboard",
+      "trust1": "No credit card",
+      "trust2": "Secure Google connection",
+      "trust3": "Start with a single website",
+      "demoData": "Demo data"
+    },
+    "mock": {
+      "demoData": "Demo data",
+      "website": "mysite.com", "period": "Last 28 days",
+      "clicks": "Clicks", "users": "Users", "cost": "Ad spend", "conversions": "Conversions", "top10": "Top-10 keywords",
+      "chartTitle": "Organic vs Paid", "organic": "Organic", "paid": "Paid",
+      "movers": "Keyword movers", "priorityTitle": "Priorities today",
+      "priority1": "Improve CTR on /pricing", "priority2": "Refresh a slipping article", "priority3": "Review an Ads campaign",
+      "connections": "Data connections", "connected": "Connected", "comingSoon": "Coming soon"
+    },
+    "integrations": { "title": "Connect the tools you already use", "note": "Centrank is an independent product and is not affiliated with or endorsed by Google." },
+    "problem": {
+      "title": "From scattered data to clear decisions",
+      "beforeTitle": "Juggling separate tools",
+      "before1": "Logging into several accounts", "before2": "SEO, traffic and ads data live in different places", "before3": "Hard to spot why traffic or conversions dropped", "before4": "Manual reporting eats hours", "before5": "Owners struggle with complex spreadsheets",
+      "afterTitle": "With Centrank",
+      "after1": "Every website and Google channel in one place", "after2": "Compare Organic and Paid on one screen", "after3": "Surface the keywords, pages and campaigns to prioritize", "after4": "Follow trends, not isolated numbers", "after5": "Turn data into a concrete task list"
+    },
+    "features": {
+      "title": "One platform for your whole website-growth workflow",
+      "subtitle": "Every tool in the same coherent flow — from tracking to content production.",
+      "f1Title": "Unified dashboard", "f1Desc": "SEO, traffic, ads and content in one dashboard, with website and date filters plus period-over-period trends.",
+      "f2Title": "Search Console & keyword rankings", "f2Desc": "Clicks, impressions, CTR and average position, with keyword movers and high-potential landing pages. Rankings use Search Console's average position, not a real-time SERP tracker.",
+      "f3Title": "Google Analytics 4", "f3Desc": "Users, sessions, sources, landing pages and conversions, with traffic trends over time.",
+      "f4Title": "Google Ads", "f4Desc": "Cost, clicks, CTR, CPC and conversions, with campaigns that need attention.",
+      "f5Title": "AI content", "f5Desc": "Topic to outline to review to draft to edit to export. You always review before publishing.",
+      "f6Title": "Multiple websites", "f6Desc": "Switch quickly between sites, watch connection status, and keep every project organized — built for businesses and agencies."
+    },
+    "tabs": {
+      "title": "See it in action", "subtitle": "One workspace, every channel.",
+      "overview": "Overview", "seo": "SEO", "analytics": "Analytics", "ads": "Google Ads", "ai": "AI content", "comingSoon": "Soon",
+      "see": "You see", "understand": "You understand", "act": "You can act",
+      "overviewSee": "Clicks, users, spend and conversions side by side", "overviewUnderstand": "Whether the site is growing or slipping this period", "overviewAct": "Open the channel that needs attention first",
+      "seoSee": "Impressions, clicks, CTR and average position by keyword", "seoUnderstand": "Which keywords are nearing the top 10", "seoAct": "Prioritize pages with high impressions but low CTR",
+      "analyticsSee": "Users, sessions, sources and conversions", "analyticsUnderstand": "Where your traffic actually comes from", "analyticsAct": "Double down on the channels that convert",
+      "adsSee": "Cost, CTR, CPC and conversions per campaign", "adsUnderstand": "Which campaigns spend without converting", "adsAct": "Pause or adjust before budget is wasted",
+      "aiSee": "Topic, outline and draft in your brand voice", "aiUnderstand": "What to write and how it's structured", "aiAct": "Review, edit and export — you stay in control"
+    },
+    "answers": {
+      "title": "Questions Centrank helps you answer", "subtitle": "Not just data — the decisions behind it.",
+      "q1": "Is my website growing or slipping?", "q2": "Which keywords are close to the top 10?", "q3": "Which pages get impressions but low CTR?", "q4": "Is traffic coming from SEO or paid ads?", "q5": "Which Ads campaign spends without converting?", "q6": "Which content needs updating?", "q7": "Which website should I prioritize today?"
+    },
+    "audiences": {
+      "title": "Built for the people responsible for website growth",
+      "ownerTitle": "Business owners", "owner1": "See at a glance whether the site and ads are working", "owner2": "No need to open complex reports", "owner3": "Focus on customers and conversions",
+      "teamTitle": "Marketing & SEO teams", "team1": "Track keywords, traffic and content", "team2": "Spot optimization opportunities", "team3": "Follow results over time",
+      "agencyTitle": "Agencies", "agency1": "Manage many websites", "agency2": "Switch between projects fast", "agency3": "Consolidate client data in one place"
+    },
+    "steps": {
+      "title": "Get started in three steps",
+      "step1Title": "Add your website", "step1Desc": "Enter the name and domain of the site you want to track.",
+      "step2Title": "Connect your data sources", "step2Desc": "Connect Search Console, GA4 and Google Ads via OAuth — granting only the scopes needed.",
+      "step3Title": "Track & optimize", "step3Desc": "Read the dashboard, catch changes, and prioritize SEO, content and ad work."
+    },
+    "security": {
+      "title": "Your data, connected on your terms", "subtitle": "Security and privacy built into every connection.",
+      "s1": "Connect via Google OAuth", "s2": "We never ask for your Google password", "s3": "Tokens are encrypted at rest", "s4": "Only the required scopes are requested", "s5": "Each account is data-isolated", "s6": "Disconnect your Google account anytime", "s7": "Served over HTTPS", "s8": "Role-based access where enabled",
+      "privacy": "Privacy Policy", "terms": "Terms of Use", "guide": "Google connection guide"
+    },
+    "pricing": { "billingNote": "Billed monthly · prices in USD", "perMonth": "/mo", "audienceFree": "Try it on one website", "audiencePro": "For businesses & marketers", "audienceAgency": "For agencies with many clients" },
+    "faq": {
+      "title": "Frequently asked questions",
+      "q1": "Where does Centrank get ranking data?", "a1": "From Google Search Console — the average position for your keywords. It is Google's official, free data. A real-time SERP tracker may be added later via a SERP API.",
+      "q2": "Does Centrank replace Search Console and GA4?", "a2": "No. Centrank connects to them and brings their data together in one place, so you do not have to open each tool separately.",
+      "q3": "Do I need to install anything on my website?", "a3": "No. Centrank connects through Google's official APIs. There is no plugin or script to install on your site.",
+      "q4": "Can Centrank manage multiple websites?", "a4": "Yes. You can add multiple websites and switch between them, each with its own Google connections.",
+      "q5": "Can I disconnect Google anytime?", "a5": "Yes. You can disconnect a Google connection whenever you want; Centrank only reads the scopes you grant.",
+      "q6": "Is Google Ads fully supported yet?", "a6": "Google Ads is on the roadmap and marked \"Coming soon.\" Search Console and Analytics connections come first.",
+      "q7": "Does AI content publish automatically?", "a7": "No. The AI drafts content and you always review and edit before exporting. Nothing is published without you.",
+      "q8": "How is my Google data protected?", "a8": "Access tokens are encrypted at rest, each account's data is isolated, and only the scopes you grant are read.",
+      "q9": "Does the Free plan need a credit card?", "a9": "No. You can start on the Free plan without a credit card."
+    },
+    "cta": { "title": "Bring all your website-growth data into one place", "subtitle": "Start with one website, connect your data sources, and track the metrics that matter in a single dashboard.", "primary": "Start for free", "secondary": "See sample dashboard" },
+    "footer": {
+      "tagline": "The command center for website SEO & Marketing.",
+      "product": "Product", "solutions": "Solutions", "resources": "Resources", "company": "Company",
+      "linkDashboard": "Dashboard", "linkFeatures": "Features", "linkPricing": "Pricing", "linkConnect": "Connect Google",
+      "linkOwners": "For business owners", "linkTeams": "For marketing teams", "linkAgencies": "For agencies",
+      "linkGuide": "Google connection guide", "linkFaq": "FAQ", "linkStatus": "System status",
+      "linkAbout": "About", "linkContact": "Contact", "linkTerms": "Terms", "linkPrivacy": "Privacy",
+      "copyright": "© 2026 Centrank. All rights reserved."
+    }
   }
 }

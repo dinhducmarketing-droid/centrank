@@ -1,4 +1,9 @@
 {
+  "Meta": {
+    "title": "Centrank – Nền tảng quản lý SEO & Marketing",
+    "description": "Hợp nhất Search Console, GA4, Google Ads, thứ hạng từ khóa và nội dung AI trên một dashboard. Theo dõi hiệu quả website rõ ràng, tiết kiệm thời gian mỗi ngày.",
+    "ogAlt": "Centrank — dashboard SEO & Marketing hợp nhất"
+  },
   "Nav": {
     "features": "Tính năng",
     "how": "Cách hoạt động",
@@ -224,5 +229,101 @@
     "globalTitle": "Xây để bán ra toàn thế giới",
     "globalSubtitle": "Centrank nói đúng ngôn ngữ của khách hàng bạn — sẵn 6 ngôn ngữ, kèm URL bản địa hóa gọn gàng giúp lên top ở mọi thị trường.",
     "languagesNote": "6 ngôn ngữ · còn thêm nữa"
+  },
+  "Home": {
+    "nav": { "product": "Sản phẩm", "solutions": "Giải pháp", "how": "Cách hoạt động", "pricing": "Bảng giá", "resources": "Tài nguyên", "login": "Đăng nhập", "cta": "Bắt đầu miễn phí" },
+    "hero": {
+      "badge": "SEO · Analytics · Ads · AI — trong một nền tảng",
+      "title": "Quản lý toàn bộ hiệu quả SEO & Marketing trên một màn hình",
+      "subtitle": "Kết nối Search Console, GA4 và Google Ads để theo dõi thứ hạng, traffic, chi phí, chuyển đổi và nội dung website trong một quy trình thống nhất.",
+      "value": "Biết điều gì đang thay đổi, vì sao thay đổi và nên làm gì tiếp theo.",
+      "ctaPrimary": "Bắt đầu miễn phí",
+      "ctaSecondary": "Xem dashboard mẫu",
+      "trust1": "Không cần thẻ tín dụng",
+      "trust2": "Kết nối Google an toàn",
+      "trust3": "Có thể bắt đầu với một website",
+      "demoData": "Dữ liệu minh họa"
+    },
+    "mock": {
+      "demoData": "Dữ liệu minh họa",
+      "website": "website.com", "period": "28 ngày qua",
+      "clicks": "Clicks", "users": "Users", "cost": "Chi phí Ads", "conversions": "Chuyển đổi", "top10": "Từ khóa Top 10",
+      "chartTitle": "Organic vs Paid", "organic": "Organic", "paid": "Paid",
+      "movers": "Từ khóa tăng/giảm", "priorityTitle": "Việc cần ưu tiên",
+      "priority1": "Cải thiện CTR trang /pricing", "priority2": "Cập nhật bài đang tụt hạng", "priority3": "Rà soát một chiến dịch Ads",
+      "connections": "Trạng thái kết nối", "connected": "Đã kết nối", "comingSoon": "Sắp ra mắt"
+    },
+    "integrations": { "title": "Kết nối những công cụ bạn đang sử dụng", "note": "Centrank là sản phẩm độc lập, không thuộc sở hữu và không được Google bảo trợ." },
+    "problem": {
+      "title": "Từ dữ liệu rời rạc đến quyết định rõ ràng",
+      "beforeTitle": "Khi dùng nhiều công cụ rời rạc",
+      "before1": "Phải đăng nhập nhiều tài khoản", "before2": "Dữ liệu SEO, traffic và quảng cáo không nằm cùng một nơi", "before3": "Khó phát hiện nguyên nhân traffic hoặc chuyển đổi giảm", "before4": "Báo cáo thủ công mất nhiều thời gian", "before5": "Chủ doanh nghiệp khó hiểu các bảng số liệu phức tạp",
+      "afterTitle": "Khi dùng Centrank",
+      "after1": "Tất cả website và kênh Google được quản lý tập trung", "after2": "So sánh Organic và Paid trên cùng một màn hình", "after3": "Phát hiện từ khóa, trang và chiến dịch cần ưu tiên", "after4": "Theo dõi xu hướng thay vì chỉ xem số liệu riêng lẻ", "after5": "Chuyển dữ liệu thành danh sách công việc cụ thể"
+    },
+    "features": {
+      "title": "Một nền tảng cho toàn bộ quy trình tăng trưởng website",
+      "subtitle": "Mọi công cụ trong cùng một quy trình mạch lạc — từ theo dõi đến sản xuất nội dung.",
+      "f1Title": "Dashboard hợp nhất", "f1Desc": "SEO, traffic, quảng cáo và nội dung trong một dashboard, có bộ lọc website và thời gian, kèm so sánh với kỳ trước.",
+      "f2Title": "Search Console & thứ hạng từ khóa", "f2Desc": "Clicks, impressions, CTR và vị trí trung bình, kèm từ khóa tăng/giảm và landing page tiềm năng. Thứ hạng lấy từ vị trí trung bình của Search Console, không phải công cụ theo dõi SERP thời gian thực.",
+      "f3Title": "Google Analytics 4", "f3Desc": "Users, sessions, nguồn truy cập, trang đích và chuyển đổi, kèm xu hướng traffic theo thời gian.",
+      "f4Title": "Google Ads", "f4Desc": "Chi phí, clicks, CTR, CPC và conversions, kèm chiến dịch cần chú ý.",
+      "f5Title": "Nội dung AI", "f5Desc": "Nhập chủ đề → tạo dàn ý → duyệt → viết bài → chỉnh sửa → xuất. Bạn luôn duyệt trước khi xuất bản.",
+      "f6Title": "Quản lý nhiều website", "f6Desc": "Chuyển nhanh giữa các website, theo dõi trạng thái kết nối, giữ mọi dự án gọn gàng — phù hợp cho doanh nghiệp và agency."
+    },
+    "tabs": {
+      "title": "Xem sản phẩm hoạt động", "subtitle": "Một không gian làm việc, mọi kênh dữ liệu.",
+      "overview": "Tổng quan", "seo": "SEO", "analytics": "Analytics", "ads": "Google Ads", "ai": "Nội dung AI", "comingSoon": "Sắp ra mắt",
+      "see": "Bạn nhìn thấy", "understand": "Bạn hiểu được", "act": "Bạn có thể làm",
+      "overviewSee": "Clicks, users, chi phí và chuyển đổi cạnh nhau", "overviewUnderstand": "Website đang tăng hay giảm trong kỳ", "overviewAct": "Mở đúng kênh đang cần chú ý trước",
+      "seoSee": "Impressions, clicks, CTR và vị trí trung bình theo từ khóa", "seoUnderstand": "Từ khóa nào đang tiến gần Top 10", "seoAct": "Ưu tiên trang có impression cao nhưng CTR thấp",
+      "analyticsSee": "Users, sessions, nguồn truy cập và chuyển đổi", "analyticsUnderstand": "Traffic thực sự đến từ đâu", "analyticsAct": "Tập trung vào kênh tạo chuyển đổi",
+      "adsSee": "Chi phí, CTR, CPC và conversions theo chiến dịch", "adsUnderstand": "Chiến dịch nào tiêu tiền mà chưa chuyển đổi", "adsAct": "Tạm dừng hoặc điều chỉnh trước khi lãng phí ngân sách",
+      "aiSee": "Chủ đề, dàn ý và bản nháp đúng giọng thương hiệu", "aiUnderstand": "Viết gì và bố cục ra sao", "aiAct": "Duyệt, chỉnh sửa và xuất — bạn giữ toàn quyền"
+    },
+    "answers": {
+      "title": "Centrank giúp bạn trả lời điều gì?", "subtitle": "Không chỉ là dữ liệu — mà là quyết định đằng sau nó.",
+      "q1": "Website đang tăng trưởng hay suy giảm?", "q2": "Từ khóa nào đang tiến gần Top 10?", "q3": "Trang nào có impression cao nhưng CTR thấp?", "q4": "Traffic đến từ SEO hay quảng cáo?", "q5": "Chiến dịch Ads nào đang tiêu tiền nhưng chưa tạo chuyển đổi?", "q6": "Nội dung nào cần cập nhật?", "q7": "Website nào cần được ưu tiên hôm nay?"
+    },
+    "audiences": {
+      "title": "Được thiết kế cho người trực tiếp chịu trách nhiệm về tăng trưởng website",
+      "ownerTitle": "Chủ doanh nghiệp", "owner1": "Xem nhanh website và quảng cáo có hiệu quả không", "owner2": "Không cần mở nhiều báo cáo phức tạp", "owner3": "Tập trung vào khách hàng và chuyển đổi",
+      "teamTitle": "Marketing & SEO team", "team1": "Theo dõi từ khóa, traffic và nội dung", "team2": "Phát hiện cơ hội tối ưu", "team3": "Theo dõi kết quả theo thời gian",
+      "agencyTitle": "Agency", "agency1": "Quản lý nhiều website", "agency2": "Chuyển đổi dự án nhanh", "agency3": "Tổng hợp dữ liệu khách hàng về một nơi"
+    },
+    "steps": {
+      "title": "Bắt đầu chỉ với ba bước",
+      "step1Title": "Thêm website", "step1Desc": "Nhập tên và tên miền website cần theo dõi.",
+      "step2Title": "Kết nối nguồn dữ liệu", "step2Desc": "Kết nối Search Console, GA4 và Google Ads bằng OAuth — chỉ cấp các quyền cần thiết.",
+      "step3Title": "Theo dõi và tối ưu", "step3Desc": "Xem dashboard, phát hiện thay đổi và ưu tiên công việc SEO, nội dung và quảng cáo."
+    },
+    "security": {
+      "title": "Dữ liệu của bạn được kết nối có kiểm soát", "subtitle": "Bảo mật và quyền riêng tư trong mọi kết nối.",
+      "s1": "Kết nối bằng Google OAuth", "s2": "Không yêu cầu bạn cung cấp mật khẩu Google", "s3": "Token được mã hóa khi lưu trữ", "s4": "Chỉ yêu cầu phạm vi quyền cần thiết", "s5": "Mỗi tài khoản được cách ly dữ liệu", "s6": "Có thể ngắt kết nối tài khoản Google bất cứ lúc nào", "s7": "Truyền qua HTTPS", "s8": "Phân quyền người dùng ở nơi đã triển khai",
+      "privacy": "Chính sách bảo mật", "terms": "Điều khoản sử dụng", "guide": "Hướng dẫn kết nối Google"
+    },
+    "pricing": { "billingNote": "Thanh toán theo tháng · giá theo USD", "perMonth": "/tháng", "audienceFree": "Dùng thử với một website", "audiencePro": "Cho doanh nghiệp & marketer", "audienceAgency": "Cho agency nhiều khách hàng" },
+    "faq": {
+      "title": "Câu hỏi thường gặp",
+      "q1": "Centrank lấy dữ liệu thứ hạng từ đâu?", "a1": "Từ Google Search Console — vị trí trung bình cho các từ khóa của bạn. Đây là dữ liệu chính thức, miễn phí của Google. Công cụ theo dõi SERP thời gian thực có thể được bổ sung sau qua SERP API.",
+      "q2": "Centrank có thay thế Search Console và GA4 không?", "a2": "Không. Centrank kết nối với chúng và gom dữ liệu về một nơi, để bạn không phải mở từng công cụ riêng.",
+      "q3": "Tôi có cần cài phần mềm trên website không?", "a3": "Không. Centrank kết nối qua API chính thức của Google. Không cần cài plugin hay script nào lên website.",
+      "q4": "Centrank có thể quản lý nhiều website không?", "a4": "Có. Bạn có thể thêm nhiều website và chuyển đổi giữa chúng, mỗi website có kết nối Google riêng.",
+      "q5": "Tôi có thể ngắt kết nối Google bất cứ lúc nào không?", "a5": "Có. Bạn có thể ngắt kết nối Google bất cứ khi nào; Centrank chỉ đọc đúng phạm vi bạn cấp quyền.",
+      "q6": "Google Ads đã được hỗ trợ đầy đủ chưa?", "a6": "Google Ads đang nằm trong roadmap và được đánh dấu \"Sắp ra mắt\". Kết nối Search Console và Analytics được ưu tiên trước.",
+      "q7": "Nội dung AI có tự động đăng lên website không?", "a7": "Không. AI tạo bản nháp và bạn luôn duyệt, chỉnh sửa trước khi xuất. Không có nội dung nào được đăng khi chưa có bạn.",
+      "q8": "Dữ liệu Google được bảo vệ như thế nào?", "a8": "Token truy cập được mã hóa khi lưu, dữ liệu mỗi tài khoản được cách ly, và chỉ đọc đúng phạm vi bạn cấp quyền.",
+      "q9": "Gói Free có cần thẻ tín dụng không?", "a9": "Không. Bạn có thể bắt đầu với gói Free mà không cần thẻ tín dụng."
+    },
+    "cta": { "title": "Đưa toàn bộ dữ liệu tăng trưởng website về một nơi", "subtitle": "Bắt đầu với một website, kết nối nguồn dữ liệu và theo dõi những chỉ số quan trọng trong một dashboard thống nhất.", "primary": "Bắt đầu miễn phí", "secondary": "Xem dashboard mẫu" },
+    "footer": {
+      "tagline": "Trung tâm điều hành SEO & Marketing cho website.",
+      "product": "Sản phẩm", "solutions": "Giải pháp", "resources": "Tài nguyên", "company": "Công ty",
+      "linkDashboard": "Dashboard", "linkFeatures": "Tính năng", "linkPricing": "Bảng giá", "linkConnect": "Kết nối Google",
+      "linkOwners": "Cho chủ doanh nghiệp", "linkTeams": "Cho marketing team", "linkAgencies": "Cho agency",
+      "linkGuide": "Hướng dẫn kết nối Google", "linkFaq": "FAQ", "linkStatus": "Trạng thái hệ thống",
+      "linkAbout": "Về chúng tôi", "linkContact": "Liên hệ", "linkTerms": "Điều khoản", "linkPrivacy": "Bảo mật",
+      "copyright": "© 2026 Centrank. Bảo lưu mọi quyền."
+    }
   }
 }
