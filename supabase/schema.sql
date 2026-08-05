@@ -177,3 +177,28 @@ drop trigger if exists on_auth_user_created on auth.users;
 create trigger on_auth_user_created
   after insert on auth.users
   for each row execute function public.handle_new_user();
+
+-- ============================================================
+-- Super-admin (chủ hệ thống)
+-- ============================================================
+create table if not exists admins (
+  user_id uuid primary key references auth.users(id) on delete cascade,
+  created_at timestamptz not null default now()
+);
+
+alter table admins enable row level security;
+
+-- Mỗi user chỉ tự xem được dòng admin của chính mình (đủ để app kiểm tra quyền)
+drop policy if exists "admins_self" on admins;
+create policy "admins_self" on admins for select using (user_id = auth.uid());
+
+-- Hàm kiểm tra: user hiện tại có phải admin không
+create or replace function is_admin()
+returns boolean language sql security definer stable set search_path = public as $$
+  select exists (select 1 from admins where user_id = auth.uid());
+$$;
+
+-- ĐỂ CẤP QUYỀN ADMIN cho tài khoản của bạn, chạy (thay email):
+--   insert into admins (user_id)
+--   select id from auth.users where email = 'ban@example.com'
+--   on conflict do nothing;

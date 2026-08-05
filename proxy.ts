@@ -13,6 +13,7 @@ const PROTECTED = [
   "/rank",
   "/content",
   "/integrations",
+  "/admin",
 ];
 
 /** Tách locale khỏi pathname: "/vi/dashboard" -> { locale:"vi", rest:"/dashboard" } */

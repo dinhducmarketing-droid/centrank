@@ -1,13 +1,16 @@
 import { AppSidebar } from "@/components/app-sidebar";
+import { checkIsAdmin } from "@/lib/auth/admin";
 
-export default function AppLayout({
+export default async function AppLayout({
   children,
 }: {
   children: React.ReactNode;
 }) {
+  const isAdmin = await checkIsAdmin();
+
   return (
     <div className="flex flex-1">
-      <AppSidebar />
+      <AppSidebar isAdmin={isAdmin} />
       <main className="flex-1 overflow-y-auto">
         <div className="mx-auto max-w-6xl p-6">{children}</div>
       </main>
