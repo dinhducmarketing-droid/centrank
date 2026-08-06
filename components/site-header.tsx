@@ -1,8 +1,8 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { useTranslations } from "next-intl";
-import { Menu, X } from "lucide-react";
+import { Menu, X, ChevronDown } from "lucide-react";
 import { Link } from "@/i18n/navigation";
 import { LogoMark } from "@/components/logo";
 import { LanguageSwitcher } from "@/components/language-switcher";
@@ -20,6 +20,21 @@ const links = [
 
 export function SiteHeader() {
   const t = useTranslations("Home.nav");
+  const f = useTranslations("Home.features");
+  const a = useTranslations("Home.audiences");
+
+  const productItems = [
+    { label: f("f1Title"), href: "#features" },
+    { label: f("f2Title"), href: "#features" },
+    { label: f("f3Title"), href: "#features" },
+    { label: f("f5Title"), href: "#features" },
+  ];
+  const solutionItems = [
+    { label: a("ownerTitle"), href: "#audiences" },
+    { label: a("teamTitle"), href: "#audiences" },
+    { label: a("agencyTitle"), href: "#audiences" },
+  ];
+
   const [scrolled, setScrolled] = useState(false);
   const [open, setOpen] = useState(false);
 
@@ -59,16 +74,27 @@ export function SiteHeader() {
           Centrank
         </Link>
 
-        <nav className="hidden items-center gap-7 text-sm font-medium text-muted-foreground lg:flex">
-          {links.map((l) => (
-            <a
-              key={l.key}
-              href={l.href}
-              className="rounded-sm transition-colors hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2"
-            >
-              {t(l.key)}
-            </a>
-          ))}
+        <nav className="hidden items-center gap-6 text-sm font-medium text-muted-foreground lg:flex">
+          <NavDropdown label={t("product")} items={productItems} />
+          <NavDropdown label={t("solutions")} items={solutionItems} />
+          <a
+            href="#how"
+            className="rounded-sm transition-colors hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+          >
+            {t("how")}
+          </a>
+          <a
+            href="#pricing"
+            className="rounded-sm transition-colors hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+          >
+            {t("pricing")}
+          </a>
+          <a
+            href="#faq"
+            className="rounded-sm transition-colors hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+          >
+            {t("resources")}
+          </a>
         </nav>
 
         <div className="flex items-center gap-1">
@@ -125,5 +151,68 @@ export function SiteHeader() {
         </div>
       )}
     </header>
+  );
+}
+
+function NavDropdown({
+  label,
+  items,
+}: {
+  label: string;
+  items: { label: string; href: string }[];
+}) {
+  const [open, setOpen] = useState(false);
+  const ref = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    const onClick = (e: MouseEvent) => {
+      if (ref.current && !ref.current.contains(e.target as Node)) setOpen(false);
+    };
+    const onKey = (e: KeyboardEvent) => e.key === "Escape" && setOpen(false);
+    document.addEventListener("mousedown", onClick);
+    document.addEventListener("keydown", onKey);
+    return () => {
+      document.removeEventListener("mousedown", onClick);
+      document.removeEventListener("keydown", onKey);
+    };
+  }, []);
+
+  return (
+    <div
+      ref={ref}
+      className="relative"
+      onMouseEnter={() => setOpen(true)}
+      onMouseLeave={() => setOpen(false)}
+    >
+      <button
+        type="button"
+        aria-haspopup="true"
+        aria-expanded={open}
+        onClick={() => setOpen((v) => !v)}
+        className="flex items-center gap-1 rounded-sm transition-colors hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+      >
+        {label}
+        <ChevronDown
+          className={cn("size-3.5 transition-transform", open && "rotate-180")}
+          aria-hidden="true"
+        />
+      </button>
+      {open && (
+        <div className="absolute left-0 top-full pt-2">
+          <div className="min-w-56 rounded-xl border bg-popover p-1.5 shadow-lg">
+            {items.map((it) => (
+              <a
+                key={it.label}
+                href={it.href}
+                onClick={() => setOpen(false)}
+                className="block rounded-md px-3 py-2 text-sm text-popover-foreground transition-colors hover:bg-muted focus-visible:bg-muted focus-visible:outline-none"
+              >
+                {it.label}
+              </a>
+            ))}
+          </div>
+        </div>
+      )}
+    </div>
   );
 }
