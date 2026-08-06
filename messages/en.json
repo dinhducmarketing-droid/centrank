@@ -325,5 +325,42 @@
       "linkAbout": "About", "linkContact": "Contact", "linkTerms": "Terms", "linkPrivacy": "Privacy",
       "copyright": "© 2026 Centrank. All rights reserved."
     }
+  },
+  "Legal": {
+    "backHome": "Back to home",
+    "updated": "Last updated: 2026",
+    "privacyTitle": "Privacy Policy",
+    "privacyIntro": "This policy explains what data Centrank accesses, how it is used and how it is protected.",
+    "privacyBody": [
+      "Google data. When you connect a Google account, Centrank uses Google OAuth and requests only the read-only scopes needed to show your Search Console and Analytics data. We never ask for your Google password.",
+      "Storage & security. Access and refresh tokens are encrypted at rest. Each account's data is isolated from other customers. Data is served over HTTPS.",
+      "Use of data. Your connected data is used only to display metrics and features inside your Centrank workspace. We do not sell your data.",
+      "Your control. You can disconnect a Google connection at any time, which revokes Centrank's access to that data.",
+      "Contact. For privacy questions, contact us at the email on the Contact page."
+    ],
+    "termsTitle": "Terms of Use",
+    "termsIntro": "By using Centrank you agree to these terms.",
+    "termsBody": [
+      "Service. Centrank is a platform that connects to your Google accounts to display SEO, analytics and advertising data and to assist with content production.",
+      "Accounts. You are responsible for keeping your login credentials secure and for activity under your account.",
+      "Acceptable use. Do not use Centrank to violate laws, infringe rights, or attempt to disrupt the service.",
+      "Availability. The service is provided \"as is.\" Features on the roadmap may change; items marked \"Coming soon\" are not yet available.",
+      "Changes. We may update these terms; continued use means you accept the updated terms."
+    ],
+    "guideTitle": "Connect your Google account",
+    "guideIntro": "Connecting takes a minute and uses Google's secure sign-in — no passwords are shared with Centrank.",
+    "guideSteps": [
+      "Open Integrations inside your Centrank dashboard.",
+      "Choose the source you want to connect (Search Console or Analytics).",
+      "Sign in with Google and review the requested read-only permissions.",
+      "Approve to grant access — your data starts syncing to the dashboard.",
+      "You can disconnect at any time from the same Integrations screen."
+    ],
+    "contactTitle": "Contact",
+    "contactBody": "Have a question or need help? Email us and we'll get back to you.",
+    "aboutTitle": "About Centrank",
+    "aboutBody": "Centrank is the command center for website SEO & Marketing — bringing Search Console, Analytics, Google Ads, keyword rankings and AI content into one place so teams spend less time switching tools and more time growing.",
+    "statusTitle": "System status",
+    "statusBody": "All systems operational."
   }
 }

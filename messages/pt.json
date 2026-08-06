@@ -1,4 +1,9 @@
 {
+  "Meta": {
+    "title": "Centrank – Plataforma de gestão de SEO e Marketing",
+    "description": "Unifique Search Console, GA4, Google Ads, posições de palavras-chave e conteúdo com IA em um dashboard. Acompanhe o desempenho do site com clareza e economize tempo todos os dias.",
+    "ogAlt": "Centrank — dashboard unificado de SEO e Marketing"
+  },
   "Nav": {
     "features": "Recursos",
     "how": "Como funciona",
@@ -224,5 +229,101 @@
     "globalTitle": "Feito para vender no mundo todo",
     "globalSubtitle": "O Centrank fala a língua dos seus clientes — disponível em 6 idiomas de fábrica, com URLs localizadas e limpas que rankeiam em cada mercado.",
     "languagesNote": "6 idiomas · e mais a caminho"
+  },
+  "Home": {
+    "nav": { "product": "Produto", "solutions": "Soluções", "how": "Como funciona", "pricing": "Preços", "resources": "Recursos", "login": "Entrar", "cta": "Começar grátis" },
+    "hero": {
+      "badge": "SEO · Analytics · Ads · IA — em uma plataforma",
+      "title": "Gerencie todo o seu desempenho de SEO e Marketing em uma tela",
+      "subtitle": "Conecte Search Console, GA4 e Google Ads para acompanhar posições, tráfego, gasto, conversões e conteúdo do site em um fluxo unificado.",
+      "value": "Saiba o que está mudando, por que e o que fazer a seguir.",
+      "ctaPrimary": "Começar grátis",
+      "ctaSecondary": "Ver painel de exemplo",
+      "trust1": "Sem cartão de crédito",
+      "trust2": "Conexão Google segura",
+      "trust3": "Comece com um site",
+      "demoData": "Dados de demonstração"
+    },
+    "mock": {
+      "demoData": "Dados de demonstração",
+      "website": "meusite.com", "period": "Últimos 28 dias",
+      "clicks": "Cliques", "users": "Usuários", "cost": "Gasto com anúncios", "conversions": "Conversões", "top10": "Palavras-chave top 10",
+      "chartTitle": "Orgânico vs Pago", "organic": "Orgânico", "paid": "Pago",
+      "movers": "Mudanças de posição", "priorityTitle": "Prioridades de hoje",
+      "priority1": "Melhorar o CTR de /pricing", "priority2": "Atualizar um artigo caindo", "priority3": "Revisar uma campanha de Ads",
+      "connections": "Conexões de dados", "connected": "Conectado", "comingSoon": "Em breve"
+    },
+    "integrations": { "title": "Conecte as ferramentas que você já usa", "note": "O Centrank é um produto independente e não é afiliado nem endossado pelo Google." },
+    "problem": {
+      "title": "De dados dispersos a decisões claras",
+      "beforeTitle": "Com ferramentas separadas",
+      "before1": "Fazer login em várias contas", "before2": "SEO, tráfego e anúncios ficam em lugares diferentes", "before3": "Difícil descobrir por que o tráfego ou as conversões caíram", "before4": "Relatórios manuais consomem horas", "before5": "Donos têm dificuldade com planilhas complexas",
+      "afterTitle": "Com o Centrank",
+      "after1": "Cada site e canal Google em um só lugar", "after2": "Compare orgânico e pago em uma tela", "after3": "Descubra palavras-chave, páginas e campanhas a priorizar", "after4": "Acompanhe tendências, não números isolados", "after5": "Transforme dados em uma lista de tarefas concreta"
+    },
+    "features": {
+      "title": "Uma plataforma para todo o seu fluxo de crescimento do site",
+      "subtitle": "Cada ferramenta no mesmo fluxo coerente — do acompanhamento à produção de conteúdo.",
+      "f1Title": "Painel unificado", "f1Desc": "SEO, tráfego, anúncios e conteúdo em um painel, com filtros de site e data e tendências entre períodos.",
+      "f2Title": "Search Console e posições", "f2Desc": "Cliques, impressões, CTR e posição média, com mudanças de posição e páginas de alto potencial. As posições usam a posição média do Search Console, não um rastreador SERP em tempo real.",
+      "f3Title": "Google Analytics 4", "f3Desc": "Usuários, sessões, fontes, páginas de destino e conversões, com tendências de tráfego ao longo do tempo.",
+      "f4Title": "Google Ads", "f4Desc": "Custo, cliques, CTR, CPC e conversões, com as campanhas que precisam de atenção.",
+      "f5Title": "Conteúdo com IA", "f5Desc": "Tema, esboço, revisão, rascunho, edição e exportação. Você sempre revisa antes de publicar.",
+      "f6Title": "Vários sites", "f6Desc": "Alterne rápido entre sites, acompanhe o status de conexão e mantenha cada projeto organizado — para empresas e agências."
+    },
+    "tabs": {
+      "title": "Veja em ação", "subtitle": "Um espaço de trabalho, todos os canais.",
+      "overview": "Visão geral", "seo": "SEO", "analytics": "Analytics", "ads": "Google Ads", "ai": "Conteúdo IA", "comingSoon": "Em breve",
+      "see": "Você vê", "understand": "Você entende", "act": "Você pode agir",
+      "overviewSee": "Cliques, usuários, gasto e conversões lado a lado", "overviewUnderstand": "Se o site cresce ou cai no período", "overviewAct": "Abra primeiro o canal que precisa de atenção",
+      "seoSee": "Impressões, cliques, CTR e posição média por palavra-chave", "seoUnderstand": "Quais palavras-chave estão perto do top 10", "seoAct": "Priorize páginas com muitas impressões e baixo CTR",
+      "analyticsSee": "Usuários, sessões, fontes e conversões", "analyticsUnderstand": "De onde seu tráfego realmente vem", "analyticsAct": "Reforce os canais que convertem",
+      "adsSee": "Custo, CTR, CPC e conversões por campanha", "adsUnderstand": "Quais campanhas gastam sem converter", "adsAct": "Pause ou ajuste antes de desperdiçar orçamento",
+      "aiSee": "Tema, esboço e rascunho na voz da sua marca", "aiUnderstand": "O que escrever e como estruturar", "aiAct": "Revise, edite e exporte — você mantém o controle"
+    },
+    "answers": {
+      "title": "Perguntas que o Centrank ajuda a responder", "subtitle": "Não só dados — as decisões por trás.",
+      "q1": "Meu site está crescendo ou caindo?", "q2": "Quais palavras-chave estão perto do top 10?", "q3": "Quais páginas têm impressões, mas CTR baixo?", "q4": "O tráfego vem de SEO ou de anúncios?", "q5": "Qual campanha de Ads gasta sem converter?", "q6": "Qual conteúdo precisa de atualização?", "q7": "Qual site priorizar hoje?"
+    },
+    "audiences": {
+      "title": "Feito para quem responde pelo crescimento do site",
+      "ownerTitle": "Donos de negócio", "owner1": "Veja num relance se site e anúncios funcionam", "owner2": "Sem abrir relatórios complexos", "owner3": "Foque em clientes e conversões",
+      "teamTitle": "Times de Marketing e SEO", "team1": "Acompanhe palavras-chave, tráfego e conteúdo", "team2": "Encontre oportunidades de otimização", "team3": "Acompanhe resultados ao longo do tempo",
+      "agencyTitle": "Agências", "agency1": "Gerencie muitos sites", "agency2": "Troque de projeto rápido", "agency3": "Consolide os dados dos clientes em um lugar"
+    },
+    "steps": {
+      "title": "Comece em três passos",
+      "step1Title": "Adicione seu site", "step1Desc": "Informe o nome e o domínio do site a acompanhar.",
+      "step2Title": "Conecte suas fontes de dados", "step2Desc": "Conecte Search Console, GA4 e Google Ads via OAuth — concedendo apenas as permissões necessárias.",
+      "step3Title": "Acompanhe e otimize", "step3Desc": "Leia o painel, perceba mudanças e priorize o trabalho de SEO, conteúdo e anúncios."
+    },
+    "security": {
+      "title": "Seus dados, conectados sob seu controle", "subtitle": "Segurança e privacidade em cada conexão.",
+      "s1": "Conexão via Google OAuth", "s2": "Nunca pedimos sua senha do Google", "s3": "Tokens são criptografados em repouso", "s4": "Apenas as permissões necessárias são solicitadas", "s5": "Cada conta é isolada", "s6": "Desconecte sua conta Google quando quiser", "s7": "Servido por HTTPS", "s8": "Acesso por papéis onde habilitado",
+      "privacy": "Política de Privacidade", "terms": "Termos de Uso", "guide": "Guia de conexão com o Google"
+    },
+    "pricing": { "billingNote": "Cobrança mensal · preços em USD", "perMonth": "/mês", "audienceFree": "Experimente em um site", "audiencePro": "Para empresas e profissionais de marketing", "audienceAgency": "Para agências com muitos clientes" },
+    "faq": {
+      "title": "Perguntas frequentes",
+      "q1": "De onde o Centrank tira os dados de posição?", "a1": "Do Google Search Console — a posição média das suas palavras-chave. É o dado oficial e gratuito do Google. Um rastreador SERP em tempo real pode ser adicionado depois via SERP API.",
+      "q2": "O Centrank substitui o Search Console e o GA4?", "a2": "Não. O Centrank se conecta a eles e reúne os dados em um lugar, para você não abrir cada ferramenta separadamente.",
+      "q3": "Preciso instalar algo no meu site?", "a3": "Não. O Centrank se conecta pelas APIs oficiais do Google. Não há plugin ou script para instalar.",
+      "q4": "O Centrank gerencia vários sites?", "a4": "Sim. Você pode adicionar vários sites e alternar entre eles, cada um com suas conexões Google.",
+      "q5": "Posso desconectar o Google a qualquer momento?", "a5": "Sim. Você pode desconectar uma conexão Google quando quiser; o Centrank só lê as permissões concedidas.",
+      "q6": "O Google Ads já é totalmente suportado?", "a6": "O Google Ads está no roadmap e marcado como \"Em breve\". As conexões de Search Console e Analytics vêm primeiro.",
+      "q7": "O conteúdo de IA é publicado automaticamente?", "a7": "Não. A IA gera rascunhos e você sempre revisa e edita antes de exportar. Nada é publicado sem você.",
+      "q8": "Como meus dados do Google são protegidos?", "a8": "Os tokens são criptografados em repouso, os dados de cada conta são isolados e só as permissões concedidas são lidas.",
+      "q9": "O plano Free precisa de cartão?", "a9": "Não. Você pode começar no plano Free sem cartão de crédito."
+    },
+    "cta": { "title": "Reúna todos os seus dados de crescimento do site em um lugar", "subtitle": "Comece com um site, conecte suas fontes de dados e acompanhe as métricas importantes em um único painel.", "primary": "Começar grátis", "secondary": "Ver painel de exemplo" },
+    "footer": {
+      "tagline": "O centro de comando de SEO e Marketing do seu site.",
+      "product": "Produto", "solutions": "Soluções", "resources": "Recursos", "company": "Empresa",
+      "linkDashboard": "Painel", "linkFeatures": "Recursos", "linkPricing": "Preços", "linkConnect": "Conectar Google",
+      "linkOwners": "Para donos de negócio", "linkTeams": "Para times de marketing", "linkAgencies": "Para agências",
+      "linkGuide": "Guia de conexão com o Google", "linkFaq": "FAQ", "linkStatus": "Status do sistema",
+      "linkAbout": "Sobre", "linkContact": "Contato", "linkTerms": "Termos", "linkPrivacy": "Privacidade",
+      "copyright": "© 2026 Centrank. Todos os direitos reservados."
+    }
   }
 }

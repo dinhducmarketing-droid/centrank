@@ -325,5 +325,42 @@
       "linkAbout": "Về chúng tôi", "linkContact": "Liên hệ", "linkTerms": "Điều khoản", "linkPrivacy": "Bảo mật",
       "copyright": "© 2026 Centrank. Bảo lưu mọi quyền."
     }
+  },
+  "Legal": {
+    "backHome": "Về trang chủ",
+    "updated": "Cập nhật lần cuối: 2026",
+    "privacyTitle": "Chính sách bảo mật",
+    "privacyIntro": "Chính sách này giải thích Centrank truy cập dữ liệu gì, dùng ra sao và được bảo vệ thế nào.",
+    "privacyBody": [
+      "Dữ liệu Google. Khi bạn kết nối tài khoản Google, Centrank dùng Google OAuth và chỉ yêu cầu các quyền chỉ-đọc cần thiết để hiển thị dữ liệu Search Console và Analytics của bạn. Chúng tôi không bao giờ hỏi mật khẩu Google của bạn.",
+      "Lưu trữ & bảo mật. Access token và refresh token được mã hóa khi lưu. Dữ liệu mỗi tài khoản được cách ly với khách hàng khác. Dữ liệu truyền qua HTTPS.",
+      "Sử dụng dữ liệu. Dữ liệu bạn kết nối chỉ dùng để hiển thị số liệu và tính năng trong không gian làm việc Centrank của bạn. Chúng tôi không bán dữ liệu của bạn.",
+      "Quyền kiểm soát. Bạn có thể ngắt kết nối Google bất cứ lúc nào, khi đó Centrank không còn quyền truy cập dữ liệu đó.",
+      "Liên hệ. Với câu hỏi về bảo mật, hãy liên hệ qua email ở trang Liên hệ."
+    ],
+    "termsTitle": "Điều khoản sử dụng",
+    "termsIntro": "Khi sử dụng Centrank, bạn đồng ý với các điều khoản này.",
+    "termsBody": [
+      "Dịch vụ. Centrank là nền tảng kết nối với tài khoản Google của bạn để hiển thị dữ liệu SEO, analytics và quảng cáo, đồng thời hỗ trợ sản xuất nội dung.",
+      "Tài khoản. Bạn chịu trách nhiệm giữ an toàn thông tin đăng nhập và các hoạt động dưới tài khoản của mình.",
+      "Sử dụng hợp lệ. Không dùng Centrank để vi phạm pháp luật, xâm phạm quyền của người khác hoặc phá hoại dịch vụ.",
+      "Tình trạng cung cấp. Dịch vụ được cung cấp \"nguyên trạng\". Các tính năng trong roadmap có thể thay đổi; mục gắn \"Sắp ra mắt\" chưa khả dụng.",
+      "Thay đổi. Chúng tôi có thể cập nhật điều khoản; việc tiếp tục sử dụng đồng nghĩa bạn chấp nhận điều khoản đã cập nhật."
+    ],
+    "guideTitle": "Kết nối tài khoản Google",
+    "guideIntro": "Kết nối chỉ mất một phút và dùng đăng nhập an toàn của Google — không chia sẻ mật khẩu với Centrank.",
+    "guideSteps": [
+      "Mở mục Kết nối (Integrations) trong dashboard Centrank.",
+      "Chọn nguồn muốn kết nối (Search Console hoặc Analytics).",
+      "Đăng nhập Google và xem lại các quyền chỉ-đọc được yêu cầu.",
+      "Chấp thuận để cấp quyền — dữ liệu bắt đầu đồng bộ về dashboard.",
+      "Bạn có thể ngắt kết nối bất cứ lúc nào ở chính màn hình Kết nối."
+    ],
+    "contactTitle": "Liên hệ",
+    "contactBody": "Có câu hỏi hoặc cần hỗ trợ? Gửi email cho chúng tôi, chúng tôi sẽ phản hồi.",
+    "aboutTitle": "Về Centrank",
+    "aboutBody": "Centrank là trung tâm điều hành SEO & Marketing cho website — gom Search Console, Analytics, Google Ads, thứ hạng từ khóa và nội dung AI về một nơi, để đội ngũ bớt thời gian chuyển đổi công cụ và tập trung tăng trưởng.",
+    "statusTitle": "Trạng thái hệ thống",
+    "statusBody": "Tất cả hệ thống đang hoạt động bình thường."
   }
 }

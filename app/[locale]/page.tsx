@@ -155,7 +155,7 @@ export default async function Home({
 
       <SiteHeader />
 
-      <main id="main" className="flex flex-col">
+      <main id="main" className="overflow-x-clip">
         {/* ===== Hero ===== */}
         <section className="relative overflow-hidden border-b">
           <div className="pointer-events-none absolute inset-0 bg-aurora opacity-70" />
@@ -411,15 +411,15 @@ export default async function Home({
             ))}
           </div>
           <div className="mt-8 flex flex-wrap justify-center gap-x-6 gap-y-2 text-sm">
-            <a href="#" className="text-primary underline-offset-4 hover:underline">
+            <Link href="/privacy" className="text-primary underline-offset-4 hover:underline">
               {h("security.privacy")}
-            </a>
-            <a href="#" className="text-primary underline-offset-4 hover:underline">
+            </Link>
+            <Link href="/terms" className="text-primary underline-offset-4 hover:underline">
               {h("security.terms")}
-            </a>
-            <a href="#" className="text-primary underline-offset-4 hover:underline">
+            </Link>
+            <Link href="/guide" className="text-primary underline-offset-4 hover:underline">
               {h("security.guide")}
-            </a>
+            </Link>
           </div>
         </section>
 
@@ -561,17 +561,17 @@ export default async function Home({
             title={h("footer.resources")}
             links={[
               { label: h("footer.linkFaq"), href: "#faq" },
-              { label: h("footer.linkGuide"), href: "#" },
-              { label: h("footer.linkStatus"), href: "#" },
+              { label: h("footer.linkGuide"), href: "/guide" },
+              { label: h("footer.linkStatus"), href: "/status" },
             ]}
           />
           <FooterCol
             title={h("footer.company")}
             links={[
-              { label: h("footer.linkAbout"), href: "#" },
-              { label: h("footer.linkContact"), href: "#" },
-              { label: h("footer.linkTerms"), href: "#" },
-              { label: h("footer.linkPrivacy"), href: "#" },
+              { label: h("footer.linkAbout"), href: "/about" },
+              { label: h("footer.linkContact"), href: "/contact" },
+              { label: h("footer.linkTerms"), href: "/terms" },
+              { label: h("footer.linkPrivacy"), href: "/privacy" },
             ]}
           />
         </div>
