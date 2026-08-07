@@ -74,7 +74,7 @@ export function SiteHeader() {
           Centrank
         </Link>
 
-        <nav className="hidden items-center gap-6 text-sm font-medium text-muted-foreground lg:flex">
+        <nav className="hidden items-center gap-7 text-base font-semibold text-foreground/80 lg:flex">
           <NavDropdown label={t("product")} items={productItems} />
           <NavDropdown label={t("solutions")} items={solutionItems} />
           <a
