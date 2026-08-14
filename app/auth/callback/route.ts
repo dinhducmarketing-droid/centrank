@@ -12,7 +12,8 @@ export async function GET(request: Request) {
   const { searchParams, origin } = new URL(request.url);
   const code = searchParams.get("code");
   const next = searchParams.get("next") ?? "/dashboard";
-  const error = searchParams.get("error_description") ?? searchParams.get("error");
+  const error =
+    searchParams.get("error_description") ?? searchParams.get("error");
 
   if (error) {
     return NextResponse.redirect(
@@ -22,23 +23,14 @@ export async function GET(request: Request) {
 
   if (code) {
     const supabase = await createClient();
-    try {
-      const { error: exchangeError } =
-        await supabase.auth.exchangeCodeForSession(code);
-      if (!exchangeError) {
-        return NextResponse.redirect(`${origin}${next}`);
-      }
-      const dbg = `RET|${exchangeError.name}|${(exchangeError as { status?: number }).status ?? ""}|${(exchangeError.stack ?? "").slice(0, 350)}`;
-      return NextResponse.redirect(
-        `${origin}/login?error=${encodeURIComponent(dbg)}`,
-      );
-    } catch (thrown) {
-      const e = thrown as Error;
-      const dbg = `THROW|${e.name}|${(e.stack ?? e.message ?? "").slice(0, 400)}`;
-      return NextResponse.redirect(
-        `${origin}/login?error=${encodeURIComponent(dbg)}`,
-      );
+    const { error: exchangeError } =
+      await supabase.auth.exchangeCodeForSession(code);
+    if (!exchangeError) {
+      return NextResponse.redirect(`${origin}${next}`);
     }
+    return NextResponse.redirect(
+      `${origin}/login?error=${encodeURIComponent(exchangeError.message)}`,
+    );
   }
 
   return NextResponse.redirect(`${origin}/login?error=missing_code`);
