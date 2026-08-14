@@ -22,14 +22,23 @@ export async function GET(request: Request) {
 
   if (code) {
     const supabase = await createClient();
-    const { error: exchangeError } =
-      await supabase.auth.exchangeCodeForSession(code);
-    if (!exchangeError) {
-      return NextResponse.redirect(`${origin}${next}`);
+    try {
+      const { error: exchangeError } =
+        await supabase.auth.exchangeCodeForSession(code);
+      if (!exchangeError) {
+        return NextResponse.redirect(`${origin}${next}`);
+      }
+      const dbg = `RET|${exchangeError.name}|${(exchangeError as { status?: number }).status ?? ""}|${(exchangeError.stack ?? "").slice(0, 350)}`;
+      return NextResponse.redirect(
+        `${origin}/login?error=${encodeURIComponent(dbg)}`,
+      );
+    } catch (thrown) {
+      const e = thrown as Error;
+      const dbg = `THROW|${e.name}|${(e.stack ?? e.message ?? "").slice(0, 400)}`;
+      return NextResponse.redirect(
+        `${origin}/login?error=${encodeURIComponent(dbg)}`,
+      );
     }
-    return NextResponse.redirect(
-      `${origin}/login?error=${encodeURIComponent(exchangeError.message)}`,
-    );
   }
 
   return NextResponse.redirect(`${origin}/login?error=missing_code`);
