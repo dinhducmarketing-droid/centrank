@@ -3,6 +3,7 @@ import { createServerClient } from "@supabase/ssr";
 import { NextResponse, type NextRequest } from "next/server";
 import { routing } from "@/i18n/routing";
 import { config as appConfig, isSupabaseConfigured } from "@/lib/config";
+import { safeFetch } from "@/lib/supabase/safe-fetch";
 
 const intlMiddleware = createIntlMiddleware(routing);
 
@@ -36,6 +37,7 @@ export async function proxy(request: NextRequest) {
       appConfig.supabase.url,
       appConfig.supabase.anonKey,
       {
+        global: { fetch: safeFetch },
         cookies: {
           getAll() {
             return request.cookies.getAll();
