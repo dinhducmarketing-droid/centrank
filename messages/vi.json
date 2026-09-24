@@ -146,6 +146,9 @@
     "kpiUsers": "Người dùng (GA4)",
     "kpiCost": "Chi phí Ads",
     "kpiTop10": "Từ khóa top 10",
+    "kpiImpressions": "Lượt hiển thị",
+    "kpiAvgPos": "Vị trí TB",
+    "realNote": "Dữ liệu thật từ Search Console (28 ngày gần nhất).",
     "vsLastWeek": "so với tuần trước",
     "trafficTitle": "Traffic: Organic vs Paid",
     "topKeywords": "Từ khóa nổi bật"

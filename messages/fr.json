@@ -163,6 +163,9 @@
     "kpiUsers": "Utilisateurs (GA4)",
     "kpiCost": "Dépenses pub",
     "kpiTop10": "Mots-clés top 10",
+    "kpiImpressions": "Impressions",
+    "kpiAvgPos": "Position moy.",
+    "realNote": "Données réelles de Search Console (28 derniers jours).",
     "vsLastWeek": "vs semaine dernière",
     "trafficTitle": "Trafic : organique vs payant",
     "topKeywords": "Mots-clés en vue"
