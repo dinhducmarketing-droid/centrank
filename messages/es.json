@@ -163,6 +163,9 @@
     "kpiUsers": "Usuarios (GA4)",
     "kpiCost": "Gasto en anuncios",
     "kpiTop10": "Palabras clave top 10",
+    "kpiImpressions": "Impresiones",
+    "kpiAvgPos": "Posición media",
+    "realNote": "Datos reales de Search Console (últimos 28 días).",
     "vsLastWeek": "vs. semana pasada",
     "trafficTitle": "Tráfico: orgánico vs pago",
     "topKeywords": "Palabras clave destacadas"

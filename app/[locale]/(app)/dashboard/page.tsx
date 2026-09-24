@@ -3,9 +3,19 @@ import { PageHeader } from "@/components/page-header";
 import { TrafficChart, type TrafficPoint } from "@/components/traffic-chart";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
-import { MousePointerClick, Users, DollarSign, TrendingUp } from "lucide-react";
+import {
+  MousePointerClick,
+  Users,
+  DollarSign,
+  TrendingUp,
+  Eye,
+  Trophy,
+} from "lucide-react";
+import { getDashboardGsc } from "@/lib/google/dashboard";
 
-const trafficData: TrafficPoint[] = [
+export const dynamic = "force-dynamic";
+
+const demoTraffic: TrafficPoint[] = [
   { date: "Mon", organic: 320, paid: 120 },
   { date: "Tue", organic: 380, paid: 140 },
   { date: "Wed", organic: 350, paid: 110 },
@@ -15,12 +25,14 @@ const trafficData: TrafficPoint[] = [
   { date: "Sun", organic: 580, paid: 130 },
 ];
 
-const topKeywords = [
+const demoTopKeywords: { term: string; pos: number; change: number | null }[] = [
   { term: "seo services", pos: 3, change: +2 },
   { term: "website design", pos: 7, change: -1 },
   { term: "seo management software", pos: 5, change: +4 },
   { term: "seo content writing", pos: 11, change: +6 },
 ];
+
+const nf = (n: number) => n.toLocaleString("en-US");
 
 export default async function DashboardPage({
   params,
@@ -31,18 +43,55 @@ export default async function DashboardPage({
   setRequestLocale(locale);
   const t = await getTranslations("Dashboard");
 
-  const kpis = [
-    { label: t("kpiClicks"), value: "12,480", delta: "+8.2%", icon: MousePointerClick },
-    { label: t("kpiUsers"), value: "8,913", delta: "+3.1%", icon: Users },
-    { label: t("kpiCost"), value: "$4.2k", delta: "-1.4%", icon: DollarSign },
-    { label: t("kpiTop10"), value: "37", delta: "+5", icon: TrendingUp },
-  ];
+  const gsc = await getDashboardGsc();
+  const isReal = gsc !== null;
+
+  type Kpi = {
+    label: string;
+    value: string;
+    delta?: string;
+    icon: typeof MousePointerClick;
+  };
+
+  const kpis: Kpi[] = gsc
+    ? [
+        { label: t("kpiClicks"), value: nf(gsc.clicks), icon: MousePointerClick },
+        { label: t("kpiImpressions"), value: nf(gsc.impressions), icon: Eye },
+        { label: t("kpiAvgPos"), value: String(gsc.avgPosition), icon: TrendingUp },
+        { label: t("kpiTop10"), value: nf(gsc.top10), icon: Trophy },
+      ]
+    : [
+        { label: t("kpiClicks"), value: "12,480", delta: "+8.2%", icon: MousePointerClick },
+        { label: t("kpiUsers"), value: "8,913", delta: "+3.1%", icon: Users },
+        { label: t("kpiCost"), value: "$4.2k", delta: "-1.4%", icon: DollarSign },
+        { label: t("kpiTop10"), value: "37", delta: "+5", icon: TrendingUp },
+      ];
+
+  const traffic: TrafficPoint[] = gsc
+    ? gsc.daily.map((d) => ({
+        date: d.date.slice(5),
+        organic: d.clicks,
+        paid: 0,
+      }))
+    : demoTraffic;
+
+  const topKeywords = gsc
+    ? gsc.topQueries.map((q) => ({
+        term: q.query,
+        pos: Math.round(q.position),
+        change: null as number | null,
+      }))
+    : demoTopKeywords;
 
   return (
     <>
       <PageHeader title={t("title")} description={t("subtitle")} />
 
-      <div className="mb-2 text-xs text-amber-600">{t("demoNote")}</div>
+      <div
+        className={`mb-2 text-xs ${isReal ? "text-emerald-600" : "text-amber-600"}`}
+      >
+        {isReal ? `✅ ${t("realNote")}` : t("demoNote")}
+      </div>
 
       <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
         {kpis.map((k) => (
@@ -55,9 +104,11 @@ export default async function DashboardPage({
             </CardHeader>
             <CardContent>
               <div className="text-2xl font-bold">{k.value}</div>
-              <p className="text-xs text-muted-foreground">
-                {k.delta} {t("vsLastWeek")}
-              </p>
+              {k.delta && (
+                <p className="text-xs text-muted-foreground">
+                  {k.delta} {t("vsLastWeek")}
+                </p>
+              )}
             </CardContent>
           </Card>
         ))}
@@ -69,7 +120,7 @@ export default async function DashboardPage({
             <CardTitle>{t("trafficTitle")}</CardTitle>
           </CardHeader>
           <CardContent>
-            <TrafficChart data={trafficData} />
+            <TrafficChart data={traffic} />
           </CardContent>
         </Card>
 
@@ -78,6 +129,9 @@ export default async function DashboardPage({
             <CardTitle>{t("topKeywords")}</CardTitle>
           </CardHeader>
           <CardContent className="space-y-3">
+            {topKeywords.length === 0 && (
+              <p className="text-sm text-muted-foreground">—</p>
+            )}
             {topKeywords.map((k) => (
               <div
                 key={k.term}
@@ -86,13 +140,15 @@ export default async function DashboardPage({
                 <span className="truncate">{k.term}</span>
                 <div className="flex items-center gap-2">
                   <Badge variant="secondary">#{k.pos}</Badge>
-                  <span
-                    className={
-                      k.change >= 0 ? "text-emerald-600" : "text-red-500"
-                    }
-                  >
-                    {k.change >= 0 ? "▲" : "▼"} {Math.abs(k.change)}
-                  </span>
+                  {k.change !== null && (
+                    <span
+                      className={
+                        k.change >= 0 ? "text-emerald-600" : "text-red-500"
+                      }
+                    >
+                      {k.change >= 0 ? "▲" : "▼"} {Math.abs(k.change)}
+                    </span>
+                  )}
                 </div>
               </div>
             ))}
