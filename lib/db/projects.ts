@@ -95,3 +95,46 @@ export async function getIntegration(
     return null;
   }
 }
+
+export interface ProjectWithStatus {
+  id: string;
+  name: string;
+  domain: string;
+  connected: boolean; // đã kết nối Google Search Console chưa
+}
+
+/** Danh sách website của org hiện tại, kèm trạng thái kết nối GSC. */
+export async function listProjects(): Promise<ProjectWithStatus[]> {
+  try {
+    const supabase = await createClient();
+    const orgId = await getCurrentOrgId();
+    if (!orgId) return [];
+
+    const { data: projects } = await supabase
+      .from("projects")
+      .select("id, name, domain")
+      .eq("org_id", orgId)
+      .order("created_at", { ascending: true });
+
+    const list = (projects ?? []) as {
+      id: string;
+      name: string;
+      domain: string;
+    }[];
+    if (list.length === 0) return [];
+
+    const ids = list.map((p) => p.id);
+    const { data: integs } = await supabase
+      .from("integrations")
+      .select("project_id")
+      .eq("type", "gsc")
+      .in("project_id", ids);
+
+    const connected = new Set(
+      ((integs ?? []) as { project_id: string }[]).map((i) => i.project_id),
+    );
+    return list.map((p) => ({ ...p, connected: connected.has(p.id) }));
+  } catch {
+    return [];
+  }
+}

@@ -1,14 +1,21 @@
 import { createClient } from "@/lib/supabase/server";
 import { getCurrentOrgId } from "@/lib/db/projects";
 import { decryptSecret, isEncryptionConfigured } from "@/lib/crypto";
-import { getGscSummary, type GscSummary } from "@/lib/google/search-console";
+import {
+  getGscSummary,
+  getGscRankRows,
+  type GscSummary,
+  type GscRankView,
+} from "@/lib/google/search-console";
 
 /**
- * Lấy số liệu Search Console THẬT cho project đầu tiên của user.
- * Trả về null nếu: chưa cấu hình khoá mã hoá, chưa đăng nhập, chưa có project,
- * chưa kết nối GSC, hoặc gọi API lỗi → trang tự fallback về dữ liệu demo.
+ * Ngữ cảnh gọi Search Console cho project đầu tiên của user:
+ * refresh token (đã giải mã) + site URL. Trả null khi chưa đủ điều kiện.
  */
-export async function getDashboardGsc(): Promise<GscSummary | null> {
+export async function getGscContext(): Promise<{
+  refreshToken: string;
+  siteUrl: string;
+} | null> {
   try {
     if (!isEncryptionConfigured()) return null;
     const supabase = await createClient();
@@ -26,7 +33,7 @@ export async function getDashboardGsc(): Promise<GscSummary | null> {
 
     const { data: integ } = await supabase
       .from("integrations")
-      .select("refresh_token_enc, meta, status")
+      .select("refresh_token_enc, meta")
       .eq("project_id", project.id)
       .eq("type", "gsc")
       .maybeSingle();
@@ -38,8 +45,29 @@ export async function getDashboardGsc(): Promise<GscSummary | null> {
     const siteUrl = sites[0];
     if (!enc || !siteUrl) return null;
 
-    const refreshToken = decryptSecret(enc);
-    return await getGscSummary(refreshToken, siteUrl);
+    return { refreshToken: decryptSecret(enc), siteUrl };
+  } catch {
+    return null;
+  }
+}
+
+/** Số liệu tổng hợp cho Dashboard (null → trang dùng dữ liệu demo). */
+export async function getDashboardGsc(): Promise<GscSummary | null> {
+  const ctx = await getGscContext();
+  if (!ctx) return null;
+  try {
+    return await getGscSummary(ctx.refreshToken, ctx.siteUrl);
+  } catch {
+    return null;
+  }
+}
+
+/** Bảng thứ hạng + xu hướng cho trang Rank (null → dùng dữ liệu demo). */
+export async function getRankData(): Promise<GscRankView | null> {
+  const ctx = await getGscContext();
+  if (!ctx) return null;
+  try {
+    return await getGscRankRows(ctx.refreshToken, ctx.siteUrl);
   } catch {
     return null;
   }
