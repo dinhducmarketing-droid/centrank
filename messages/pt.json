@@ -247,6 +247,7 @@
     "adsTitle": "Google Ads",
     "adsDesc": "Campanhas, gasto, CTR, conversões. (Requer um developer token — fase posterior.)",
     "connect": "Conectar",
+    "ga4Need": "Conecte o Search Console primeiro.",
     "phase2": "Fase 2",
     "phase3": "Fase 3"
   },

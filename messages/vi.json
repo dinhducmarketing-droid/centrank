@@ -230,6 +230,7 @@
     "adsTitle": "Google Ads",
     "adsDesc": "Chiến dịch, chi phí, CTR, conversions. (Cần developer token — giai đoạn sau.)",
     "connect": "Kết nối",
+    "ga4Need": "Kết nối Search Console trước.",
     "phase2": "Giai đoạn 2",
     "phase3": "Giai đoạn 3"
   },

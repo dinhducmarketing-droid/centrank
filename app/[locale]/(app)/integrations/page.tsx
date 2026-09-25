@@ -5,7 +5,7 @@ import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import { isGoogleConfigured } from "@/lib/config";
 import { getIntegration } from "@/lib/db/projects";
-import { disconnectIntegration } from "./actions";
+import { disconnectIntegration, connectGa4 } from "./actions";
 import {
   Search,
   BarChart3,
@@ -13,6 +13,8 @@ import {
   CheckCircle2,
   AlertTriangle,
 } from "lucide-react";
+
+export const dynamic = "force-dynamic";
 
 export default async function IntegrationsPage({
   params,
@@ -33,24 +35,8 @@ export default async function IntegrationsPage({
 
   const googleReady = isGoogleConfigured();
   const gsc = await getIntegration("gsc");
+  const ga4 = await getIntegration("ga4");
   const gscSites = gsc?.meta?.sites?.length ?? 0;
-
-  const others = [
-    {
-      key: "ga4",
-      icon: BarChart3,
-      title: t("ga4Title"),
-      desc: t("ga4Desc"),
-      phase: t("phase2"),
-    },
-    {
-      key: "ads",
-      icon: Megaphone,
-      title: t("adsTitle"),
-      desc: t("adsDesc"),
-      phase: t("phase3"),
-    },
-  ];
 
   return (
     <>
@@ -81,7 +67,7 @@ export default async function IntegrationsPage({
       )}
 
       <div className="grid gap-4 md:grid-cols-3">
-        {/* Google Search Console — có trạng thái kết nối thật */}
+        {/* Google Search Console */}
         <Card>
           <CardHeader>
             <Search className="size-8 text-primary" />
@@ -89,7 +75,6 @@ export default async function IntegrationsPage({
           </CardHeader>
           <CardContent className="space-y-4">
             <p className="text-sm text-muted-foreground">{t("gscDesc")}</p>
-
             {gsc ? (
               <div className="space-y-3">
                 <div className="flex items-center gap-1.5 text-sm font-medium text-emerald-600">
@@ -123,21 +108,58 @@ export default async function IntegrationsPage({
           </CardContent>
         </Card>
 
-        {/* GA4 & Google Ads — chưa mở (giai đoạn sau) */}
-        {others.map((it) => (
-          <Card key={it.key}>
-            <CardHeader>
-              <it.icon className="size-8 text-primary" />
-              <CardTitle className="mt-2 text-base">{it.title}</CardTitle>
-            </CardHeader>
-            <CardContent className="space-y-4">
-              <p className="text-sm text-muted-foreground">{it.desc}</p>
+        {/* Google Analytics 4 — tái dùng token của Search Console */}
+        <Card>
+          <CardHeader>
+            <BarChart3 className="size-8 text-primary" />
+            <CardTitle className="mt-2 text-base">{t("ga4Title")}</CardTitle>
+          </CardHeader>
+          <CardContent className="space-y-4">
+            <p className="text-sm text-muted-foreground">{t("ga4Desc")}</p>
+            {ga4 ? (
+              <div className="space-y-3">
+                <div className="flex items-center gap-1.5 text-sm font-medium text-emerald-600">
+                  <CheckCircle2 className="size-4" /> {t("connected")}
+                </div>
+                {ga4.account_label && (
+                  <div className="text-xs text-muted-foreground">
+                    {ga4.account_label}
+                  </div>
+                )}
+                <form action={disconnectIntegration}>
+                  <input type="hidden" name="id" value={ga4.id} />
+                  <Button type="submit" variant="ghost" size="sm">
+                    {t("disconnect")}
+                  </Button>
+                </form>
+              </div>
+            ) : gsc ? (
+              <form action={connectGa4}>
+                <Button type="submit" className="w-full">
+                  {t("connect")}
+                </Button>
+              </form>
+            ) : (
               <Badge variant="outline">
-                <AlertTriangle className="size-3" /> {it.phase}
+                <AlertTriangle className="size-3" /> {t("ga4Need")}
               </Badge>
-            </CardContent>
-          </Card>
-        ))}
+            )}
+          </CardContent>
+        </Card>
+
+        {/* Google Ads — chưa mở (cần developer token, giai đoạn sau) */}
+        <Card>
+          <CardHeader>
+            <Megaphone className="size-8 text-primary" />
+            <CardTitle className="mt-2 text-base">{t("adsTitle")}</CardTitle>
+          </CardHeader>
+          <CardContent className="space-y-4">
+            <p className="text-sm text-muted-foreground">{t("adsDesc")}</p>
+            <Badge variant="outline">
+              <AlertTriangle className="size-3" /> {t("phase3")}
+            </Badge>
+          </CardContent>
+        </Card>
       </div>
     </>
   );

@@ -8,10 +8,9 @@ import {
   Users,
   DollarSign,
   TrendingUp,
-  Eye,
   Trophy,
 } from "lucide-react";
-import { getDashboardGsc } from "@/lib/google/dashboard";
+import { getDashboardGsc, getDashboardGa4 } from "@/lib/google/dashboard";
 
 export const dynamic = "force-dynamic";
 
@@ -43,7 +42,10 @@ export default async function DashboardPage({
   setRequestLocale(locale);
   const t = await getTranslations("Dashboard");
 
-  const gsc = await getDashboardGsc();
+  const [gsc, ga4] = await Promise.all([
+    getDashboardGsc(),
+    getDashboardGa4(),
+  ]);
   const isReal = gsc !== null;
 
   type Kpi = {
@@ -56,7 +58,7 @@ export default async function DashboardPage({
   const kpis: Kpi[] = gsc
     ? [
         { label: t("kpiClicks"), value: nf(gsc.clicks), icon: MousePointerClick },
-        { label: t("kpiImpressions"), value: nf(gsc.impressions), icon: Eye },
+        { label: t("kpiUsers"), value: ga4 ? nf(ga4.users) : "—", icon: Users },
         { label: t("kpiAvgPos"), value: String(gsc.avgPosition), icon: TrendingUp },
         { label: t("kpiTop10"), value: nf(gsc.top10), icon: Trophy },
       ]
