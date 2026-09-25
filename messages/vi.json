@@ -166,6 +166,8 @@
     "keywords": "từ khóa",
     "connected": "Đã nối Google",
     "notConnected": "Chưa nối",
+    "saved": "Đã thêm website.",
+    "remove": "Xoá",
     "mainSite": "Website chính"
   },
   "Rank": {
@@ -179,6 +181,8 @@
     "colPosition": "Vị trí",
     "colChange": "Thay đổi",
     "colClicks": "Clicks",
+    "realNote": "Thứ hạng thật từ Search Console (28 ngày gần nhất).",
+    "colImpressions": "Hiển thị",
     "listTitle": "Danh sách từ khóa",
     "trendTitle": "Xu hướng: \"dịch vụ seo\"",
     "position": "Vị trí"

@@ -183,6 +183,8 @@
     "keywords": "mots-clés",
     "connected": "Google connecté",
     "notConnected": "Non connecté",
+    "saved": "Site ajouté.",
+    "remove": "Supprimer",
     "mainSite": "Site principal"
   },
   "Rank": {
@@ -196,6 +198,8 @@
     "colPosition": "Position",
     "colChange": "Évolution",
     "colClicks": "Clics",
+    "realNote": "Positions réelles de Search Console (28 derniers jours).",
+    "colImpressions": "Impressions",
     "listTitle": "Liste des mots-clés",
     "trendTitle": "Tendance : « seo services »",
     "position": "Position"

@@ -183,6 +183,8 @@
     "keywords": "个关键词",
     "connected": "已连接 Google",
     "notConnected": "未连接",
+    "saved": "已添加网站。",
+    "remove": "移除",
     "mainSite": "主站点"
   },
   "Rank": {
@@ -196,6 +198,8 @@
     "colPosition": "排名",
     "colChange": "变化",
     "colClicks": "点击",
+    "realNote": "来自 Search Console 的真实排名（最近 28 天）。",
+    "colImpressions": "展示次数",
     "listTitle": "关键词列表",
     "trendTitle": "趋势：\"seo services\"",
     "position": "排名"

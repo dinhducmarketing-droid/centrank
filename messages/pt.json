@@ -183,6 +183,8 @@
     "keywords": "palavras-chave",
     "connected": "Google conectado",
     "notConnected": "Não conectado",
+    "saved": "Site adicionado.",
+    "remove": "Remover",
     "mainSite": "Site principal"
   },
   "Rank": {
@@ -196,6 +198,8 @@
     "colPosition": "Posição",
     "colChange": "Mudança",
     "colClicks": "Cliques",
+    "realNote": "Posições reais do Search Console (últimos 28 dias).",
+    "colImpressions": "Impressões",
     "listTitle": "Lista de palavras-chave",
     "trendTitle": "Tendência: \"seo services\"",
     "position": "Posição"

@@ -166,6 +166,8 @@
     "keywords": "keywords",
     "connected": "Google connected",
     "notConnected": "Not connected",
+    "saved": "Website added.",
+    "remove": "Remove",
     "mainSite": "Main website"
   },
   "Rank": {
@@ -179,6 +181,8 @@
     "colPosition": "Position",
     "colChange": "Change",
     "colClicks": "Clicks",
+    "realNote": "Live rankings from Search Console (last 28 days).",
+    "colImpressions": "Impressions",
     "listTitle": "Keyword list",
     "trendTitle": "Trend: \"seo services\"",
     "position": "Position"
