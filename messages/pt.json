@@ -163,6 +163,9 @@
     "kpiUsers": "Usuários (GA4)",
     "kpiCost": "Gasto com anúncios",
     "kpiTop10": "Palavras-chave top 10",
+    "kpiImpressions": "Impressões",
+    "kpiAvgPos": "Posição média",
+    "realNote": "Dados reais do Search Console (últimos 28 dias).",
     "vsLastWeek": "vs. semana passada",
     "trafficTitle": "Tráfego: orgânico vs pago",
     "topKeywords": "Palavras-chave em destaque"
@@ -180,6 +183,8 @@
     "keywords": "palavras-chave",
     "connected": "Google conectado",
     "notConnected": "Não conectado",
+    "saved": "Site adicionado.",
+    "remove": "Remover",
     "mainSite": "Site principal"
   },
   "Rank": {
@@ -193,6 +198,8 @@
     "colPosition": "Posição",
     "colChange": "Mudança",
     "colClicks": "Cliques",
+    "realNote": "Posições reais do Search Console (últimos 28 dias).",
+    "colImpressions": "Impressões",
     "listTitle": "Lista de palavras-chave",
     "trendTitle": "Tendência: \"seo services\"",
     "position": "Posição"
@@ -228,12 +235,19 @@
     "subtitle": "Conecte sua conta Google uma vez para sincronizar os dados no portal.",
     "notConfigured": "O Google OAuth não está configurado. Preencha GOOGLE_CLIENT_ID e GOOGLE_CLIENT_SECRET em .env.local para ativar o botão de conexão.",
     "gscTitle": "Google Search Console",
+    "connected": "Conectado",
+    "connectedSites": "{count} sites verificados",
+    "disconnect": "Desconectar",
+    "reconnect": "Reconectar",
+    "connectFlash": "Conectado ao Search Console — {count} sites verificados encontrados.",
+    "saveWarn": "Conectado ao Google, mas não foi possível salvar a conexão. Verifique TOKEN_ENCRYPTION_KEY.",
     "gscDesc": "Posições, cliques, impressões. A principal fonte para o rastreador de posições.",
     "ga4Title": "Google Analytics 4",
     "ga4Desc": "Tráfego, usuários, fontes, conversões.",
     "adsTitle": "Google Ads",
     "adsDesc": "Campanhas, gasto, CTR, conversões. (Requer um developer token — fase posterior.)",
     "connect": "Conectar",
+    "ga4Need": "Conecte o Search Console primeiro.",
     "phase2": "Fase 2",
     "phase3": "Fase 3"
   },

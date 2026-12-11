@@ -29,6 +29,18 @@ const looksLikeSupabaseUrl = (v: string) =>
 const anonKeyEnv = clean(process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY);
 const supaUrlEnv = clean(process.env.NEXT_PUBLIC_SUPABASE_URL);
 
+/**
+ * URL gốc của app ở môi trường hiện tại. Ưu tiên biến cấu hình,
+ * rồi domain production do Vercel cấp, cuối cùng mới là localhost (chỉ khi dev).
+ * Nhờ vậy phần OAuth không còn "rơi" về localhost trên production.
+ */
+const appUrl =
+  clean(process.env.NEXT_PUBLIC_APP_URL) ||
+  (process.env.VERCEL_PROJECT_PRODUCTION_URL
+    ? `https://${clean(process.env.VERCEL_PROJECT_PRODUCTION_URL)}`
+    : "") ||
+  "http://localhost:3000";
+
 export const config = {
   supabase: {
     url: looksLikeSupabaseUrl(supaUrlEnv) ? supaUrlEnv : SUPABASE_URL_FALLBACK,
@@ -39,15 +51,15 @@ export const config = {
     clientId: process.env.GOOGLE_CLIENT_ID ?? "",
     clientSecret: process.env.GOOGLE_CLIENT_SECRET ?? "",
     redirectUri:
-      process.env.GOOGLE_REDIRECT_URI ??
-      "http://localhost:3000/api/integrations/google/callback",
+      clean(process.env.GOOGLE_REDIRECT_URI) ||
+      `${appUrl}/api/integrations/google/callback`,
   },
   anthropic: {
     apiKey: process.env.ANTHROPIC_API_KEY ?? "",
     model: process.env.ANTHROPIC_MODEL ?? "claude-sonnet-5",
   },
   app: {
-    url: process.env.NEXT_PUBLIC_APP_URL ?? "http://localhost:3000",
+    url: appUrl,
     tokenEncryptionKey: process.env.TOKEN_ENCRYPTION_KEY ?? "",
   },
 } as const;

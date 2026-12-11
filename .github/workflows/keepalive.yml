@@ -1,0 +1,33 @@
+name: Keep Supabase awake
+
+# Gói Supabase Free tự "ngủ" (pause) sau ~7 ngày không hoạt động, làm web sập.
+# Workflow này chạm nhẹ vào database định kỳ để project luôn được coi là active.
+# Lưu ý: chỉ CHỐNG pause, không tự đánh thức khi đã pause.
+
+on:
+  schedule:
+    - cron: "0 2 */2 * *" # mỗi 2 ngày, 02:00 UTC (dư biên so với ngưỡng 7 ngày)
+  workflow_dispatch: {} # cho phép bấm chạy tay trên tab Actions
+
+jobs:
+  ping:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Ping Supabase (query DB để giữ project active)
+        run: |
+          set -u
+          # Anon key là khóa CÔNG KHAI (đã có sẵn trong lib/config.ts, bảo vệ bằng RLS).
+          ANON="eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Inp2emthcnZtdXpneWd1eXB4aXlzIiwicm9sZSI6ImFub24iLCJpYXQiOjE3ODUyMDM4MTcsImV4cCI6MjEwMDc3OTgxN30.iKNQ4iVd4OixH-CHyMY0P-bhyG8zufV3er8aY7X3Y_0"
+          REST="https://zvzkarvmuzgyguypxiys.supabase.co/rest/v1/organizations?select=id&limit=1"
+
+          echo "→ Query Supabase DB..."
+          code=$(curl -s -o /dev/null -w "%{http_code}" \
+            -H "apikey: $ANON" -H "Authorization: Bearer $ANON" "$REST")
+          echo "   Supabase REST: HTTP $code"
+
+          echo "→ Warm app..."
+          site=$(curl -s -o /dev/null -w "%{http_code}" https://centrank.com/vi)
+          echo "   centrank.com: HTTP $site"
+
+          # Không fail để tránh spam email; chỉ cần request đã chạm tới project.
+          echo "Done."

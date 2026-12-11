@@ -146,6 +146,9 @@
     "kpiUsers": "Người dùng (GA4)",
     "kpiCost": "Chi phí Ads",
     "kpiTop10": "Từ khóa top 10",
+    "kpiImpressions": "Lượt hiển thị",
+    "kpiAvgPos": "Vị trí TB",
+    "realNote": "Dữ liệu thật từ Search Console (28 ngày gần nhất).",
     "vsLastWeek": "so với tuần trước",
     "trafficTitle": "Traffic: Organic vs Paid",
     "topKeywords": "Từ khóa nổi bật"
@@ -163,6 +166,8 @@
     "keywords": "từ khóa",
     "connected": "Đã nối Google",
     "notConnected": "Chưa nối",
+    "saved": "Đã thêm website.",
+    "remove": "Xoá",
     "mainSite": "Website chính"
   },
   "Rank": {
@@ -176,6 +181,8 @@
     "colPosition": "Vị trí",
     "colChange": "Thay đổi",
     "colClicks": "Clicks",
+    "realNote": "Thứ hạng thật từ Search Console (28 ngày gần nhất).",
+    "colImpressions": "Hiển thị",
     "listTitle": "Danh sách từ khóa",
     "trendTitle": "Xu hướng: \"dịch vụ seo\"",
     "position": "Vị trí"
@@ -211,12 +218,19 @@
     "subtitle": "Nối tài khoản Google một lần để đồng bộ dữ liệu về cổng.",
     "notConfigured": "Chưa cấu hình Google OAuth. Điền GOOGLE_CLIENT_ID và GOOGLE_CLIENT_SECRET trong .env.local để bật nút kết nối.",
     "gscTitle": "Google Search Console",
+    "connected": "Đã kết nối",
+    "connectedSites": "{count} site đã xác minh",
+    "disconnect": "Ngắt kết nối",
+    "reconnect": "Kết nối lại",
+    "connectFlash": "Đã kết nối Search Console — tìm thấy {count} site đã xác minh.",
+    "saveWarn": "Đã kết nối Google nhưng chưa lưu được kết nối. Kiểm tra TOKEN_ENCRYPTION_KEY.",
     "gscDesc": "Thứ hạng từ khóa, click, impression. Nguồn dữ liệu chính cho rank tracker.",
     "ga4Title": "Google Analytics 4",
     "ga4Desc": "Traffic, người dùng, nguồn truy cập, chuyển đổi.",
     "adsTitle": "Google Ads",
     "adsDesc": "Chiến dịch, chi phí, CTR, conversions. (Cần developer token — giai đoạn sau.)",
     "connect": "Kết nối",
+    "ga4Need": "Kết nối Search Console trước.",
     "phase2": "Giai đoạn 2",
     "phase3": "Giai đoạn 3"
   },

@@ -163,6 +163,9 @@
     "kpiUsers": "Usuarios (GA4)",
     "kpiCost": "Gasto en anuncios",
     "kpiTop10": "Palabras clave top 10",
+    "kpiImpressions": "Impresiones",
+    "kpiAvgPos": "Posición media",
+    "realNote": "Datos reales de Search Console (últimos 28 días).",
     "vsLastWeek": "vs. semana pasada",
     "trafficTitle": "Tráfico: orgánico vs pago",
     "topKeywords": "Palabras clave destacadas"
@@ -180,6 +183,8 @@
     "keywords": "palabras clave",
     "connected": "Google conectado",
     "notConnected": "Sin conectar",
+    "saved": "Sitio añadido.",
+    "remove": "Eliminar",
     "mainSite": "Sitio principal"
   },
   "Rank": {
@@ -193,6 +198,8 @@
     "colPosition": "Posición",
     "colChange": "Cambio",
     "colClicks": "Clics",
+    "realNote": "Posiciones reales de Search Console (últimos 28 días).",
+    "colImpressions": "Impresiones",
     "listTitle": "Lista de palabras clave",
     "trendTitle": "Tendencia: \"seo services\"",
     "position": "Posición"
@@ -228,12 +235,19 @@
     "subtitle": "Conecta tu cuenta de Google una vez para sincronizar los datos en el portal.",
     "notConfigured": "Google OAuth no está configurado. Rellena GOOGLE_CLIENT_ID y GOOGLE_CLIENT_SECRET en .env.local para activar el botón de conexión.",
     "gscTitle": "Google Search Console",
+    "connected": "Conectado",
+    "connectedSites": "{count} sitios verificados",
+    "disconnect": "Desconectar",
+    "reconnect": "Reconectar",
+    "connectFlash": "Conectado a Search Console: se encontraron {count} sitios verificados.",
+    "saveWarn": "Conectado a Google, pero no se pudo guardar la conexión. Revisa TOKEN_ENCRYPTION_KEY.",
     "gscDesc": "Posiciones, clics e impresiones. La fuente principal para el seguimiento de posiciones.",
     "ga4Title": "Google Analytics 4",
     "ga4Desc": "Tráfico, usuarios, fuentes, conversiones.",
     "adsTitle": "Google Ads",
     "adsDesc": "Campañas, gasto, CTR, conversiones. (Requiere un developer token — fase posterior.)",
     "connect": "Conectar",
+    "ga4Need": "Conecta Search Console primero.",
     "phase2": "Fase 2",
     "phase3": "Fase 3"
   },

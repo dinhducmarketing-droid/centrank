@@ -146,6 +146,9 @@
     "kpiUsers": "Users (GA4)",
     "kpiCost": "Ad spend",
     "kpiTop10": "Top-10 keywords",
+    "kpiImpressions": "Impressions",
+    "kpiAvgPos": "Avg position",
+    "realNote": "Live Search Console data (last 28 days).",
     "vsLastWeek": "vs last week",
     "trafficTitle": "Traffic: Organic vs Paid",
     "topKeywords": "Top keywords"
@@ -163,6 +166,8 @@
     "keywords": "keywords",
     "connected": "Google connected",
     "notConnected": "Not connected",
+    "saved": "Website added.",
+    "remove": "Remove",
     "mainSite": "Main website"
   },
   "Rank": {
@@ -176,6 +181,8 @@
     "colPosition": "Position",
     "colChange": "Change",
     "colClicks": "Clicks",
+    "realNote": "Live rankings from Search Console (last 28 days).",
+    "colImpressions": "Impressions",
     "listTitle": "Keyword list",
     "trendTitle": "Trend: \"seo services\"",
     "position": "Position"
@@ -211,12 +218,19 @@
     "subtitle": "Connect your Google account once to sync data into the portal.",
     "notConfigured": "Google OAuth is not configured. Fill GOOGLE_CLIENT_ID and GOOGLE_CLIENT_SECRET in .env.local to enable the connect button.",
     "gscTitle": "Google Search Console",
+    "connected": "Connected",
+    "connectedSites": "{count} verified sites",
+    "disconnect": "Disconnect",
+    "reconnect": "Reconnect",
+    "connectFlash": "Connected to Search Console — {count} verified sites found.",
+    "saveWarn": "Connected to Google, but the connection could not be saved. Check TOKEN_ENCRYPTION_KEY.",
     "gscDesc": "Keyword rankings, clicks, impressions. The primary data source for the rank tracker.",
     "ga4Title": "Google Analytics 4",
     "ga4Desc": "Traffic, users, sources, conversions.",
     "adsTitle": "Google Ads",
     "adsDesc": "Campaigns, spend, CTR, conversions. (Requires a developer token — later phase.)",
     "connect": "Connect",
+    "ga4Need": "Connect Search Console first.",
     "phase2": "Phase 2",
     "phase3": "Phase 3"
   },
