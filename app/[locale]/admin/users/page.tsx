@@ -1,8 +1,6 @@
 import { createServiceClient } from "@/lib/supabase/service";
 import { isSupabaseConfigured } from "@/lib/config";
 import { PageHeader } from "@/components/page-header";
-import { Card, CardContent } from "@/components/ui/card";
-import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import {
   Table,
@@ -12,7 +10,7 @@ import {
   TableHeader,
   TableRow,
 } from "@/components/ui/table";
-import { ShieldCheck } from "lucide-react";
+import { ShieldCheck, Users as UsersIcon } from "lucide-react";
 import { setAdmin } from "./actions";
 
 export const dynamic = "force-dynamic";
@@ -35,33 +33,47 @@ export default async function AdminUsersPage() {
     <>
       <PageHeader
         title="Users"
-        description={`${users.length} registered account${users.length === 1 ? "" : "s"}.`}
+        description="Every registered account across the system."
+        action={
+          <span className="inline-flex items-center rounded-full border bg-card px-3 py-1 text-sm font-medium text-muted-foreground">
+            {users.length.toLocaleString()} account
+            {users.length === 1 ? "" : "s"}
+          </span>
+        }
       />
 
-      <Card>
-        <CardContent className="pt-6">
+      <div className="overflow-hidden rounded-xl border bg-card shadow-sm">
+        {users.length > 0 ? (
           <Table>
             <TableHeader>
-              <TableRow>
-                <TableHead>Email</TableHead>
+              <TableRow className="hover:bg-transparent">
+                <TableHead className="pl-5">User</TableHead>
                 <TableHead className="w-28">Provider</TableHead>
-                <TableHead className="w-28">Created</TableHead>
+                <TableHead className="w-32">Created</TableHead>
                 <TableHead className="w-24">Role</TableHead>
-                <TableHead className="w-32 text-right">Admin</TableHead>
+                <TableHead className="w-36 pr-5 text-right">Admin</TableHead>
               </TableRow>
             </TableHeader>
             <TableBody>
               {users.map((u) => {
                 const isAdmin = adminSet.has(u.id);
+                const email = u.email ?? "—";
+                const provider =
+                  (u.app_metadata?.provider as string) ?? "email";
                 return (
-                  <TableRow key={u.id}>
-                    <TableCell className="font-medium">
-                      {u.email ?? "—"}
+                  <TableRow key={u.id} className="hover:bg-muted/40">
+                    <TableCell className="pl-5">
+                      <div className="flex items-center gap-3">
+                        <span className="flex size-8 shrink-0 items-center justify-center rounded-full bg-primary/10 text-xs font-semibold uppercase text-primary">
+                          {email.charAt(0)}
+                        </span>
+                        <span className="font-medium">{email}</span>
+                      </div>
                     </TableCell>
                     <TableCell>
-                      <Badge variant="secondary">
-                        {(u.app_metadata?.provider as string) ?? "email"}
-                      </Badge>
+                      <span className="inline-flex items-center rounded-full border bg-muted/50 px-2 py-0.5 text-xs font-medium capitalize text-muted-foreground">
+                        {provider}
+                      </span>
                     </TableCell>
                     <TableCell className="text-sm text-muted-foreground">
                       {u.created_at
@@ -70,15 +82,15 @@ export default async function AdminUsersPage() {
                     </TableCell>
                     <TableCell>
                       {isAdmin ? (
-                        <Badge className="bg-primary">
+                        <span className="inline-flex items-center gap-1 rounded-full bg-primary/10 px-2 py-0.5 text-xs font-semibold text-primary">
                           <ShieldCheck className="size-3" /> Admin
-                        </Badge>
+                        </span>
                       ) : (
                         <span className="text-sm text-muted-foreground">—</span>
                       )}
                     </TableCell>
-                    <TableCell className="text-right">
-                      <form action={setAdmin}>
+                    <TableCell className="pr-5 text-right">
+                      <form action={setAdmin} className="inline-flex">
                         <input type="hidden" name="userId" value={u.id} />
                         <input
                           type="hidden"
@@ -97,20 +109,17 @@ export default async function AdminUsersPage() {
                   </TableRow>
                 );
               })}
-              {users.length === 0 && (
-                <TableRow>
-                  <TableCell
-                    colSpan={5}
-                    className="text-center text-sm text-muted-foreground"
-                  >
-                    No users yet.
-                  </TableCell>
-                </TableRow>
-              )}
             </TableBody>
           </Table>
-        </CardContent>
-      </Card>
+        ) : (
+          <div className="flex flex-col items-center justify-center gap-2 px-5 py-16 text-center">
+            <span className="inline-flex size-12 items-center justify-center rounded-full bg-muted text-muted-foreground">
+              <UsersIcon className="size-6" />
+            </span>
+            <p className="text-sm font-medium">No users yet</p>
+          </div>
+        )}
+      </div>
     </>
   );
 }
