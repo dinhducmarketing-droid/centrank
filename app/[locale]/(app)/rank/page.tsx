@@ -121,7 +121,7 @@ export default async function RankPage({
 
         <Card>
           <CardHeader>
-            <CardTitle className="text-base">{t("trendTitle")}</CardTitle>
+            <CardTitle className="text-base">{t("position")}</CardTitle>
           </CardHeader>
           <CardContent>
             <RankChart data={trend} name={t("position")} />

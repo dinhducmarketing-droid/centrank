@@ -17,6 +17,9 @@ import { cn } from "@/lib/utils";
 import { createClient } from "@/lib/supabase/client";
 import { isSupabaseConfigured } from "@/lib/config";
 import { Button } from "@/components/ui/button";
+import { ProjectSwitcher } from "@/components/project-switcher";
+
+type ProjectOption = { id: string; name: string; domain: string };
 
 const nav = [
   { href: "/dashboard", key: "overview", icon: LayoutDashboard },
@@ -26,7 +29,15 @@ const nav = [
   { href: "/integrations", key: "connectGoogle", icon: Plug },
 ] as const;
 
-export function AppSidebar({ isAdmin = false }: { isAdmin?: boolean }) {
+export function AppSidebar({
+  isAdmin = false,
+  projects = [],
+  activeProjectId = null,
+}: {
+  isAdmin?: boolean;
+  projects?: ProjectOption[];
+  activeProjectId?: string | null;
+}) {
   const t = useTranslations("Sidebar");
   const pathname = usePathname();
   const router = useRouter();
@@ -45,6 +56,7 @@ export function AppSidebar({ isAdmin = false }: { isAdmin?: boolean }) {
         <LogoMark className="size-7" />
         Centrank
       </div>
+      <ProjectSwitcher projects={projects} activeId={activeProjectId} />
       <nav className="flex-1 space-y-1 p-3">
         {nav.map((item) => {
           const active =

@@ -5,7 +5,8 @@ import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import { isGoogleConfigured } from "@/lib/config";
 import { getIntegration } from "@/lib/db/projects";
-import { disconnectIntegration, connectGa4 } from "./actions";
+import { getActiveProjectId } from "@/lib/db/active-project";
+import { disconnectIntegration, connectGa4, setGscSite } from "./actions";
 import {
   Search,
   BarChart3,
@@ -34,9 +35,12 @@ export default async function IntegrationsPage({
   const t = await getTranslations("Integrations");
 
   const googleReady = isGoogleConfigured();
-  const gsc = await getIntegration("gsc");
-  const ga4 = await getIntegration("ga4");
-  const gscSites = gsc?.meta?.sites?.length ?? 0;
+  const projectId = await getActiveProjectId();
+  const gsc = await getIntegration("gsc", projectId);
+  const ga4 = await getIntegration("ga4", projectId);
+  const gscSitesArr = gsc?.meta?.sites ?? [];
+  const gscSites = gscSitesArr.length;
+  const selectedSite = gsc?.meta?.selectedSite ?? gscSitesArr[0];
 
   return (
     <>
@@ -82,8 +86,33 @@ export default async function IntegrationsPage({
                 </div>
                 <div className="text-xs text-muted-foreground">
                   {t("connectedSites", { count: gscSites })}
-                  {gsc.account_label ? ` · ${gsc.account_label}` : ""}
+                  {selectedSite ? ` · ${selectedSite}` : ""}
                 </div>
+
+                {gscSitesArr.length > 1 && (
+                  <form action={setGscSite} className="space-y-1.5">
+                    <label className="text-xs font-medium text-muted-foreground">
+                      {t("chooseSite")}
+                    </label>
+                    <div className="flex gap-2">
+                      <select
+                        name="site"
+                        defaultValue={selectedSite}
+                        className="h-8 min-w-0 flex-1 rounded-md border bg-background px-2 text-sm outline-none focus-visible:ring-2 focus-visible:ring-ring/50"
+                      >
+                        {gscSitesArr.map((s) => (
+                          <option key={s} value={s}>
+                            {s}
+                          </option>
+                        ))}
+                      </select>
+                      <Button type="submit" size="sm" variant="outline">
+                        {t("save")}
+                      </Button>
+                    </div>
+                  </form>
+                )}
+
                 <div className="flex gap-2">
                   <form action="/api/integrations/google/start" method="get">
                     <Button type="submit" variant="outline" size="sm">

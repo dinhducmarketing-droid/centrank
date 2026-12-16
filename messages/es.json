@@ -248,6 +248,8 @@
     "adsDesc": "Campañas, gasto, CTR, conversiones. (Requiere un developer token — fase posterior.)",
     "connect": "Conectar",
     "ga4Need": "Conecta Search Console primero.",
+    "chooseSite": "Sitio",
+    "save": "Guardar",
     "phase2": "Fase 2",
     "phase3": "Fase 3"
   },

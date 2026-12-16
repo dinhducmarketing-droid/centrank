@@ -62,32 +62,44 @@ export interface IntegrationRow {
   type: IntegrationType;
   status: string;
   account_label: string | null;
-  meta: { sites?: string[] } | null;
+  meta: {
+    sites?: string[];
+    selectedSite?: string;
+    property?: string;
+  } | null;
   created_at: string;
 }
 
-/** Tích hợp của loại `type` cho project đầu tiên của user (nếu có). */
+/**
+ * Tích hợp của loại `type` cho một project. Nếu không truyền `projectId`
+ * thì dùng project đầu tiên của org (giữ hành vi cũ).
+ */
 export async function getIntegration(
   type: IntegrationType,
+  projectId?: string | null,
 ): Promise<IntegrationRow | null> {
   try {
     const supabase = await createClient();
-    const orgId = await getCurrentOrgId();
-    if (!orgId) return null;
 
-    const { data: project } = await supabase
-      .from("projects")
-      .select("id")
-      .eq("org_id", orgId)
-      .order("created_at", { ascending: true })
-      .limit(1)
-      .maybeSingle();
-    if (!project) return null;
+    let pid = projectId ?? null;
+    if (!pid) {
+      const orgId = await getCurrentOrgId();
+      if (!orgId) return null;
+      const { data: project } = await supabase
+        .from("projects")
+        .select("id")
+        .eq("org_id", orgId)
+        .order("created_at", { ascending: true })
+        .limit(1)
+        .maybeSingle();
+      if (!project) return null;
+      pid = project.id as string;
+    }
 
     const { data } = await supabase
       .from("integrations")
       .select("id, project_id, type, status, account_label, meta, created_at")
-      .eq("project_id", project.id)
+      .eq("project_id", pid)
       .eq("type", type)
       .maybeSingle();
     return (data as IntegrationRow | null) ?? null;

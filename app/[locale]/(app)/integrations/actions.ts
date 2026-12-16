@@ -2,7 +2,7 @@
 
 import { revalidatePath } from "next/cache";
 import { createClient } from "@/lib/supabase/server";
-import { getCurrentOrgId } from "@/lib/db/projects";
+import { getActiveProjectId } from "@/lib/db/active-project";
 import { decryptSecret, isEncryptionConfigured } from "@/lib/crypto";
 import { getFirstGa4Property } from "@/lib/google/ga4";
 
@@ -21,29 +21,20 @@ export async function disconnectIntegration(formData: FormData) {
 }
 
 /**
- * Kết nối GA4 bằng cách TÁI DÙNG token của kết nối Search Console
- * (OAuth đã cấp sẵn scope analytics.readonly). Tự lấy property GA4 đầu tiên.
+ * Kết nối GA4 cho website đang xem bằng cách TÁI DÙNG token của kết nối
+ * Search Console (OAuth đã cấp sẵn scope analytics.readonly). Tự lấy property đầu tiên.
  */
 export async function connectGa4() {
   try {
     if (!isEncryptionConfigured()) return;
+    const projectId = await getActiveProjectId();
+    if (!projectId) return;
     const supabase = await createClient();
-    const orgId = await getCurrentOrgId();
-    if (!orgId) return;
-
-    const { data: project } = await supabase
-      .from("projects")
-      .select("id")
-      .eq("org_id", orgId)
-      .order("created_at", { ascending: true })
-      .limit(1)
-      .maybeSingle();
-    if (!project) return;
 
     const { data: gsc } = await supabase
       .from("integrations")
       .select("refresh_token_enc")
-      .eq("project_id", project.id)
+      .eq("project_id", projectId)
       .eq("type", "gsc")
       .maybeSingle();
 
@@ -57,7 +48,7 @@ export async function connectGa4() {
 
     await supabase.from("integrations").upsert(
       {
-        project_id: project.id,
+        project_id: projectId,
         type: "ga4",
         status: "connected",
         account_label: prop.label,
@@ -70,4 +61,32 @@ export async function connectGa4() {
     // bỏ qua — trang tự đọc lại trạng thái
   }
   revalidatePath("/integrations");
+}
+
+/** Chọn site Search Console sẽ dùng cho website đang xem (lưu vào meta.selectedSite). */
+export async function setGscSite(formData: FormData) {
+  const site = String(formData.get("site") ?? "");
+  if (!site) return;
+  try {
+    const projectId = await getActiveProjectId();
+    if (!projectId) return;
+    const supabase = await createClient();
+
+    const { data: integ } = await supabase
+      .from("integrations")
+      .select("id, meta")
+      .eq("project_id", projectId)
+      .eq("type", "gsc")
+      .maybeSingle();
+    if (!integ) return;
+
+    const row = integ as { id: string; meta: Record<string, unknown> | null };
+    const meta = { ...(row.meta ?? {}), selectedSite: site };
+    await supabase.from("integrations").update({ meta }).eq("id", row.id);
+  } catch {
+    // bỏ qua
+  }
+  revalidatePath("/integrations");
+  revalidatePath("/dashboard");
+  revalidatePath("/rank");
 }

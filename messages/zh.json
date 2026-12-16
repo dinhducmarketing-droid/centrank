@@ -248,6 +248,8 @@
     "adsDesc": "广告系列、花费、点击率、转化。（需要 developer token——后续阶段。）",
     "connect": "连接",
     "ga4Need": "请先连接 Search Console。",
+    "chooseSite": "站点",
+    "save": "保存",
     "phase2": "第 2 阶段",
     "phase3": "第 3 阶段"
   },
