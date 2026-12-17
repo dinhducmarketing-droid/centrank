@@ -158,13 +158,12 @@ export default async function Home({
       <main id="main" className="overflow-x-clip">
         {/* ===== Hero ===== */}
         <section className="relative overflow-hidden border-b">
-          <div className="pointer-events-none absolute inset-0 bg-aurora opacity-70" />
-          <div className="pointer-events-none absolute inset-0 bg-grid [mask-image:radial-gradient(ellipse_at_top,black,transparent_60%)] opacity-40" />
+          <div className="pointer-events-none absolute inset-0 bg-grid [mask-image:radial-gradient(ellipse_at_top,black,transparent_60%)] opacity-60" />
 
           <div className="relative mx-auto grid max-w-6xl items-center gap-10 px-4 py-16 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.1fr)] lg:gap-8 lg:py-24">
             <div className="animate-fade-up">
-              <div className="inline-flex items-center gap-2 rounded-full border bg-background/60 px-3 py-1 text-sm text-muted-foreground backdrop-blur">
-                <span className="size-2 rounded-full bg-brand-gradient" />
+              <div className="inline-flex items-center gap-2 rounded-full border border-border bg-card px-3 py-1 text-sm font-medium text-muted-foreground">
+                <span className="size-2 rounded-full bg-primary" />
                 {h("hero.badge")}
               </div>
               <h1 className="mt-5 text-4xl font-bold leading-[1.08] tracking-tight sm:text-5xl">
@@ -199,7 +198,6 @@ export default async function Home({
             </div>
 
             <div className="animate-fade-up [animation-delay:150ms]">
-              <div className="pointer-events-none absolute -right-10 top-10 -z-0 hidden h-[360px] w-[520px] glow opacity-40 lg:block" />
               <DashboardMockup />
             </div>
           </div>

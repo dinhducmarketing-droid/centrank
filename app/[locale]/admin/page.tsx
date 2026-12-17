@@ -85,7 +85,7 @@ export default async function AdminOverviewPage() {
       label: "Organizations",
       value: orgs,
       icon: Building2,
-      chip: "bg-violet-500/10 text-violet-600 dark:text-violet-400",
+      chip: "bg-primary/10 text-primary",
     },
     {
       label: "Members",

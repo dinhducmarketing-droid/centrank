@@ -62,13 +62,22 @@ export default async function RankPage({
 
   return (
     <>
-      <PageHeader title={t("title")} description={t("subtitle")} />
-
-      <div
-        className={`mb-2 text-xs ${isReal ? "text-emerald-600" : "text-amber-600"}`}
-      >
-        {isReal ? `✅ ${t("realNote")}` : t("demoNote")}
-      </div>
+      <PageHeader
+        title={t("title")}
+        description={t("subtitle")}
+        action={
+          isReal ? (
+            <span className="inline-flex items-center gap-1.5 rounded-full bg-success-bg px-2.5 py-1 text-xs font-semibold text-success-fg">
+              <span className="size-1.5 rounded-full bg-success" />
+              {t("realNote")}
+            </span>
+          ) : (
+            <span className="inline-flex items-center gap-1.5 rounded-full bg-warning-bg px-2.5 py-1 text-xs font-semibold text-warning-fg">
+              {t("demoNote")}
+            </span>
+          )
+        }
+      />
 
       <div className="grid gap-6 lg:grid-cols-3">
         <Card className="lg:col-span-2">
@@ -106,10 +115,17 @@ export default async function RankPage({
                   <TableRow key={k.term}>
                     <TableCell className="font-medium">{k.term}</TableCell>
                     <TableCell className="text-center">
-                      <Badge variant="secondary">#{k.pos}</Badge>
+                      <Badge
+                        variant="secondary"
+                        className="font-mono tabular-nums"
+                      >
+                        #{k.pos}
+                      </Badge>
                     </TableCell>
-                    <TableCell className="text-right">{nf(k.clicks)}</TableCell>
-                    <TableCell className="text-right">
+                    <TableCell className="text-right font-mono tabular-nums">
+                      {nf(k.clicks)}
+                    </TableCell>
+                    <TableCell className="text-right font-mono tabular-nums text-muted-foreground">
                       {k.impressions === null ? "—" : nf(k.impressions)}
                     </TableCell>
                   </TableRow>

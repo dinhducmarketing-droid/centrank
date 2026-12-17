@@ -147,6 +147,7 @@
     "label": "Langue"
   },
   "Sidebar": {
+    "sectionMenu": "Menu",
     "overview": "Vue d'ensemble",
     "websites": "Sites web",
     "rankings": "Positions des mots-clés",

@@ -47,26 +47,30 @@ export default async function IntegrationsPage({
       <PageHeader title={t("title")} description={t("subtitle")} />
 
       {!googleReady && (
-        <div className="mb-4 rounded-md border border-amber-300 bg-amber-50 p-3 text-sm text-amber-800">
-          ⚠️ {t("notConfigured")}
+        <div className="mb-4 flex items-start gap-2 rounded-lg border border-warning/30 bg-warning-bg p-3 text-sm text-warning-fg">
+          <AlertTriangle className="mt-0.5 size-4 shrink-0" aria-hidden="true" />
+          {t("notConfigured")}
         </div>
       )}
 
       {sp.connected === "gsc" && sp.saved !== "0" && (
-        <div className="mb-4 rounded-md border border-emerald-300 bg-emerald-50 p-3 text-sm text-emerald-800">
-          ✅ {t("connectFlash", { count: Number(sp.sites ?? 0) })}
+        <div className="mb-4 flex items-start gap-2 rounded-lg border border-success/30 bg-success-bg p-3 text-sm text-success-fg">
+          <CheckCircle2 className="mt-0.5 size-4 shrink-0" aria-hidden="true" />
+          {t("connectFlash", { count: Number(sp.sites ?? 0) })}
         </div>
       )}
 
       {sp.saved === "0" && (
-        <div className="mb-4 rounded-md border border-amber-300 bg-amber-50 p-3 text-sm text-amber-800">
-          ⚠️ {t("saveWarn")}
+        <div className="mb-4 flex items-start gap-2 rounded-lg border border-warning/30 bg-warning-bg p-3 text-sm text-warning-fg">
+          <AlertTriangle className="mt-0.5 size-4 shrink-0" aria-hidden="true" />
+          {t("saveWarn")}
         </div>
       )}
 
       {sp.error && (
-        <div className="mb-4 rounded-md border border-red-300 bg-red-50 p-3 text-sm text-red-700">
-          ⚠️ {sp.error}
+        <div className="mb-4 flex items-start gap-2 rounded-lg border border-danger/30 bg-danger-bg p-3 text-sm text-danger-fg">
+          <AlertTriangle className="mt-0.5 size-4 shrink-0" aria-hidden="true" />
+          {sp.error}
         </div>
       )}
 
@@ -81,8 +85,8 @@ export default async function IntegrationsPage({
             <p className="text-sm text-muted-foreground">{t("gscDesc")}</p>
             {gsc ? (
               <div className="space-y-3">
-                <div className="flex items-center gap-1.5 text-sm font-medium text-emerald-600">
-                  <CheckCircle2 className="size-4" /> {t("connected")}
+                <div className="inline-flex items-center gap-1.5 rounded-full bg-success-bg px-2.5 py-1 text-xs font-semibold text-success-fg">
+                  <CheckCircle2 className="size-3.5" /> {t("connected")}
                 </div>
                 <div className="text-xs text-muted-foreground">
                   {t("connectedSites", { count: gscSites })}
@@ -147,8 +151,8 @@ export default async function IntegrationsPage({
             <p className="text-sm text-muted-foreground">{t("ga4Desc")}</p>
             {ga4 ? (
               <div className="space-y-3">
-                <div className="flex items-center gap-1.5 text-sm font-medium text-emerald-600">
-                  <CheckCircle2 className="size-4" /> {t("connected")}
+                <div className="inline-flex items-center gap-1.5 rounded-full bg-success-bg px-2.5 py-1 text-xs font-semibold text-success-fg">
+                  <CheckCircle2 className="size-3.5" /> {t("connected")}
                 </div>
                 {ga4.account_label && (
                   <div className="text-xs text-muted-foreground">

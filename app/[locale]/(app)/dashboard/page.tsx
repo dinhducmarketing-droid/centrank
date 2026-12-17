@@ -8,6 +8,7 @@ import {
   Users,
   DollarSign,
   TrendingUp,
+  TrendingDown,
   Trophy,
 } from "lucide-react";
 import { getDashboardGsc, getDashboardGa4 } from "@/lib/google/dashboard";
@@ -85,34 +86,66 @@ export default async function DashboardPage({
       }))
     : demoTopKeywords;
 
+  const deltaUp = (d: string) => !d.trim().startsWith("-");
+
   return (
     <>
-      <PageHeader title={t("title")} description={t("subtitle")} />
-
-      <div
-        className={`mb-2 text-xs ${isReal ? "text-emerald-600" : "text-amber-600"}`}
-      >
-        {isReal ? `✅ ${t("realNote")}` : t("demoNote")}
-      </div>
+      <PageHeader
+        title={t("title")}
+        description={t("subtitle")}
+        action={
+          isReal ? (
+            <span className="inline-flex items-center gap-1.5 rounded-full bg-success-bg px-2.5 py-1 text-xs font-semibold text-success-fg">
+              <span className="size-1.5 rounded-full bg-success" />
+              {t("realNote")}
+            </span>
+          ) : (
+            <span className="inline-flex items-center gap-1.5 rounded-full bg-warning-bg px-2.5 py-1 text-xs font-semibold text-warning-fg">
+              {t("demoNote")}
+            </span>
+          )
+        }
+      />
 
       <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
         {kpis.map((k) => (
-          <Card key={k.label}>
-            <CardHeader className="flex flex-row items-center justify-between pb-2">
-              <CardTitle className="text-sm font-medium text-muted-foreground">
+          <article
+            key={k.label}
+            className="flex flex-col gap-2 rounded-xl border border-border bg-card p-5"
+          >
+            <header className="flex items-center justify-between gap-2">
+              <h3 className="text-sm font-medium text-muted-foreground">
                 {k.label}
-              </CardTitle>
-              <k.icon className="size-4 text-muted-foreground" />
-            </CardHeader>
-            <CardContent>
-              <div className="text-2xl font-bold">{k.value}</div>
+              </h3>
+              <span className="grid size-8 place-items-center rounded-lg bg-accent text-primary">
+                <k.icon className="size-[18px]" aria-hidden="true" />
+              </span>
+            </header>
+            <div className="flex items-baseline gap-2">
+              <span className="font-mono text-3xl font-bold tabular-nums tracking-tight">
+                {k.value}
+              </span>
               {k.delta && (
-                <p className="text-xs text-muted-foreground">
-                  {k.delta} {t("vsLastWeek")}
-                </p>
+                <span
+                  className={`inline-flex items-center gap-1 rounded-full px-2 py-0.5 text-xs font-semibold tabular-nums ${
+                    deltaUp(k.delta)
+                      ? "bg-success-bg text-success-fg"
+                      : "bg-danger-bg text-danger-fg"
+                  }`}
+                >
+                  {deltaUp(k.delta) ? (
+                    <TrendingUp className="size-3" aria-hidden="true" />
+                  ) : (
+                    <TrendingDown className="size-3" aria-hidden="true" />
+                  )}
+                  {k.delta}
+                </span>
               )}
-            </CardContent>
-          </Card>
+            </div>
+            {k.delta && (
+              <p className="text-xs text-muted-foreground">{t("vsLastWeek")}</p>
+            )}
+          </article>
         ))}
       </div>
 
@@ -130,25 +163,32 @@ export default async function DashboardPage({
           <CardHeader>
             <CardTitle>{t("topKeywords")}</CardTitle>
           </CardHeader>
-          <CardContent className="space-y-3">
+          <CardContent className="space-y-1">
             {topKeywords.length === 0 && (
               <p className="text-sm text-muted-foreground">—</p>
             )}
             {topKeywords.map((k) => (
               <div
                 key={k.term}
-                className="flex items-center justify-between gap-2 text-sm"
+                className="flex items-center justify-between gap-2 rounded-md px-2 py-1.5 text-sm transition-colors hover:bg-muted/60"
               >
                 <span className="truncate">{k.term}</span>
-                <div className="flex items-center gap-2">
-                  <Badge variant="secondary">#{k.pos}</Badge>
+                <div className="flex shrink-0 items-center gap-2">
+                  <Badge variant="secondary" className="font-mono tabular-nums">
+                    #{k.pos}
+                  </Badge>
                   {k.change !== null && (
                     <span
-                      className={
-                        k.change >= 0 ? "text-emerald-600" : "text-red-500"
-                      }
+                      className={`inline-flex items-center gap-0.5 text-xs font-semibold tabular-nums ${
+                        k.change >= 0 ? "text-success-fg" : "text-danger-fg"
+                      }`}
                     >
-                      {k.change >= 0 ? "▲" : "▼"} {Math.abs(k.change)}
+                      {k.change >= 0 ? (
+                        <TrendingUp className="size-3" aria-hidden="true" />
+                      ) : (
+                        <TrendingDown className="size-3" aria-hidden="true" />
+                      )}
+                      {Math.abs(k.change)}
                     </span>
                   )}
                 </div>

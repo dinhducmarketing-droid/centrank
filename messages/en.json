@@ -130,6 +130,7 @@
     "label": "Language"
   },
   "Sidebar": {
+    "sectionMenu": "Menu",
     "overview": "Overview",
     "websites": "Websites",
     "rankings": "Keyword rankings",

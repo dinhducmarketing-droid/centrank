@@ -1,15 +1,12 @@
-"use client";
-
-import { useId } from "react";
 import { cn } from "@/lib/utils";
 
 /**
  * Logo Centrank — "Hub kết nối": một tâm nối tới nhiều điểm,
- * thể hiện việc gom mọi kênh về một cổng. Nền gradient Indigo→Violet.
+ * thể hiện việc gom mọi kênh về một cổng. Nền xanh thương hiệu phẳng
+ * (#2563EB) theo design system mới — không gradient.
  * Kích thước điều khiển qua className (vd "size-8").
  */
 export function LogoMark({ className }: { className?: string }) {
-  const id = useId();
   return (
     <span className={cn("inline-grid place-items-center", className)}>
       <svg
@@ -18,13 +15,7 @@ export function LogoMark({ className }: { className?: string }) {
         role="img"
         aria-label="Centrank"
       >
-        <defs>
-          <linearGradient id={id} x1="0" y1="0" x2="1" y2="1">
-            <stop offset="0" stopColor="#5B46F0" />
-            <stop offset="1" stopColor="#A845D8" />
-          </linearGradient>
-        </defs>
-        <rect width="64" height="64" rx="15" fill={`url(#${id})`} />
+        <rect width="64" height="64" rx="14" fill="#2563EB" />
         <g stroke="#fff" strokeWidth="2.6" strokeLinecap="round">
           <line x1="32" y1="32" x2="32" y2="15" />
           <line x1="32" y1="32" x2="16" y2="43" />
