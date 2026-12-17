@@ -39,17 +39,22 @@ export default async function ProjectsPage({
           {projects.map((p) => (
             <Card key={p.id}>
               <CardHeader>
-                <CardTitle className="flex items-center gap-2 text-base">
-                  <Globe className="size-4 text-primary" />
-                  {p.name}
+                <CardTitle className="flex items-center gap-2.5 text-base">
+                  <span className="grid size-9 shrink-0 place-items-center rounded-lg bg-accent text-primary">
+                    <Globe className="size-[18px]" aria-hidden="true" />
+                  </span>
+                  <span className="min-w-0 truncate">{p.name}</span>
                 </CardTitle>
-                <div className="text-sm text-muted-foreground">
+                <div className="truncate font-mono text-xs text-muted-foreground">
                   {p.domain || "—"}
                 </div>
               </CardHeader>
               <CardContent className="flex items-center justify-between">
                 {p.connected ? (
-                  <Badge className="bg-emerald-600">{t("connected")}</Badge>
+                  <span className="inline-flex items-center gap-1.5 rounded-full bg-success-bg px-2.5 py-1 text-xs font-semibold text-success-fg">
+                    <span className="size-1.5 rounded-full bg-success" />
+                    {t("connected")}
+                  </span>
                 ) : (
                   <Link href="/integrations">
                     <Badge variant="outline">{t("notConnected")}</Badge>

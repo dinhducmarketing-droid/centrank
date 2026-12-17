@@ -20,8 +20,14 @@ export function RankChart({
   return (
     <ResponsiveContainer width="100%" height={220}>
       <LineChart data={data} margin={{ left: -20, right: 8, top: 8 }}>
-        <CartesianGrid strokeDasharray="3 3" className="stroke-muted" />
-        <XAxis dataKey="date" fontSize={12} tickLine={false} axisLine={false} />
+        <CartesianGrid strokeDasharray="3 3" className="stroke-border" />
+        <XAxis
+          dataKey="date"
+          fontSize={12}
+          tickLine={false}
+          axisLine={false}
+          tick={{ fill: "var(--muted-foreground)" }}
+        />
         {/* Lower position = better → reverse the axis */}
         <YAxis
           reversed
@@ -29,13 +35,17 @@ export function RankChart({
           fontSize={12}
           tickLine={false}
           axisLine={false}
+          tick={{ fill: "var(--muted-foreground)" }}
         />
         <Tooltip
           contentStyle={{
-            borderRadius: 8,
+            borderRadius: 10,
             border: "1px solid var(--border)",
+            background: "var(--card)",
+            color: "var(--foreground)",
             fontSize: 12,
           }}
+          labelStyle={{ color: "var(--foreground)" }}
         />
         <Line
           type="monotone"
