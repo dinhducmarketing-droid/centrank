@@ -237,13 +237,13 @@ export default async function Home({
             <Reveal>
               <div className="h-full rounded-2xl border bg-card p-6">
                 <div className="mb-4 inline-flex items-center gap-2 text-sm font-semibold text-muted-foreground">
-                  <X className="size-4 text-red-500" aria-hidden="true" />
+                  <X className="size-4 text-danger-fg" aria-hidden="true" />
                   {h("problem.beforeTitle")}
                 </div>
                 <ul className="space-y-3">
                   {before.map((b) => (
                     <li key={b} className="flex items-start gap-2.5 text-sm text-muted-foreground">
-                      <X className="mt-0.5 size-4 shrink-0 text-red-400" aria-hidden="true" />
+                      <X className="mt-0.5 size-4 shrink-0 text-danger-fg/70" aria-hidden="true" />
                       {b}
                     </li>
                   ))}
@@ -287,7 +287,7 @@ export default async function Home({
                         <f.icon className="size-6" aria-hidden="true" />
                       </span>
                       {f.soon && (
-                        <span className="rounded-full bg-amber-500/15 px-2 py-0.5 text-[11px] font-semibold text-amber-600 dark:text-amber-400">
+                        <span className="rounded-full bg-warning-bg px-2 py-0.5 text-[11px] font-semibold text-warning-fg">
                           {h("tabs.comingSoon")}
                         </span>
                       )}

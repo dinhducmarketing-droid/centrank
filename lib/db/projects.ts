@@ -113,9 +113,10 @@ export interface ProjectWithStatus {
   name: string;
   domain: string;
   connected: boolean; // đã kết nối Google Search Console chưa
+  ga4Connected: boolean; // đã kết nối Google Analytics 4 chưa
 }
 
-/** Danh sách website của org hiện tại, kèm trạng thái kết nối GSC. */
+/** Danh sách website của org hiện tại, kèm trạng thái kết nối GSC + GA4. */
 export async function listProjects(): Promise<ProjectWithStatus[]> {
   try {
     const supabase = await createClient();
@@ -138,14 +139,21 @@ export async function listProjects(): Promise<ProjectWithStatus[]> {
     const ids = list.map((p) => p.id);
     const { data: integs } = await supabase
       .from("integrations")
-      .select("project_id")
-      .eq("type", "gsc")
+      .select("project_id, type")
+      .in("type", ["gsc", "ga4"])
       .in("project_id", ids);
 
-    const connected = new Set(
-      ((integs ?? []) as { project_id: string }[]).map((i) => i.project_id),
-    );
-    return list.map((p) => ({ ...p, connected: connected.has(p.id) }));
+    const gsc = new Set<string>();
+    const ga4 = new Set<string>();
+    for (const i of (integs ?? []) as { project_id: string; type: string }[]) {
+      if (i.type === "gsc") gsc.add(i.project_id);
+      else if (i.type === "ga4") ga4.add(i.project_id);
+    }
+    return list.map((p) => ({
+      ...p,
+      connected: gsc.has(p.id),
+      ga4Connected: ga4.has(p.id),
+    }));
   } catch {
     return [];
   }

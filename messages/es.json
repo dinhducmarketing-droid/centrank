@@ -184,6 +184,12 @@
     "topKeywords": "Palabras clave destacadas"
   },
   "Projects": {
+    "colWebsite": "Sitio y dominio",
+    "colGsc": "Search Console",
+    "colGa4": "Google Analytics 4",
+    "colActions": "Acciones",
+    "viewOverview": "Ver resumen",
+    "used": "Usado: {n}/{max}",
     "title": "Sitios web",
     "subtitle": "Gestiona los sitios que sigues. Cada sitio se conecta a Google por separado.",
     "add": "Añadir sitio",
@@ -201,6 +207,17 @@
     "mainSite": "Sitio principal"
   },
   "Rank": {
+    "kpiTotal": "Keywords con datos",
+    "kpiTop3": "Top 3",
+    "kpiTop10": "Top 10",
+    "kpiTop20": "Top 20",
+    "kpiAvgPos": "Posición media",
+    "distTitle": "Distribución de ranking",
+    "chartTitle": "Historial de posición media",
+    "watchlistTitle": "Lista manual de keywords",
+    "watchlistNote": "El seguimiento manual con historial propio está en desarrollo.",
+    "underDev": "En desarrollo",
+    "addKeyword": "Añadir keyword",
     "title": "Posiciones de palabras clave",
     "subtitle": "Posiciones medias de Google Search Console, con historial guardado en el tiempo.",
     "syncNow": "Sincronizar ahora",

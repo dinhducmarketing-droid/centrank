@@ -167,6 +167,12 @@
     "topKeywords": "Từ khóa nổi bật"
   },
   "Projects": {
+    "colWebsite": "Website & Domain",
+    "colGsc": "Search Console",
+    "colGa4": "Google Analytics 4",
+    "colActions": "Thao tác",
+    "viewOverview": "Xem tổng quan",
+    "used": "Đã dùng: {n}/{max}",
     "title": "Website",
     "subtitle": "Quản lý các website bạn theo dõi. Mỗi website nối riêng với Google.",
     "add": "Thêm website",
@@ -184,6 +190,17 @@
     "mainSite": "Website chính"
   },
   "Rank": {
+    "kpiTotal": "Từ khóa có dữ liệu",
+    "kpiTop3": "Top 3",
+    "kpiTop10": "Top 10",
+    "kpiTop20": "Top 20",
+    "kpiAvgPos": "Vị trí trung bình",
+    "distTitle": "Phân bổ thứ hạng",
+    "chartTitle": "Lịch sử vị trí trung bình",
+    "watchlistTitle": "Theo dõi từ khóa thủ công",
+    "watchlistNote": "Tính năng thêm danh sách theo dõi thủ công và lưu lịch sử riêng đang được phát triển.",
+    "underDev": "Đang phát triển",
+    "addKeyword": "Thêm từ khóa theo dõi",
     "title": "Thứ hạng từ khóa",
     "subtitle": "Vị trí trung bình từ Google Search Console, lưu lịch sử theo thời gian.",
     "syncNow": "Đồng bộ ngay",

@@ -184,6 +184,12 @@
     "topKeywords": "热门关键词"
   },
   "Projects": {
+    "colWebsite": "网站与域名",
+    "colGsc": "Search Console",
+    "colGa4": "Google Analytics 4",
+    "colActions": "操作",
+    "viewOverview": "查看概览",
+    "used": "已用：{n}/{max}",
     "title": "网站",
     "subtitle": "管理你追踪的网站。每个网站单独连接 Google。",
     "add": "添加网站",
@@ -201,6 +207,17 @@
     "mainSite": "主站点"
   },
   "Rank": {
+    "kpiTotal": "有数据的关键词",
+    "kpiTop3": "Top 3",
+    "kpiTop10": "Top 10",
+    "kpiTop20": "Top 20",
+    "kpiAvgPos": "平均排名",
+    "distTitle": "排名分布",
+    "chartTitle": "平均排名历史",
+    "watchlistTitle": "手动关键词监控",
+    "watchlistNote": "带独立历史的手动监控功能正在开发中。",
+    "underDev": "开发中",
+    "addKeyword": "添加监控关键词",
     "title": "关键词排名",
     "subtitle": "来自 Google Search Console 的平均排名，并按时间保存历史。",
     "syncNow": "立即同步",

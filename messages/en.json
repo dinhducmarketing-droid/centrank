@@ -167,6 +167,12 @@
     "topKeywords": "Top keywords"
   },
   "Projects": {
+    "colWebsite": "Website & domain",
+    "colGsc": "Search Console",
+    "colGa4": "Google Analytics 4",
+    "colActions": "Actions",
+    "viewOverview": "View overview",
+    "used": "Used: {n}/{max}",
     "title": "Websites",
     "subtitle": "Manage the websites you track. Each site connects to Google separately.",
     "add": "Add website",
@@ -184,6 +190,17 @@
     "mainSite": "Main website"
   },
   "Rank": {
+    "kpiTotal": "Keywords with data",
+    "kpiTop3": "Top 3",
+    "kpiTop10": "Top 10",
+    "kpiTop20": "Top 20",
+    "kpiAvgPos": "Average position",
+    "distTitle": "Ranking distribution",
+    "chartTitle": "Average position history",
+    "watchlistTitle": "Manual keyword watchlist",
+    "watchlistNote": "Manual watchlist tracking with its own history is under development.",
+    "underDev": "Under development",
+    "addKeyword": "Add tracked keyword",
     "title": "Keyword rankings",
     "subtitle": "Average positions from Google Search Console, with history saved over time.",
     "syncNow": "Sync now",
