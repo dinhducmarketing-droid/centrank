@@ -101,7 +101,7 @@ export default async function ProjectsPage({
                       <td className="px-6 py-3">
                         <div className="flex items-center justify-end gap-3 text-xs font-semibold">
                           <Link
-                            href="/dashboard"
+                            href={`/projects/${p.id}`}
                             className="text-primary hover:underline"
                           >
                             {t("viewOverview")}
