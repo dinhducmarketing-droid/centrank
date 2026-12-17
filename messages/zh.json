@@ -261,6 +261,13 @@
     "error": "错误"
   },
   "Integrations": {
+    "securityBadge": "OAuth 2.0 与行级安全",
+    "securityTitle": "按组织隔离数据（多租户）",
+    "securityDesc": "Centrank 仅请求只读分析权限，绝不修改您的网站设置或 Google 账户。",
+    "step1": "选择 Google 账户",
+    "step2": "将媒体资源映射到网站",
+    "step3": "每 15 分钟自动同步",
+    "detailTitle": "按网站的连接状态",
     "title": "连接 Google",
     "subtitle": "一次性连接你的 Google 账户，将数据同步到门户。",
     "notConfigured": "尚未配置 Google OAuth。在 .env.local 中填写 GOOGLE_CLIENT_ID 和 GOOGLE_CLIENT_SECRET 以启用连接按钮。",

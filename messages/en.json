@@ -244,6 +244,13 @@
     "error": "Error"
   },
   "Integrations": {
+    "securityBadge": "OAuth 2.0 & Row Level Security",
+    "securityTitle": "Data isolated per organization (multi-tenant)",
+    "securityDesc": "Centrank only requests read-only analytics scopes. It never edits your website settings or Google account.",
+    "step1": "Choose Google account",
+    "step2": "Map property to website",
+    "step3": "Auto-sync every 15 minutes",
+    "detailTitle": "Connection status by website",
     "title": "Connect Google",
     "subtitle": "Connect your Google account once to sync data into the portal.",
     "notConfigured": "Google OAuth is not configured. Fill GOOGLE_CLIENT_ID and GOOGLE_CLIENT_SECRET in .env.local to enable the connect button.",

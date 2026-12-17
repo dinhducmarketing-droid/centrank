@@ -244,6 +244,13 @@
     "error": "Lỗi"
   },
   "Integrations": {
+    "securityBadge": "Bảo mật OAuth 2.0 & RLS",
+    "securityTitle": "Dữ liệu cô lập theo từng tổ chức (multi-tenant)",
+    "securityDesc": "Centrank chỉ yêu cầu quyền đọc dữ liệu phân tích. Không bao giờ chỉnh sửa cấu hình website hay tài khoản Google của bạn.",
+    "step1": "Chọn tài khoản Google",
+    "step2": "Ghép Property với website",
+    "step3": "Tự động đồng bộ mỗi 15 phút",
+    "detailTitle": "Trạng thái kết nối theo website",
     "title": "Kết nối Google",
     "subtitle": "Nối tài khoản Google một lần để đồng bộ dữ liệu về cổng.",
     "notConfigured": "Chưa cấu hình Google OAuth. Điền GOOGLE_CLIENT_ID và GOOGLE_CLIENT_SECRET trong .env.local để bật nút kết nối.",

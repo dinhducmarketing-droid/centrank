@@ -261,6 +261,13 @@
     "error": "Erreur"
   },
   "Integrations": {
+    "securityBadge": "Sécurité OAuth 2.0 et RLS",
+    "securityTitle": "Données isolées par organisation (multi-tenant)",
+    "securityDesc": "Centrank ne demande qu'un accès en lecture seule. Il ne modifie jamais votre site ni votre compte Google.",
+    "step1": "Choisir le compte Google",
+    "step2": "Associer la propriété au site",
+    "step3": "Synchronisation auto toutes les 15 minutes",
+    "detailTitle": "État de connexion par site",
     "title": "Connecter Google",
     "subtitle": "Connectez votre compte Google une fois pour synchroniser les données dans le portail.",
     "notConfigured": "Google OAuth n'est pas configuré. Renseignez GOOGLE_CLIENT_ID et GOOGLE_CLIENT_SECRET dans .env.local pour activer le bouton de connexion.",
