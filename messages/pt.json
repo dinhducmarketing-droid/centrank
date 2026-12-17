@@ -1,4 +1,31 @@
 {
+  "WebsiteDetail": {
+    "backToWebsites": "Sites",
+    "tabOverview": "Visão geral",
+    "tabSeo": "SEO",
+    "tabTraffic": "Tráfego",
+    "tabKeywords": "Palavras-chave",
+    "tabConnections": "Conexões",
+    "realData": "Dados reais",
+    "demoData": "Dados ilustrativos",
+    "kpiClicks": "Cliques",
+    "kpiImpressions": "Impressões",
+    "kpiCtr": "CTR",
+    "kpiAvgPos": "Posição média",
+    "kpiUsers": "Usuários (GA4)",
+    "kpiSessions": "Sessões",
+    "kpiTop10": "Top 10 palavras-chave",
+    "seoTrend": "Tendência SEO (Search Console)",
+    "trafficTrend": "Tendência de tráfego (ilustrativa)",
+    "topQueries": "Principais consultas",
+    "colQuery": "Consulta",
+    "colClicks": "Cliques",
+    "colPos": "Posição",
+    "notConnected": "Este site ainda não está conectado ao Google. Conecte para ver dados reais.",
+    "connectCta": "Conectar Google",
+    "switchHint": "Mostrando dados ilustrativos. Selecione este site na barra superior para carregar as métricas reais.",
+    "notTracked": "Sem acompanhamento"
+  },
   "Meta": {
     "title": "Centrank – Plataforma de gestão de SEO e Marketing",
     "description": "Unifique Search Console, GA4, Google Ads, posições de palavras-chave e conteúdo com IA em um dashboard. Acompanhe o desempenho do site com clareza e economize tempo todos os dias.",
@@ -126,6 +153,10 @@
     "copyright": "© 2026 Centrank. Todos os direitos reservados."
   },
   "Auth": {
+    "brandTagline": "Um único portal para todos os seus dados de SEO e marketing.",
+    "point1": "Conecte Search Console e Analytics em 2 minutos",
+    "point2": "Acompanhe o ranking de palavras-chave em tempo real",
+    "point3": "OAuth somente leitura, dados isolados por organização",
     "loginTitle": "Entrar",
     "loginSubtitle": "Bem-vindo de volta ao Centrank.",
     "signupTitle": "Crie sua conta",
@@ -147,6 +178,14 @@
     "label": "Idioma"
   },
   "Sidebar": {
+    "org": "Organização",
+    "planLabel": "Plano",
+    "seoPerf": "Desempenho SEO",
+    "traffic": "Análise de tráfego",
+    "billing": "Plano",
+    "refresh": "Atualizar",
+    "help": "Ajuda e documentação",
+    "sectionMenu": "Menu",
     "overview": "Visão geral",
     "websites": "Sites",
     "rankings": "Posições de palavras-chave",
@@ -156,6 +195,11 @@
     "signedOut": "Sessão encerrada"
   },
   "Dashboard": {
+    "kpiWebsites": "Sites",
+    "websitesTitle": "Visão geral dos sites",
+    "range28": "Últimos 28 dias",
+    "viewAll": "Ver tudo",
+    "limit": "Limite: {n}",
     "title": "Visão geral",
     "subtitle": "Métricas agregadas dos seus canais Google.",
     "demoNote": "* Exibindo dados de demonstração. Conecte o Google em \"Conectar Google\" para ver métricas reais.",
@@ -171,6 +215,12 @@
     "topKeywords": "Palavras-chave em destaque"
   },
   "Projects": {
+    "colWebsite": "Site e domínio",
+    "colGsc": "Search Console",
+    "colGa4": "Google Analytics 4",
+    "colActions": "Ações",
+    "viewOverview": "Ver visão geral",
+    "used": "Usado: {n}/{max}",
     "title": "Sites",
     "subtitle": "Gerencie os sites que você acompanha. Cada site conecta ao Google separadamente.",
     "add": "Adicionar site",
@@ -188,6 +238,17 @@
     "mainSite": "Site principal"
   },
   "Rank": {
+    "kpiTotal": "Palavras-chave com dados",
+    "kpiTop3": "Top 3",
+    "kpiTop10": "Top 10",
+    "kpiTop20": "Top 20",
+    "kpiAvgPos": "Posição média",
+    "distTitle": "Distribuição de ranking",
+    "chartTitle": "Histórico de posição média",
+    "watchlistTitle": "Lista manual de palavras-chave",
+    "watchlistNote": "O acompanhamento manual com histórico próprio está em desenvolvimento.",
+    "underDev": "Em desenvolvimento",
+    "addKeyword": "Adicionar palavra-chave",
     "title": "Posições de palavras-chave",
     "subtitle": "Posições médias do Google Search Console, com histórico salvo ao longo do tempo.",
     "syncNow": "Sincronizar agora",
@@ -231,6 +292,13 @@
     "error": "Erro"
   },
   "Integrations": {
+    "securityBadge": "Segurança OAuth 2.0 e RLS",
+    "securityTitle": "Dados isolados por organização (multi-tenant)",
+    "securityDesc": "O Centrank solicita apenas acesso somente leitura. Nunca edita as configurações do seu site ou conta Google.",
+    "step1": "Escolher conta Google",
+    "step2": "Mapear propriedade ao site",
+    "step3": "Sincronização automática a cada 15 minutos",
+    "detailTitle": "Status de conexão por site",
     "title": "Conectar Google",
     "subtitle": "Conecte sua conta Google uma vez para sincronizar os dados no portal.",
     "notConfigured": "O Google OAuth não está configurado. Preencha GOOGLE_CLIENT_ID e GOOGLE_CLIENT_SECRET em .env.local para ativar o botão de conexão.",
@@ -248,6 +316,8 @@
     "adsDesc": "Campanhas, gasto, CTR, conversões. (Requer um developer token — fase posterior.)",
     "connect": "Conectar",
     "ga4Need": "Conecte o Search Console primeiro.",
+    "chooseSite": "Site",
+    "save": "Salvar",
     "phase2": "Fase 2",
     "phase3": "Fase 3"
   },
@@ -510,5 +580,48 @@
     "aboutBody": "O Centrank é a central de comando de SEO e Marketing do seu site — reunindo Search Console, Analytics, Google Ads, posições de palavras-chave e conteúdo com IA em um só lugar, para que as equipes gastem menos tempo trocando de ferramenta e mais tempo crescendo.",
     "statusTitle": "Status do sistema",
     "statusBody": "Todos os sistemas operando normalmente."
+  },
+  "Seo": {
+    "title": "Desempenho SEO",
+    "subtitle": "Dados de busca orgânica do Google Search Console.",
+    "source": "Fonte: Google Search Console",
+    "kpiCtr": "CTR médio",
+    "chartTitle": "Desempenho de busca",
+    "chartNote": "A posição média reflete dados do Search Console, não o SERP em tempo real.",
+    "queriesTitle": "Consultas de busca",
+    "colQuery": "Consulta",
+    "colPos": "Posição média",
+    "empty": "Sem dados ainda. Conecte o Google Search Console para ver métricas."
+  },
+  "Traffic": {
+    "title": "Análise de tráfego",
+    "subtitle": "Tráfego, canais de aquisição e comportamento do usuário do Google Analytics 4.",
+    "kpiUsers": "Usuários",
+    "kpiSessions": "Sessões",
+    "kpiPageviews": "Visualizações",
+    "kpiEngagement": "Taxa de engajamento",
+    "channelsTitle": "Canais de tráfego",
+    "pagesTitle": "Principais páginas de destino",
+    "colPath": "Caminho da página",
+    "notConnected": "Google Analytics 4 não está conectado.",
+    "connectCta": "Conectar GA4",
+    "adsSoon": "Custos e conversões do Google Ads em breve.",
+    "comingSoon": "Em breve"
+  },
+  "Billing": {
+    "title": "Organização e plano",
+    "subtitle": "Gerencie seu workspace, limites de uso e preferências de exibição.",
+    "currentPlan": "Plano atual",
+    "active": "Ativo",
+    "manageBilling": "Gerenciar faturamento",
+    "usageMembers": "Membros",
+    "prefsTitle": "Preferências de exibição",
+    "themeLabel": "Tema",
+    "membersTitle": "Membros da organização",
+    "colMember": "Membro",
+    "colEmail": "E-mail",
+    "colRole": "Função",
+    "colStatus": "Status",
+    "planNote": "Upgrades de plano e convites de equipe em breve."
   }
 }

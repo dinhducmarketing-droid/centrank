@@ -158,13 +158,12 @@ export default async function Home({
       <main id="main" className="overflow-x-clip">
         {/* ===== Hero ===== */}
         <section className="relative overflow-hidden border-b">
-          <div className="pointer-events-none absolute inset-0 bg-aurora opacity-70" />
-          <div className="pointer-events-none absolute inset-0 bg-grid [mask-image:radial-gradient(ellipse_at_top,black,transparent_60%)] opacity-40" />
+          <div className="pointer-events-none absolute inset-0 bg-grid [mask-image:radial-gradient(ellipse_at_top,black,transparent_60%)] opacity-60" />
 
           <div className="relative mx-auto grid max-w-6xl items-center gap-10 px-4 py-16 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.1fr)] lg:gap-8 lg:py-24">
             <div className="animate-fade-up">
-              <div className="inline-flex items-center gap-2 rounded-full border bg-background/60 px-3 py-1 text-sm text-muted-foreground backdrop-blur">
-                <span className="size-2 rounded-full bg-brand-gradient" />
+              <div className="inline-flex items-center gap-2 rounded-full border border-border bg-card px-3 py-1 text-sm font-medium text-muted-foreground">
+                <span className="size-2 rounded-full bg-primary" />
                 {h("hero.badge")}
               </div>
               <h1 className="mt-5 text-4xl font-bold leading-[1.08] tracking-tight sm:text-5xl">
@@ -199,7 +198,6 @@ export default async function Home({
             </div>
 
             <div className="animate-fade-up [animation-delay:150ms]">
-              <div className="pointer-events-none absolute -right-10 top-10 -z-0 hidden h-[360px] w-[520px] glow opacity-40 lg:block" />
               <DashboardMockup />
             </div>
           </div>
@@ -239,13 +237,13 @@ export default async function Home({
             <Reveal>
               <div className="h-full rounded-2xl border bg-card p-6">
                 <div className="mb-4 inline-flex items-center gap-2 text-sm font-semibold text-muted-foreground">
-                  <X className="size-4 text-red-500" aria-hidden="true" />
+                  <X className="size-4 text-danger-fg" aria-hidden="true" />
                   {h("problem.beforeTitle")}
                 </div>
                 <ul className="space-y-3">
                   {before.map((b) => (
                     <li key={b} className="flex items-start gap-2.5 text-sm text-muted-foreground">
-                      <X className="mt-0.5 size-4 shrink-0 text-red-400" aria-hidden="true" />
+                      <X className="mt-0.5 size-4 shrink-0 text-danger-fg/70" aria-hidden="true" />
                       {b}
                     </li>
                   ))}
@@ -253,7 +251,7 @@ export default async function Home({
               </div>
             </Reveal>
             <Reveal delay={100}>
-              <div className="ring-gradient h-full rounded-2xl border-transparent bg-card p-6 shadow-lg shadow-primary/5">
+              <div className="ring-gradient h-full rounded-2xl border border-primary/20 bg-card p-6">
                 <div className="mb-4 inline-flex items-center gap-2 text-sm font-semibold text-primary">
                   <Check className="size-4" aria-hidden="true" />
                   {h("problem.afterTitle")}
@@ -283,13 +281,13 @@ export default async function Home({
             <div className="mt-14 grid gap-5 md:grid-cols-3">
               {features.map((f, i) => (
                 <Reveal key={f.title} delay={i * 70} className={f.span}>
-                  <div className="group h-full rounded-2xl border bg-card p-6 transition-all hover:-translate-y-1 hover:border-primary/40 hover:shadow-xl hover:shadow-primary/5">
+                  <div className="group h-full rounded-2xl border border-border bg-card p-6 transition-all duration-200 hover:-translate-y-0.5 hover:border-primary/40 hover:shadow-md">
                     <div className="flex items-center justify-between">
                       <span className="grid size-12 place-items-center rounded-xl bg-accent text-primary transition-colors group-hover:bg-brand-gradient group-hover:text-white">
                         <f.icon className="size-6" aria-hidden="true" />
                       </span>
                       {f.soon && (
-                        <span className="rounded-full bg-amber-500/15 px-2 py-0.5 text-[11px] font-semibold text-amber-600 dark:text-amber-400">
+                        <span className="rounded-full bg-warning-bg px-2 py-0.5 text-[11px] font-semibold text-warning-fg">
                           {h("tabs.comingSoon")}
                         </span>
                       )}
@@ -439,7 +437,7 @@ export default async function Home({
               {plans.map((p, i) => (
                 <Reveal key={p.name} delay={i * 90}>
                   <div
-                    className={`relative flex h-full flex-col rounded-2xl border p-6 ${p.highlight ? "ring-gradient border-transparent bg-card shadow-xl shadow-primary/10" : "bg-card"}`}
+                    className={`relative flex h-full flex-col rounded-2xl border p-6 ${p.highlight ? "ring-gradient border-primary/30 bg-card shadow-md" : "border-border bg-card"}`}
                   >
                     {p.highlight && (
                       <span className="absolute -top-3 left-1/2 -translate-x-1/2 rounded-full bg-brand-gradient px-3 py-1 text-xs font-medium text-white shadow">
@@ -501,7 +499,7 @@ export default async function Home({
         {/* ===== Final CTA ===== */}
         <section className="mx-auto max-w-6xl px-4 pb-24">
           <Reveal>
-            <div className="relative overflow-hidden rounded-3xl bg-brand-gradient px-8 py-16 text-center text-white shadow-2xl shadow-primary/20">
+            <div className="relative overflow-hidden rounded-3xl bg-brand-gradient px-8 py-16 text-center text-white shadow-lg">
               <div className="pointer-events-none absolute inset-0 bg-grid opacity-20" />
               <div className="relative">
                 <h2 className="text-3xl font-bold tracking-tight sm:text-4xl">

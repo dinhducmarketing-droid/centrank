@@ -30,15 +30,29 @@ export function TrafficChart({ data }: { data: TrafficPoint[] }) {
             <stop offset="95%" stopColor="#f59e0b" stopOpacity={0} />
           </linearGradient>
         </defs>
-        <CartesianGrid strokeDasharray="3 3" className="stroke-muted" />
-        <XAxis dataKey="date" fontSize={12} tickLine={false} axisLine={false} />
-        <YAxis fontSize={12} tickLine={false} axisLine={false} />
+        <CartesianGrid strokeDasharray="3 3" className="stroke-border" />
+        <XAxis
+          dataKey="date"
+          fontSize={12}
+          tickLine={false}
+          axisLine={false}
+          tick={{ fill: "var(--muted-foreground)" }}
+        />
+        <YAxis
+          fontSize={12}
+          tickLine={false}
+          axisLine={false}
+          tick={{ fill: "var(--muted-foreground)" }}
+        />
         <Tooltip
           contentStyle={{
-            borderRadius: 8,
+            borderRadius: 10,
             border: "1px solid var(--border)",
+            background: "var(--card)",
+            color: "var(--foreground)",
             fontSize: 12,
           }}
+          labelStyle={{ color: "var(--foreground)" }}
         />
         <Area
           type="monotone"

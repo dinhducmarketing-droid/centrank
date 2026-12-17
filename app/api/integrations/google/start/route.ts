@@ -2,11 +2,12 @@ import { NextResponse } from "next/server";
 import { isGoogleConfigured } from "@/lib/config";
 import { getAuthUrl } from "@/lib/google/oauth";
 import { getOrCreateDefaultProject } from "@/lib/db/projects";
+import { getActiveProjectId } from "@/lib/db/active-project";
 
 export const runtime = "nodejs";
 
 // GET /api/integrations/google/start
-// Đảm bảo user có project, rồi đưa tới màn hình cấp quyền của Google.
+// Kết nối cho website đang xem; nếu chưa có project nào thì tạo mặc định.
 // `state` mang project_id để callback biết lưu kết nối vào đâu.
 export async function GET() {
   if (!isGoogleConfigured()) {
@@ -15,7 +16,9 @@ export async function GET() {
       { status: 400 },
     );
   }
-  const project = await getOrCreateDefaultProject();
-  const state = project?.id ?? "demo";
-  return NextResponse.redirect(getAuthUrl(state));
+  const pid =
+    (await getActiveProjectId()) ??
+    (await getOrCreateDefaultProject())?.id ??
+    "demo";
+  return NextResponse.redirect(getAuthUrl(pid));
 }

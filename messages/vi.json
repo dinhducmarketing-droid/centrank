@@ -1,4 +1,31 @@
 {
+  "WebsiteDetail": {
+    "backToWebsites": "Website",
+    "tabOverview": "Tổng quan",
+    "tabSeo": "SEO",
+    "tabTraffic": "Traffic",
+    "tabKeywords": "Từ khóa",
+    "tabConnections": "Kết nối",
+    "realData": "Dữ liệu thật",
+    "demoData": "Dữ liệu minh họa",
+    "kpiClicks": "Clicks",
+    "kpiImpressions": "Impressions",
+    "kpiCtr": "CTR",
+    "kpiAvgPos": "Vị trí TB",
+    "kpiUsers": "Users (GA4)",
+    "kpiSessions": "Sessions",
+    "kpiTop10": "Top 10 từ khóa",
+    "seoTrend": "Xu hướng SEO (Search Console)",
+    "trafficTrend": "Xu hướng Traffic (minh họa)",
+    "topQueries": "Truy vấn tìm kiếm hàng đầu",
+    "colQuery": "Truy vấn",
+    "colClicks": "Clicks",
+    "colPos": "Vị trí",
+    "notConnected": "Website này chưa kết nối Google. Hãy kết nối để xem dữ liệu thật.",
+    "connectCta": "Kết nối Google",
+    "switchHint": "Đang xem số liệu minh họa. Chọn website này ở thanh trên để tải số liệu thật.",
+    "notTracked": "Chưa theo dõi"
+  },
   "Meta": {
     "title": "Centrank – Nền tảng quản lý SEO & Marketing",
     "description": "Hợp nhất Search Console, GA4, Google Ads, thứ hạng từ khóa và nội dung AI trên một dashboard. Theo dõi hiệu quả website rõ ràng, tiết kiệm thời gian mỗi ngày.",
@@ -109,6 +136,10 @@
     "copyright": "© 2026 Centrank. Bảo lưu mọi quyền."
   },
   "Auth": {
+    "brandTagline": "Một cổng duy nhất cho toàn bộ dữ liệu SEO & Marketing của bạn.",
+    "point1": "Kết nối Search Console & Analytics chỉ trong 2 phút",
+    "point2": "Theo dõi thứ hạng từ khóa theo thời gian thực",
+    "point3": "Bảo mật OAuth chỉ-đọc, dữ liệu cô lập theo tổ chức",
     "loginTitle": "Đăng nhập",
     "loginSubtitle": "Chào mừng trở lại Centrank.",
     "signupTitle": "Tạo tài khoản",
@@ -130,6 +161,14 @@
     "label": "Ngôn ngữ"
   },
   "Sidebar": {
+    "org": "Tổ chức",
+    "planLabel": "Gói",
+    "seoPerf": "Hiệu suất SEO",
+    "traffic": "Phân tích Traffic",
+    "billing": "Gói dịch vụ",
+    "refresh": "Làm mới",
+    "help": "Trợ giúp & Tài liệu",
+    "sectionMenu": "Menu",
     "overview": "Tổng quan",
     "websites": "Website",
     "rankings": "Thứ hạng từ khóa",
@@ -139,6 +178,11 @@
     "signedOut": "Đã đăng xuất"
   },
   "Dashboard": {
+    "kpiWebsites": "Website",
+    "websitesTitle": "Hiệu suất theo website",
+    "range28": "28 ngày gần nhất",
+    "viewAll": "Xem tất cả",
+    "limit": "Giới hạn: {n}",
     "title": "Tổng quan",
     "subtitle": "Số liệu tổng hợp từ các kênh Google của bạn.",
     "demoNote": "* Đang hiển thị dữ liệu demo. Kết nối Google trong mục \"Kết nối Google\" để xem số liệu thật.",
@@ -154,6 +198,12 @@
     "topKeywords": "Từ khóa nổi bật"
   },
   "Projects": {
+    "colWebsite": "Website & Domain",
+    "colGsc": "Search Console",
+    "colGa4": "Google Analytics 4",
+    "colActions": "Thao tác",
+    "viewOverview": "Xem tổng quan",
+    "used": "Đã dùng: {n}/{max}",
     "title": "Website",
     "subtitle": "Quản lý các website bạn theo dõi. Mỗi website nối riêng với Google.",
     "add": "Thêm website",
@@ -171,6 +221,17 @@
     "mainSite": "Website chính"
   },
   "Rank": {
+    "kpiTotal": "Từ khóa có dữ liệu",
+    "kpiTop3": "Top 3",
+    "kpiTop10": "Top 10",
+    "kpiTop20": "Top 20",
+    "kpiAvgPos": "Vị trí trung bình",
+    "distTitle": "Phân bổ thứ hạng",
+    "chartTitle": "Lịch sử vị trí trung bình",
+    "watchlistTitle": "Theo dõi từ khóa thủ công",
+    "watchlistNote": "Tính năng thêm danh sách theo dõi thủ công và lưu lịch sử riêng đang được phát triển.",
+    "underDev": "Đang phát triển",
+    "addKeyword": "Thêm từ khóa theo dõi",
     "title": "Thứ hạng từ khóa",
     "subtitle": "Vị trí trung bình từ Google Search Console, lưu lịch sử theo thời gian.",
     "syncNow": "Đồng bộ ngay",
@@ -214,6 +275,13 @@
     "error": "Lỗi"
   },
   "Integrations": {
+    "securityBadge": "Bảo mật OAuth 2.0 & RLS",
+    "securityTitle": "Dữ liệu cô lập theo từng tổ chức (multi-tenant)",
+    "securityDesc": "Centrank chỉ yêu cầu quyền đọc dữ liệu phân tích. Không bao giờ chỉnh sửa cấu hình website hay tài khoản Google của bạn.",
+    "step1": "Chọn tài khoản Google",
+    "step2": "Ghép Property với website",
+    "step3": "Tự động đồng bộ mỗi 15 phút",
+    "detailTitle": "Trạng thái kết nối theo website",
     "title": "Kết nối Google",
     "subtitle": "Nối tài khoản Google một lần để đồng bộ dữ liệu về cổng.",
     "notConfigured": "Chưa cấu hình Google OAuth. Điền GOOGLE_CLIENT_ID và GOOGLE_CLIENT_SECRET trong .env.local để bật nút kết nối.",
@@ -231,6 +299,8 @@
     "adsDesc": "Chiến dịch, chi phí, CTR, conversions. (Cần developer token — giai đoạn sau.)",
     "connect": "Kết nối",
     "ga4Need": "Kết nối Search Console trước.",
+    "chooseSite": "Site",
+    "save": "Lưu",
     "phase2": "Giai đoạn 2",
     "phase3": "Giai đoạn 3"
   },
@@ -376,5 +446,48 @@
     "aboutBody": "Centrank là trung tâm điều hành SEO & Marketing cho website — gom Search Console, Analytics, Google Ads, thứ hạng từ khóa và nội dung AI về một nơi, để đội ngũ bớt thời gian chuyển đổi công cụ và tập trung tăng trưởng.",
     "statusTitle": "Trạng thái hệ thống",
     "statusBody": "Tất cả hệ thống đang hoạt động bình thường."
+  },
+  "Seo": {
+    "title": "Hiệu suất SEO",
+    "subtitle": "Dữ liệu tìm kiếm tự nhiên từ Google Search Console.",
+    "source": "Nguồn: Google Search Console",
+    "kpiCtr": "CTR trung bình",
+    "chartTitle": "Hiệu suất tìm kiếm",
+    "chartNote": "Vị trí trung bình phản ánh dữ liệu Search Console, không phải SERP thời gian thực.",
+    "queriesTitle": "Truy vấn tìm kiếm",
+    "colQuery": "Truy vấn",
+    "colPos": "Vị trí TB",
+    "empty": "Chưa có dữ liệu. Kết nối Google Search Console để xem số liệu."
+  },
+  "Traffic": {
+    "title": "Phân tích Traffic",
+    "subtitle": "Lưu lượng, kênh thu hút và hành vi người dùng từ Google Analytics 4.",
+    "kpiUsers": "Người dùng",
+    "kpiSessions": "Phiên truy cập",
+    "kpiPageviews": "Lượt xem trang",
+    "kpiEngagement": "Tỷ lệ tương tác",
+    "channelsTitle": "Kênh lưu lượng",
+    "pagesTitle": "Trang đích hàng đầu",
+    "colPath": "Đường dẫn",
+    "notConnected": "Chưa kết nối Google Analytics 4.",
+    "connectCta": "Kết nối GA4",
+    "adsSoon": "Chi phí & chuyển đổi từ Google Ads sắp ra mắt.",
+    "comingSoon": "Sắp ra mắt"
+  },
+  "Billing": {
+    "title": "Tổ chức & Gói dịch vụ",
+    "subtitle": "Quản lý workspace, hạn mức sử dụng và tùy chọn hiển thị.",
+    "currentPlan": "Gói hiện tại",
+    "active": "Đang hoạt động",
+    "manageBilling": "Quản lý thanh toán",
+    "usageMembers": "Thành viên",
+    "prefsTitle": "Tùy chọn hiển thị",
+    "themeLabel": "Chế độ màu",
+    "membersTitle": "Thành viên trong tổ chức",
+    "colMember": "Thành viên",
+    "colEmail": "Email",
+    "colRole": "Vai trò",
+    "colStatus": "Trạng thái",
+    "planNote": "Nâng cấp gói và mời thành viên sắp ra mắt."
   }
 }

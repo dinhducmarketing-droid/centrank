@@ -117,8 +117,8 @@ export function AuthForm({ mode }: { mode: "login" | "signup" }) {
       </CardHeader>
       <CardContent>
         {!configured && (
-          <div className="mb-4 rounded-md border border-amber-300 bg-amber-50 p-3 text-sm text-amber-800">
-            ⚠️ {t("notConfigured")}
+          <div className="mb-4 rounded-lg border border-warning/30 bg-warning-bg p-3 text-sm text-warning-fg">
+            {t("notConfigured")}
           </div>
         )}
         <form onSubmit={handleSubmit} className="space-y-4">

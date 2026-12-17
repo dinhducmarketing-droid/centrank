@@ -58,10 +58,10 @@ export function SiteHeader() {
   return (
     <header
       className={cn(
-        "sticky top-0 z-50 transition-colors duration-300",
+        "sticky top-0 z-50 transition-shadow duration-200",
         scrolled
-          ? "border-b bg-background/80 backdrop-blur-lg"
-          : "border-b border-transparent bg-background/0",
+          ? "border-b border-border bg-background shadow-sm"
+          : "border-b border-transparent bg-background",
       )}
     >
       <div className="mx-auto flex h-16 max-w-6xl items-center justify-between px-4">
