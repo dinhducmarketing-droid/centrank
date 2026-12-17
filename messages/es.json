@@ -126,6 +126,10 @@
     "copyright": "© 2026 Centrank. Todos los derechos reservados."
   },
   "Auth": {
+    "brandTagline": "Un único portal para todos tus datos de SEO y marketing.",
+    "point1": "Conecta Search Console y Analytics en 2 minutos",
+    "point2": "Rastrea el ranking de keywords en tiempo real",
+    "point3": "OAuth de solo lectura, datos aislados por organización",
     "loginTitle": "Iniciar sesión",
     "loginSubtitle": "Bienvenido de nuevo a Centrank.",
     "signupTitle": "Crea tu cuenta",

@@ -126,6 +126,10 @@
     "copyright": "© 2026 Centrank. 保留所有权利。"
   },
   "Auth": {
+    "brandTagline": "一个门户，汇聚你全部的 SEO 与营销数据。",
+    "point1": "2 分钟接入 Search Console 与 Analytics",
+    "point2": "实时追踪关键词排名",
+    "point3": "只读 OAuth，数据按组织隔离",
     "loginTitle": "登录",
     "loginSubtitle": "欢迎回到 Centrank。",
     "signupTitle": "创建账户",

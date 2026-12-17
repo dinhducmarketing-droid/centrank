@@ -109,6 +109,10 @@
     "copyright": "© 2026 Centrank. Bảo lưu mọi quyền."
   },
   "Auth": {
+    "brandTagline": "Một cổng duy nhất cho toàn bộ dữ liệu SEO & Marketing của bạn.",
+    "point1": "Kết nối Search Console & Analytics chỉ trong 2 phút",
+    "point2": "Theo dõi thứ hạng từ khóa theo thời gian thực",
+    "point3": "Bảo mật OAuth chỉ-đọc, dữ liệu cô lập theo tổ chức",
     "loginTitle": "Đăng nhập",
     "loginSubtitle": "Chào mừng trở lại Centrank.",
     "signupTitle": "Tạo tài khoản",
