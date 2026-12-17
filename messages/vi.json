@@ -130,6 +130,13 @@
     "label": "Ngôn ngữ"
   },
   "Sidebar": {
+    "org": "Tổ chức",
+    "planLabel": "Gói",
+    "seoPerf": "Hiệu suất SEO",
+    "traffic": "Phân tích Traffic",
+    "billing": "Gói dịch vụ",
+    "refresh": "Làm mới",
+    "help": "Trợ giúp & Tài liệu",
     "sectionMenu": "Menu",
     "overview": "Tổng quan",
     "websites": "Website",
@@ -140,6 +147,11 @@
     "signedOut": "Đã đăng xuất"
   },
   "Dashboard": {
+    "kpiWebsites": "Website",
+    "websitesTitle": "Hiệu suất theo website",
+    "range28": "28 ngày gần nhất",
+    "viewAll": "Xem tất cả",
+    "limit": "Giới hạn: {n}",
     "title": "Tổng quan",
     "subtitle": "Số liệu tổng hợp từ các kênh Google của bạn.",
     "demoNote": "* Đang hiển thị dữ liệu demo. Kết nối Google trong mục \"Kết nối Google\" để xem số liệu thật.",
@@ -379,5 +391,48 @@
     "aboutBody": "Centrank là trung tâm điều hành SEO & Marketing cho website — gom Search Console, Analytics, Google Ads, thứ hạng từ khóa và nội dung AI về một nơi, để đội ngũ bớt thời gian chuyển đổi công cụ và tập trung tăng trưởng.",
     "statusTitle": "Trạng thái hệ thống",
     "statusBody": "Tất cả hệ thống đang hoạt động bình thường."
+  },
+  "Seo": {
+    "title": "Hiệu suất SEO",
+    "subtitle": "Dữ liệu tìm kiếm tự nhiên từ Google Search Console.",
+    "source": "Nguồn: Google Search Console",
+    "kpiCtr": "CTR trung bình",
+    "chartTitle": "Hiệu suất tìm kiếm",
+    "chartNote": "Vị trí trung bình phản ánh dữ liệu Search Console, không phải SERP thời gian thực.",
+    "queriesTitle": "Truy vấn tìm kiếm",
+    "colQuery": "Truy vấn",
+    "colPos": "Vị trí TB",
+    "empty": "Chưa có dữ liệu. Kết nối Google Search Console để xem số liệu."
+  },
+  "Traffic": {
+    "title": "Phân tích Traffic",
+    "subtitle": "Lưu lượng, kênh thu hút và hành vi người dùng từ Google Analytics 4.",
+    "kpiUsers": "Người dùng",
+    "kpiSessions": "Phiên truy cập",
+    "kpiPageviews": "Lượt xem trang",
+    "kpiEngagement": "Tỷ lệ tương tác",
+    "channelsTitle": "Kênh lưu lượng",
+    "pagesTitle": "Trang đích hàng đầu",
+    "colPath": "Đường dẫn",
+    "notConnected": "Chưa kết nối Google Analytics 4.",
+    "connectCta": "Kết nối GA4",
+    "adsSoon": "Chi phí & chuyển đổi từ Google Ads sắp ra mắt.",
+    "comingSoon": "Sắp ra mắt"
+  },
+  "Billing": {
+    "title": "Tổ chức & Gói dịch vụ",
+    "subtitle": "Quản lý workspace, hạn mức sử dụng và tùy chọn hiển thị.",
+    "currentPlan": "Gói hiện tại",
+    "active": "Đang hoạt động",
+    "manageBilling": "Quản lý thanh toán",
+    "usageMembers": "Thành viên",
+    "prefsTitle": "Tùy chọn hiển thị",
+    "themeLabel": "Chế độ màu",
+    "membersTitle": "Thành viên trong tổ chức",
+    "colMember": "Thành viên",
+    "colEmail": "Email",
+    "colRole": "Vai trò",
+    "colStatus": "Trạng thái",
+    "planNote": "Nâng cấp gói và mời thành viên sắp ra mắt."
   }
 }

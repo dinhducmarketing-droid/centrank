@@ -130,6 +130,13 @@
     "label": "Language"
   },
   "Sidebar": {
+    "org": "Organization",
+    "planLabel": "Plan",
+    "seoPerf": "SEO Performance",
+    "traffic": "Traffic Analytics",
+    "billing": "Billing & Plan",
+    "refresh": "Refresh",
+    "help": "Help & Docs",
     "sectionMenu": "Menu",
     "overview": "Overview",
     "websites": "Websites",
@@ -140,6 +147,11 @@
     "signedOut": "Signed out"
   },
   "Dashboard": {
+    "kpiWebsites": "Websites",
+    "websitesTitle": "Websites overview",
+    "range28": "Last 28 days",
+    "viewAll": "View all",
+    "limit": "Limit: {n}",
     "title": "Overview",
     "subtitle": "Aggregated metrics from your Google channels.",
     "demoNote": "* Showing demo data. Connect Google under \"Connect Google\" to see real metrics.",
@@ -379,5 +391,48 @@
     "aboutBody": "Centrank is the command center for website SEO & Marketing — bringing Search Console, Analytics, Google Ads, keyword rankings and AI content into one place so teams spend less time switching tools and more time growing.",
     "statusTitle": "System status",
     "statusBody": "All systems operational."
+  },
+  "Seo": {
+    "title": "SEO Performance",
+    "subtitle": "Organic search data from Google Search Console.",
+    "source": "Source: Google Search Console",
+    "kpiCtr": "Average CTR",
+    "chartTitle": "Search performance",
+    "chartNote": "Average position reflects Search Console data, not real-time SERP.",
+    "queriesTitle": "Search queries",
+    "colQuery": "Query",
+    "colPos": "Avg position",
+    "empty": "No data yet. Connect Google Search Console to see metrics."
+  },
+  "Traffic": {
+    "title": "Traffic Analytics",
+    "subtitle": "Traffic, acquisition channels and user behavior from Google Analytics 4.",
+    "kpiUsers": "Users",
+    "kpiSessions": "Sessions",
+    "kpiPageviews": "Pageviews",
+    "kpiEngagement": "Engagement rate",
+    "channelsTitle": "Traffic channels",
+    "pagesTitle": "Top landing pages",
+    "colPath": "Page path",
+    "notConnected": "Google Analytics 4 is not connected.",
+    "connectCta": "Connect GA4",
+    "adsSoon": "Cost & conversions from Google Ads coming soon.",
+    "comingSoon": "Coming soon"
+  },
+  "Billing": {
+    "title": "Organization & Plan",
+    "subtitle": "Manage your workspace, usage limits and display preferences.",
+    "currentPlan": "Current plan",
+    "active": "Active",
+    "manageBilling": "Manage billing",
+    "usageMembers": "Members",
+    "prefsTitle": "Display preferences",
+    "themeLabel": "Theme",
+    "membersTitle": "Organization members",
+    "colMember": "Member",
+    "colEmail": "Email",
+    "colRole": "Role",
+    "colStatus": "Status",
+    "planNote": "Plan upgrades and team invites are coming soon."
   }
 }

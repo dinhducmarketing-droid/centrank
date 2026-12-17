@@ -147,6 +147,13 @@
     "label": "Langue"
   },
   "Sidebar": {
+    "org": "Organisation",
+    "planLabel": "Forfait",
+    "seoPerf": "Performance SEO",
+    "traffic": "Analyse du trafic",
+    "billing": "Forfait",
+    "refresh": "Actualiser",
+    "help": "Aide & docs",
     "sectionMenu": "Menu",
     "overview": "Vue d'ensemble",
     "websites": "Sites web",
@@ -157,6 +164,11 @@
     "signedOut": "Déconnecté"
   },
   "Dashboard": {
+    "kpiWebsites": "Sites web",
+    "websitesTitle": "Aperçu des sites",
+    "range28": "28 derniers jours",
+    "viewAll": "Tout voir",
+    "limit": "Limite : {n}",
     "title": "Vue d'ensemble",
     "subtitle": "Métriques agrégées de vos canaux Google.",
     "demoNote": "* Données de démonstration. Connectez Google dans « Connecter Google » pour voir des métriques réelles.",
@@ -513,5 +525,48 @@
     "aboutBody": "Centrank est le centre de pilotage du SEO et du marketing de votre site web : il réunit Search Console, Analytics, Google Ads, les positions de mots-clés et le contenu généré par IA au même endroit, pour que les équipes passent moins de temps à changer d'outil et plus de temps à se développer.",
     "statusTitle": "État du système",
     "statusBody": "Tous les systèmes sont opérationnels."
+  },
+  "Seo": {
+    "title": "Performance SEO",
+    "subtitle": "Données de recherche organique depuis Google Search Console.",
+    "source": "Source : Google Search Console",
+    "kpiCtr": "CTR moyen",
+    "chartTitle": "Performance de recherche",
+    "chartNote": "La position moyenne reflète les données Search Console, pas le SERP en temps réel.",
+    "queriesTitle": "Requêtes de recherche",
+    "colQuery": "Requête",
+    "colPos": "Position moy.",
+    "empty": "Aucune donnée. Connectez Google Search Console pour voir les métriques."
+  },
+  "Traffic": {
+    "title": "Analyse du trafic",
+    "subtitle": "Trafic, canaux d'acquisition et comportement des utilisateurs depuis Google Analytics 4.",
+    "kpiUsers": "Utilisateurs",
+    "kpiSessions": "Sessions",
+    "kpiPageviews": "Pages vues",
+    "kpiEngagement": "Taux d'engagement",
+    "channelsTitle": "Canaux de trafic",
+    "pagesTitle": "Pages de destination principales",
+    "colPath": "Chemin de page",
+    "notConnected": "Google Analytics 4 n'est pas connecté.",
+    "connectCta": "Connecter GA4",
+    "adsSoon": "Coûts et conversions Google Ads bientôt disponibles.",
+    "comingSoon": "Bientôt"
+  },
+  "Billing": {
+    "title": "Organisation et forfait",
+    "subtitle": "Gérez votre espace de travail, les limites d'usage et les préférences d'affichage.",
+    "currentPlan": "Forfait actuel",
+    "active": "Actif",
+    "manageBilling": "Gérer la facturation",
+    "usageMembers": "Membres",
+    "prefsTitle": "Préférences d'affichage",
+    "themeLabel": "Thème",
+    "membersTitle": "Membres de l'organisation",
+    "colMember": "Membre",
+    "colEmail": "E-mail",
+    "colRole": "Rôle",
+    "colStatus": "Statut",
+    "planNote": "Mises à niveau du forfait et invitations à venir."
   }
 }

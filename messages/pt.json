@@ -147,6 +147,13 @@
     "label": "Idioma"
   },
   "Sidebar": {
+    "org": "Organização",
+    "planLabel": "Plano",
+    "seoPerf": "Desempenho SEO",
+    "traffic": "Análise de tráfego",
+    "billing": "Plano",
+    "refresh": "Atualizar",
+    "help": "Ajuda e documentação",
     "sectionMenu": "Menu",
     "overview": "Visão geral",
     "websites": "Sites",
@@ -157,6 +164,11 @@
     "signedOut": "Sessão encerrada"
   },
   "Dashboard": {
+    "kpiWebsites": "Sites",
+    "websitesTitle": "Visão geral dos sites",
+    "range28": "Últimos 28 dias",
+    "viewAll": "Ver tudo",
+    "limit": "Limite: {n}",
     "title": "Visão geral",
     "subtitle": "Métricas agregadas dos seus canais Google.",
     "demoNote": "* Exibindo dados de demonstração. Conecte o Google em \"Conectar Google\" para ver métricas reais.",
@@ -513,5 +525,48 @@
     "aboutBody": "O Centrank é a central de comando de SEO e Marketing do seu site — reunindo Search Console, Analytics, Google Ads, posições de palavras-chave e conteúdo com IA em um só lugar, para que as equipes gastem menos tempo trocando de ferramenta e mais tempo crescendo.",
     "statusTitle": "Status do sistema",
     "statusBody": "Todos os sistemas operando normalmente."
+  },
+  "Seo": {
+    "title": "Desempenho SEO",
+    "subtitle": "Dados de busca orgânica do Google Search Console.",
+    "source": "Fonte: Google Search Console",
+    "kpiCtr": "CTR médio",
+    "chartTitle": "Desempenho de busca",
+    "chartNote": "A posição média reflete dados do Search Console, não o SERP em tempo real.",
+    "queriesTitle": "Consultas de busca",
+    "colQuery": "Consulta",
+    "colPos": "Posição média",
+    "empty": "Sem dados ainda. Conecte o Google Search Console para ver métricas."
+  },
+  "Traffic": {
+    "title": "Análise de tráfego",
+    "subtitle": "Tráfego, canais de aquisição e comportamento do usuário do Google Analytics 4.",
+    "kpiUsers": "Usuários",
+    "kpiSessions": "Sessões",
+    "kpiPageviews": "Visualizações",
+    "kpiEngagement": "Taxa de engajamento",
+    "channelsTitle": "Canais de tráfego",
+    "pagesTitle": "Principais páginas de destino",
+    "colPath": "Caminho da página",
+    "notConnected": "Google Analytics 4 não está conectado.",
+    "connectCta": "Conectar GA4",
+    "adsSoon": "Custos e conversões do Google Ads em breve.",
+    "comingSoon": "Em breve"
+  },
+  "Billing": {
+    "title": "Organização e plano",
+    "subtitle": "Gerencie seu workspace, limites de uso e preferências de exibição.",
+    "currentPlan": "Plano atual",
+    "active": "Ativo",
+    "manageBilling": "Gerenciar faturamento",
+    "usageMembers": "Membros",
+    "prefsTitle": "Preferências de exibição",
+    "themeLabel": "Tema",
+    "membersTitle": "Membros da organização",
+    "colMember": "Membro",
+    "colEmail": "E-mail",
+    "colRole": "Função",
+    "colStatus": "Status",
+    "planNote": "Upgrades de plano e convites de equipe em breve."
   }
 }

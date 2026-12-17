@@ -147,6 +147,13 @@
     "label": "语言"
   },
   "Sidebar": {
+    "org": "组织",
+    "planLabel": "套餐",
+    "seoPerf": "SEO 表现",
+    "traffic": "流量分析",
+    "billing": "套餐",
+    "refresh": "刷新",
+    "help": "帮助与文档",
     "sectionMenu": "菜单",
     "overview": "概览",
     "websites": "网站",
@@ -157,6 +164,11 @@
     "signedOut": "已退出登录"
   },
   "Dashboard": {
+    "kpiWebsites": "网站",
+    "websitesTitle": "网站概览",
+    "range28": "最近 28 天",
+    "viewAll": "查看全部",
+    "limit": "上限：{n}",
     "title": "概览",
     "subtitle": "来自你各个 Google 渠道的汇总指标。",
     "demoNote": "* 正在显示演示数据。在\"连接 Google\"中连接账户即可查看真实指标。",
@@ -513,5 +525,48 @@
     "aboutBody": "Centrank 是网站 SEO 与营销的指挥中心——将 Search Console、Analytics、Google Ads、关键词排名和 AI 内容整合于一处，让团队减少在工具间切换的时间，把更多精力投入到业务增长上。",
     "statusTitle": "系统状态",
     "statusBody": "所有系统运行正常。"
+  },
+  "Seo": {
+    "title": "SEO 表现",
+    "subtitle": "来自 Google Search Console 的自然搜索数据。",
+    "source": "来源：Google Search Console",
+    "kpiCtr": "平均点击率",
+    "chartTitle": "搜索表现",
+    "chartNote": "平均排名基于 Search Console 数据，而非实时 SERP。",
+    "queriesTitle": "搜索查询",
+    "colQuery": "查询",
+    "colPos": "平均排名",
+    "empty": "暂无数据。连接 Google Search Console 以查看指标。"
+  },
+  "Traffic": {
+    "title": "流量分析",
+    "subtitle": "来自 Google Analytics 4 的流量、获取渠道和用户行为。",
+    "kpiUsers": "用户",
+    "kpiSessions": "会话",
+    "kpiPageviews": "页面浏览",
+    "kpiEngagement": "互动率",
+    "channelsTitle": "流量渠道",
+    "pagesTitle": "热门着陆页",
+    "colPath": "页面路径",
+    "notConnected": "尚未连接 Google Analytics 4。",
+    "connectCta": "连接 GA4",
+    "adsSoon": "Google Ads 的费用和转化即将推出。",
+    "comingSoon": "即将推出"
+  },
+  "Billing": {
+    "title": "组织与套餐",
+    "subtitle": "管理您的工作区、用量上限和显示偏好。",
+    "currentPlan": "当前套餐",
+    "active": "有效",
+    "manageBilling": "管理账单",
+    "usageMembers": "成员",
+    "prefsTitle": "显示偏好",
+    "themeLabel": "主题",
+    "membersTitle": "组织成员",
+    "colMember": "成员",
+    "colEmail": "邮箱",
+    "colRole": "角色",
+    "colStatus": "状态",
+    "planNote": "套餐升级和团队邀请即将推出。"
   }
 }
