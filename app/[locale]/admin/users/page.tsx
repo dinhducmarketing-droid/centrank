@@ -42,7 +42,7 @@ export default async function AdminUsersPage() {
         }
       />
 
-      <div className="overflow-hidden rounded-xl border bg-card shadow-sm">
+      <div className="overflow-hidden rounded-xl border border-border bg-card">
         {users.length > 0 ? (
           <Table>
             <TableHeader>

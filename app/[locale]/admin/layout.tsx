@@ -16,7 +16,7 @@ export default async function AdminLayout({
     <div className="flex flex-1">
       <AdminSidebar />
       <div className="flex min-w-0 flex-1 flex-col bg-muted/20">
-        <header className="sticky top-0 z-10 flex h-14 shrink-0 items-center justify-between border-b border-border bg-card px-6 shadow-sm">
+        <header className="sticky top-0 z-10 flex h-14 shrink-0 items-center justify-between border-b border-border bg-card px-6">
           <div className="flex items-center gap-2 text-sm">
             <span className="font-semibold">Admin Console</span>
             <span className="text-muted-foreground">· Centrank</span>
