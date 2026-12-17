@@ -27,7 +27,7 @@ export default async function GuidePage({
       <ol className="mt-2 space-y-3">
         {steps.map((s, i) => (
           <li key={i} className="flex items-start gap-3">
-            <span className="grid size-6 shrink-0 place-items-center rounded-full bg-brand-gradient text-xs font-bold text-white">
+            <span className="grid size-6 shrink-0 place-items-center rounded-full bg-primary text-xs font-bold text-primary-foreground">
               {i + 1}
             </span>
             <span>{s}</span>
